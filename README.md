@@ -1,25 +1,6 @@
 # PhysGuide
 
-**PhysGuide: Steering Robotic Actions through Active Physical Perception**
-
-Xiyu Zhu¹*, Yunfan Lou²*, Boxian Yao¹*, Weile Li³⁴, Zinuo Jin¹, Xuan Han¹, and Zhibo Pang¹†
-
-¹ Peking University · ² National University of Singapore · ³ ShanghaiTech University · ⁴ Institute of AI for Industries
-
-\* Equal contribution. † Corresponding author. [zhibo.pang@pku.edu.cn](mailto:zhibo.pang@pku.edu.cn)
-
-PhysGuide estimates object properties from synchronized visual and tactile observations of active probes. A policy can request a probe, read its property estimate, and act in the same simulated scene. PhysVarBench covers eight tasks with scalar or paired physical properties.
-
-| Task | Probe or probes | Estimated quantity |
-| --- | --- | --- |
-| Friction | Friction | Track friction coefficient |
-| Center of mass | Center of mass | Signed center-of-mass offset along local X (m) |
-| Mass | Mass | Mass (kg) |
-| Inertia | Inertia | Shaft inertia (kg·m²) |
-| Young’s modulus | Young’s modulus | Young’s modulus (Pa) |
-| Industrial transfer | Mass, friction | Mass and track friction |
-| Payload balance | Mass, center of mass | Mass and center-of-mass offset |
-| In-hand manipulation | Friction, center of mass | Finger–object friction and center-of-mass offset |
+With PhysGuide, a robot probes an object, estimates properties such as mass and friction from visual and tactile observations, and uses those estimates to choose its next action. This repository includes the estimator, simulation harness, and data readers for the eight tasks in PhysVarBench.
 
 ## Run the bundled examples
 
@@ -66,6 +47,17 @@ python -m pip install -c environments/h200.txt ".[estimator]"
 
 `metadata/probes.jsonl` identifies 1,800 episodes, with 1,200 training and 600 validation episodes across 2,475 atomic windows. `metadata/experts.jsonl` identifies 840 expert episodes, with 800 training and 40 validation episodes. Each entry preserves the task, original episode ID, split, physical configuration group, file hash and portable path under the dataset root.
 
+| Task | Probe or probes | Estimated quantity |
+| --- | --- | --- |
+| Friction | Friction | Track friction coefficient |
+| Center of mass | Center of mass | Signed center-of-mass offset along local X (m) |
+| Mass | Mass | Mass (kg) |
+| Inertia | Inertia | Shaft inertia (kg·m²) |
+| Young’s modulus | Young’s modulus | Young’s modulus (Pa) |
+| Industrial transfer | Mass, friction | Mass and track friction |
+| Payload balance | Mass, center of mass | Mass and center-of-mass offset |
+| In-hand manipulation | Friction, center of mass | Finger–object friction and center-of-mass offset |
+
 The public directory layout for raw probes is `probe/TASK/ID/ATOM.npz`. The reader checks the file hash, reconstructs the 24 native indices for the task and confirms them against the index. RGB, flow and tactile markers share the selected timestamps. Expert files use `expert/TASK/ID/actions.npz` for shared13 and `expert/inertia/ID/actions.jsonl` for inertia. Indexing `actions[action_bounds[i]:action_bounds[i+1]]` returns the native commands for observation interval `i`. The NPZ reader also returns the recorded dimension masks, center, scale, proprioception and tick indices.
 
 ```sh
@@ -108,6 +100,6 @@ The historical closed-loop cohort used a separate estimator. Of 800 episodes, 79
 
 ## Citation and distribution
 
-The publication candidate was prepared on 8 December 2026. Author order, affiliations and correspondence are recorded in the citation file. [Citation](CITATION.cff)
+If you use PhysGuide or PhysVarBench in your research, please cite *PhysGuide: Steering Robotic Actions through Active Physical Perception*. [Citation details](CITATION.cff)
 
 The original PhysGuide source code is licensed under the Apache License, Version 2.0. The authors will publish separate terms for the simulation data and trained weights. [Code license](LICENSE) · [Third-party components](THIRD_PARTY.md)
