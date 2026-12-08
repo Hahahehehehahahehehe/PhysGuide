@@ -1,0 +1,39 @@
+{
+  "id": "ale61-com-001-c8aae575",
+  "task": "com",
+  "control_dt_s": 0.008333333333333333,
+  "kwargs": {
+    "support_center": [
+      0.58,
+      0.18,
+      0.0025
+    ],
+    "support_size": [
+      0.018,
+      0.024,
+      0.12
+    ],
+    "beam_height": 0.05,
+    "table_height": 0.0025,
+    "settings": {
+      "support_margin_m": 0.002,
+      "height_tolerance_m": 0.006,
+      "max_tilt_deg": 8.0,
+      "released_contact_max_N": 0.05,
+      "stable_speed_m_s": 0.01,
+      "stable_angular_speed_rad_s": 0.05,
+      "stable_duration_s": 0.75
+    }
+  },
+  "expected": {
+    "success": true,
+    "instantaneously_valid": true,
+    "stable_for_s": 0.7583333333333331,
+    "projected_com_error_xy_m": [
+      0.000132011640807006,
+      0.00029947083963860477
+    ]
+  },
+  "trace": "measurements.jsonl.gz",
+  "source_sha256": "318922ccedb3e225f2b036332af101cbe02b12f03d59a625c58d541eca72f8ba"
+}

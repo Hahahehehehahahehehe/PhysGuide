@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.npz binary
+*.gz binary
+# Frozen modules are verified byte-for-byte on every platform.
+harness/policies/** -text -whitespace
+simulator/native/**/*.py -text -whitespace

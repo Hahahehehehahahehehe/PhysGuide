@@ -1,0 +1,255 @@
+{
+  "architecture": "e130_global_transformer_v1",
+  "model": {
+    "d_model": 256,
+    "n_heads": 8,
+    "self_layers": 4,
+    "patch_grid": 2,
+    "ff_multiplier": 4,
+    "dropout": 0.1,
+    "image_encoder": "resnet18",
+    "flow_input_scale": 20.0
+  },
+  "frames": 24,
+  "input": {
+    "policy": "stage_priority24_c03_v2",
+    "size": 128,
+    "visual_sources": [
+      "head",
+      "wrist"
+    ],
+    "tactile_sources": [
+      "left",
+      "right"
+    ],
+    "marker_scale_px": 5.0,
+    "marker_reference_size": [
+      320,
+      240
+    ],
+    "friction_marker_baseline": "native current-reference; preserve existing friction contract",
+    "other_marker_baseline": "first selected measured current; first_frame_v1",
+    "inertia": "Same9-phase quotas1/1/1/1/1/1/4/12/2; distinct native timestamps",
+    "flow": "Farneback between selected resized RGB; displacement/image size; first zero and masked",
+    "real_timestamps": true,
+    "calibration": {
+      "friction__friction": "stage_position",
+      "payload__mass": "time_pooled",
+      "payload__com": "stage_position",
+      "com__com": "stage_position",
+      "industrial__mass": "stage_position",
+      "industrial__friction": "time_pooled",
+      "mass__mass": "stage_position",
+      "inhand__friction": "time_pooled",
+      "inhand__com": "stage_position",
+      "youngs__youngs": "time_pooled",
+      "inertia__inertia": "stage_position"
+    },
+    "stage_priority": {
+      "version": "stage_priority24_c03_v2",
+      "parent_version": "stage_priority24_c03_v1",
+      "parent_sha256": "96bae9722ccd51b464ce4f86868c7453eb8c262021823d943bcd37fb7e2d3c9d",
+      "quotas": {
+        "mass__mass": [
+          [
+            "initial_settle",
+            1
+          ],
+          [
+            "probe_grasp",
+            1
+          ],
+          [
+            "probe_lift",
+            6
+          ],
+          [
+            "probe_hold",
+            5
+          ],
+          [
+            "probe_raise",
+            5
+          ],
+          [
+            "probe_lower",
+            5
+          ],
+          [
+            "probe_recovery",
+            1
+          ]
+        ],
+        "industrial__mass": [
+          [
+            "initial_settle",
+            1
+          ],
+          [
+            "probe_grasp",
+            1
+          ],
+          [
+            "probe_lift",
+            6
+          ],
+          [
+            "probe_hold",
+            5
+          ],
+          [
+            "probe_raise",
+            5
+          ],
+          [
+            "probe_lower",
+            5
+          ],
+          [
+            "probe_recovery",
+            1
+          ]
+        ],
+        "payload__mass": [
+          [
+            "initial_settle",
+            1
+          ],
+          [
+            "probe_grasp",
+            1
+          ],
+          [
+            "probe_lift",
+            6
+          ],
+          [
+            "probe_hold",
+            5
+          ],
+          [
+            "probe_raise",
+            5
+          ],
+          [
+            "probe_lower",
+            5
+          ],
+          [
+            "probe_recovery",
+            1
+          ]
+        ],
+        "com__com": [
+          [
+            "ready",
+            1
+          ],
+          [
+            "probe_grasp",
+            1
+          ],
+          [
+            "probe_lift",
+            2
+          ],
+          [
+            "probe_pitch_positive",
+            5
+          ],
+          [
+            "probe_pitch_negative",
+            10
+          ],
+          [
+            "probe_return_level",
+            4
+          ],
+          [
+            "probe_complete",
+            1
+          ]
+        ],
+        "payload__com": [
+          [
+            "ready",
+            1
+          ],
+          [
+            "probe_grasp",
+            1
+          ],
+          [
+            "probe_lift",
+            2
+          ],
+          [
+            "probe_pitch_positive",
+            5
+          ],
+          [
+            "probe_pitch_negative",
+            10
+          ],
+          [
+            "probe_return_level",
+            4
+          ],
+          [
+            "probe_complete",
+            1
+          ]
+        ]
+      },
+      "short_mass_stages": [
+        "probe_raise",
+        "probe_lower"
+      ],
+      "short_mass_fill": [
+        "probe_hold",
+        "probe_lift",
+        "probe_recovery"
+      ],
+      "single_first": [
+        "initial_settle",
+        "ready"
+      ],
+      "single_other": "last",
+      "multiple": "nearest distinct native times, retain both endpoints",
+      "other_routes": "inherit the parent index exactly"
+    },
+    "policy_sha256": "ce76b6e637f1d3c75587851aa0a14a5cca0b101eef530081561f78d4b43d743c"
+  },
+  "training": {
+    "seeds": [
+      20261028
+    ],
+    "seeds_run_serially": false,
+    "max_epochs": 100,
+    "freeze_epochs": 5,
+    "warmup_epochs": 5,
+    "learning_rate": 0.0001,
+    "backbone_learning_rate": 1e-05,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.001,
+    "scheduler": "epoch-wise warmup then cosine; floor 0.01 times peak lr",
+    "gradient_clip": 1.0,
+    "early_stopping_patience": 20,
+    "minimum_improvement": 0.0,
+    "amp_bfloat16": true,
+    "task_microbatch": 1,
+    "balanced_tasks_per_update": 8,
+    "updates_per_epoch": 150,
+    "loss": "per-task mean standardized-target SmoothL1 beta=1; mean of 8 tasks; backward loss/8",
+    "modality_dropout": 0,
+    "selection": "one joint checkpoint minimizing macro validation true SmoothL1",
+    "evaluation": "full 1200 train and 600 validation episodes, eval() FP32 every epoch",
+    "group_aggregation": "mean repeat losses per group then mean groups per task; equivalent here to episode mean"
+  },
+  "end_epoch": 130
+}

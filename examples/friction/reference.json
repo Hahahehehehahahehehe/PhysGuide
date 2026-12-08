@@ -1,0 +1,14 @@
+{
+  "id": "c03-r1-friction-v001",
+  "epoch": 93,
+  "properties": [
+    "track_friction"
+  ],
+  "prediction": [
+    0.02990817092359066
+  ],
+  "target": [
+    0.03049425221979618
+  ],
+  "absolute_tolerance": 1e-05
+}

@@ -1,0 +1,327 @@
+{
+  "defaults": {
+    "com": "b5185ed7e047606cb73481d11452be82444691baf432c2736b3b0ae1acbd5265",
+    "friction": "b5185ed7e047606cb73481d11452be82444691baf432c2736b3b0ae1acbd5265",
+    "industrial": "6c1e938c1709decad7c82a372c27b2a64ab8baaf0c84df887174221072ffc330",
+    "inertia": "ab44e18d951add212640421a633f8a591032d6e371d6a7fd0d83ec7b52ea8bb5",
+    "inhand": "e69826696821cb1474e6e1fa56abc460e29fce08be54b548d5160fb449ddbf22",
+    "mass": "e48617a11c47667d263fcbf7a7f8d1d995704b6c20c64b7d7236c8c29896ee22",
+    "payload": "b5185ed7e047606cb73481d11452be82444691baf432c2736b3b0ae1acbd5265",
+    "youngs": "09fd28d72cc53dde231461f85ebc8fad6920b3242f247cf3ab286362d346f292"
+  },
+  "policies": {
+    "09fd28d72cc53dde231461f85ebc8fad6920b3242f247cf3ab286362d346f292": "youngs",
+    "1e806dbee85c9bf3722bb69844ba3cfbc33ff84af23356f5dda03445f2d36791": "youngs",
+    "2560b684edc36ff5aab61883fb6a4bad0d84c91e2f7d7bfbc15a37d409d4a502": "youngs",
+    "516329121c9ad55016425f5b1f6a5557576b9e045b54f9e2b03ebdfe107c2286": "inhand-free-force",
+    "53366201389daf582671e92405a7e167189e96bbae58dde0ce5c0fa6caf1840e": "inhand-free-force",
+    "6c1e938c1709decad7c82a372c27b2a64ab8baaf0c84df887174221072ffc330": "industrial",
+    "6c3e940654513f1f4a2c57edb55c881b11610e120b75eee6caa47e622c94c4c6": "inhand-angle",
+    "964f4eb438758029aebe4ada5dee8c39d762b93189b2a95dab71411bd6943d13": "mass",
+    "ab44e18d951add212640421a633f8a591032d6e371d6a7fd0d83ec7b52ea8bb5": "inertia",
+    "b5185ed7e047606cb73481d11452be82444691baf432c2736b3b0ae1acbd5265": "base",
+    "b7f8b91b4162a58d78a7c83f4b4d32f2ab41b677724e01d025c75f7eea18a789": "base",
+    "cc84e4700638510e10a332c207ec1b215ba71c79ce6746b1a46a3836d4801931": "industrial",
+    "cd0eb41ea38657e1ea21b7f2f1675e287033666445ca0d3adee4a8a1047cb1e1": "inhand-angle",
+    "d831638f30f031b03cc8b11b58cc0acbe9de94c2efe9276e9d408c6adc89e64b": "base",
+    "e11ad520837e3f381a490f07bd0495833dfadca24ffeea49704cde3c24ece64b": "industrial",
+    "e48617a11c47667d263fcbf7a7f8d1d995704b6c20c64b7d7236c8c29896ee22": "mass",
+    "e69826696821cb1474e6e1fa56abc460e29fce08be54b548d5160fb449ddbf22": "inhand-angle"
+  },
+  "profiles": {
+    "base": {
+      "agent_harness/agent_tools_v2.schema.json": {
+        "file": "policies/base/agent_harness/agent_tools_v2.schema.json",
+        "sha256": "54e30ba3c7a689cce80fe1844a5f2d9a17ec3a66759c3b48200cd2586810a044"
+      },
+      "codex/atom_policy_loop.mjs": {
+        "file": "policies/base/codex/atom_policy_loop.mjs",
+        "sha256": "c2ad4426695603b6569a2fd89d8d25935a1169ca1efb9d9b243f50b895dd27ce"
+      },
+      "harness_v3/boundary.mjs": {
+        "file": "policies/base/harness_v3/boundary.mjs",
+        "sha256": "65747cdeb90cb0ad37375676e16a768cfd5b937eaeaffa76fbeaf26927a8662c"
+      },
+      "harness_v3/budget.mjs": {
+        "file": "policies/base/harness_v3/budget.mjs",
+        "sha256": "e2f7d1a4dd62354e1be783924733ee11f8676427dff82775eeb65069be3870a6"
+      },
+      "harness_v3/calibration.mjs": {
+        "file": "policies/base/harness_v3/calibration.mjs",
+        "sha256": "0329807b619390b4f903be64eba1190100a0e150e835bcd640a9584d9cfb1204"
+      },
+      "harness_v3/channel.mjs": {
+        "file": "policies/base/harness_v3/channel.mjs",
+        "sha256": "28de93e3623a4a4b31eba47df327645a5a2869f34690b99a15f68294c4b5b546"
+      },
+      "harness_v3/errors.mjs": {
+        "file": "policies/base/harness_v3/errors.mjs",
+        "sha256": "043bb22be022407876ea72ab096f0d3c3573c28e1ad618a45bc8acda9437c91c"
+      },
+      "harness_v3/gateway.mjs": {
+        "file": "policies/base/harness_v3/gateway.mjs",
+        "sha256": "566475cdc2dde28a5173b6d6f87b80a1e99d44b854b874f318d740ae63e42318"
+      },
+      "harness_v3/prompt.mjs": {
+        "file": "policies/base/harness_v3/prompt.mjs",
+        "sha256": "b33df64c0753b85653cf9d33200aa9968e7c5bf40ab3ef6206482b4cd89d3a1e"
+      },
+      "harness_v3/tasks.mjs": {
+        "file": "policies/base/harness_v3/tasks.mjs",
+        "sha256": "2418e6db53521aa1ee7e4c6631fc85368390ac535257c8ea3227b017dff414fd"
+      }
+    },
+    "industrial": {
+      "agent_harness/agent_tools_v2.schema.json": {
+        "file": "policies/base/agent_harness/agent_tools_v2.schema.json",
+        "sha256": "54e30ba3c7a689cce80fe1844a5f2d9a17ec3a66759c3b48200cd2586810a044"
+      },
+      "codex/atom_policy_loop.mjs": {
+        "file": "policies/base/codex/atom_policy_loop.mjs",
+        "sha256": "c2ad4426695603b6569a2fd89d8d25935a1169ca1efb9d9b243f50b895dd27ce"
+      },
+      "harness_v3/boundary.mjs": {
+        "file": "policies/base/harness_v3/boundary.mjs",
+        "sha256": "65747cdeb90cb0ad37375676e16a768cfd5b937eaeaffa76fbeaf26927a8662c"
+      },
+      "harness_v3/budget.mjs": {
+        "file": "policies/base/harness_v3/budget.mjs",
+        "sha256": "e2f7d1a4dd62354e1be783924733ee11f8676427dff82775eeb65069be3870a6"
+      },
+      "harness_v3/calibration.mjs": {
+        "file": "policies/base/harness_v3/calibration.mjs",
+        "sha256": "0329807b619390b4f903be64eba1190100a0e150e835bcd640a9584d9cfb1204"
+      },
+      "harness_v3/channel.mjs": {
+        "file": "policies/base/harness_v3/channel.mjs",
+        "sha256": "28de93e3623a4a4b31eba47df327645a5a2869f34690b99a15f68294c4b5b546"
+      },
+      "harness_v3/errors.mjs": {
+        "file": "policies/base/harness_v3/errors.mjs",
+        "sha256": "043bb22be022407876ea72ab096f0d3c3573c28e1ad618a45bc8acda9437c91c"
+      },
+      "harness_v3/gateway.mjs": {
+        "file": "policies/base/harness_v3/gateway.mjs",
+        "sha256": "566475cdc2dde28a5173b6d6f87b80a1e99d44b854b874f318d740ae63e42318"
+      },
+      "harness_v3/prompt.mjs": {
+        "file": "policies/base/harness_v3/prompt.mjs",
+        "sha256": "b33df64c0753b85653cf9d33200aa9968e7c5bf40ab3ef6206482b4cd89d3a1e"
+      },
+      "harness_v3/tasks.mjs": {
+        "file": "policies/industrial/harness_v3/tasks.mjs",
+        "sha256": "98d4b57173f334974dcbc6a5838087db0c1786d9b9bfef93683c7ed8db7c68f1"
+      }
+    },
+    "inertia": {
+      "agent_harness/agent_tools_v2.schema.json": {
+        "file": "policies/base/agent_harness/agent_tools_v2.schema.json",
+        "sha256": "54e30ba3c7a689cce80fe1844a5f2d9a17ec3a66759c3b48200cd2586810a044"
+      },
+      "codex/atom_policy_loop.mjs": {
+        "file": "policies/base/codex/atom_policy_loop.mjs",
+        "sha256": "c2ad4426695603b6569a2fd89d8d25935a1169ca1efb9d9b243f50b895dd27ce"
+      },
+      "harness_v3/boundary.mjs": {
+        "file": "policies/inertia/harness_v3/boundary.mjs",
+        "sha256": "74a7a967b39ed2edae5bdf45b64542468211ae176f86d2d04db853d8a9998557"
+      },
+      "harness_v3/budget.mjs": {
+        "file": "policies/base/harness_v3/budget.mjs",
+        "sha256": "e2f7d1a4dd62354e1be783924733ee11f8676427dff82775eeb65069be3870a6"
+      },
+      "harness_v3/calibration.mjs": {
+        "file": "policies/base/harness_v3/calibration.mjs",
+        "sha256": "0329807b619390b4f903be64eba1190100a0e150e835bcd640a9584d9cfb1204"
+      },
+      "harness_v3/channel.mjs": {
+        "file": "policies/base/harness_v3/channel.mjs",
+        "sha256": "28de93e3623a4a4b31eba47df327645a5a2869f34690b99a15f68294c4b5b546"
+      },
+      "harness_v3/errors.mjs": {
+        "file": "policies/base/harness_v3/errors.mjs",
+        "sha256": "043bb22be022407876ea72ab096f0d3c3573c28e1ad618a45bc8acda9437c91c"
+      },
+      "harness_v3/gateway.mjs": {
+        "file": "policies/inertia/harness_v3/gateway.mjs",
+        "sha256": "b01c951e83c0606a4e80f3d81e408a759ba2ac0b926000790c4dc8413b24f297"
+      },
+      "harness_v3/prompt.mjs": {
+        "file": "policies/inertia/harness_v3/prompt.mjs",
+        "sha256": "eeccfba7e86491f687c372973affd371f72a32de293c9355ef7f47686b346f3b"
+      },
+      "harness_v3/tasks.mjs": {
+        "file": "policies/inertia/harness_v3/tasks.mjs",
+        "sha256": "dc209904e0c26b426a233a21023568ac53178904063d6feb0b6e1f08e3f79233"
+      }
+    },
+    "inhand-angle": {
+      "agent_harness/agent_tools_v2.schema.json": {
+        "file": "policies/base/agent_harness/agent_tools_v2.schema.json",
+        "sha256": "54e30ba3c7a689cce80fe1844a5f2d9a17ec3a66759c3b48200cd2586810a044"
+      },
+      "codex/atom_policy_loop.mjs": {
+        "file": "policies/base/codex/atom_policy_loop.mjs",
+        "sha256": "c2ad4426695603b6569a2fd89d8d25935a1169ca1efb9d9b243f50b895dd27ce"
+      },
+      "harness_v3/boundary.mjs": {
+        "file": "policies/base/harness_v3/boundary.mjs",
+        "sha256": "65747cdeb90cb0ad37375676e16a768cfd5b937eaeaffa76fbeaf26927a8662c"
+      },
+      "harness_v3/budget.mjs": {
+        "file": "policies/base/harness_v3/budget.mjs",
+        "sha256": "e2f7d1a4dd62354e1be783924733ee11f8676427dff82775eeb65069be3870a6"
+      },
+      "harness_v3/calibration.mjs": {
+        "file": "policies/base/harness_v3/calibration.mjs",
+        "sha256": "0329807b619390b4f903be64eba1190100a0e150e835bcd640a9584d9cfb1204"
+      },
+      "harness_v3/channel.mjs": {
+        "file": "policies/base/harness_v3/channel.mjs",
+        "sha256": "28de93e3623a4a4b31eba47df327645a5a2869f34690b99a15f68294c4b5b546"
+      },
+      "harness_v3/errors.mjs": {
+        "file": "policies/base/harness_v3/errors.mjs",
+        "sha256": "043bb22be022407876ea72ab096f0d3c3573c28e1ad618a45bc8acda9437c91c"
+      },
+      "harness_v3/gateway.mjs": {
+        "file": "policies/inhand-free-force/harness_v3/gateway.mjs",
+        "sha256": "9b56d2bf524e89cecbb9f0aea9c740fe1fdb826c6bf243a0a091edfe0cd0e9cf"
+      },
+      "harness_v3/prompt.mjs": {
+        "file": "policies/inhand-free-force/harness_v3/prompt.mjs",
+        "sha256": "a435bce3eac517a34c049a5696de464bd69d2fe86a881af20d91abc8fbd75957"
+      },
+      "harness_v3/tasks.mjs": {
+        "file": "policies/inhand-angle/harness_v3/tasks.mjs",
+        "sha256": "85066aea99c268fdd82e97afeae2dcfa161e26bc4c88100faa8da64bfb50c5cd"
+      }
+    },
+    "inhand-free-force": {
+      "agent_harness/agent_tools_v2.schema.json": {
+        "file": "policies/base/agent_harness/agent_tools_v2.schema.json",
+        "sha256": "54e30ba3c7a689cce80fe1844a5f2d9a17ec3a66759c3b48200cd2586810a044"
+      },
+      "codex/atom_policy_loop.mjs": {
+        "file": "policies/base/codex/atom_policy_loop.mjs",
+        "sha256": "c2ad4426695603b6569a2fd89d8d25935a1169ca1efb9d9b243f50b895dd27ce"
+      },
+      "harness_v3/boundary.mjs": {
+        "file": "policies/base/harness_v3/boundary.mjs",
+        "sha256": "65747cdeb90cb0ad37375676e16a768cfd5b937eaeaffa76fbeaf26927a8662c"
+      },
+      "harness_v3/budget.mjs": {
+        "file": "policies/base/harness_v3/budget.mjs",
+        "sha256": "e2f7d1a4dd62354e1be783924733ee11f8676427dff82775eeb65069be3870a6"
+      },
+      "harness_v3/calibration.mjs": {
+        "file": "policies/base/harness_v3/calibration.mjs",
+        "sha256": "0329807b619390b4f903be64eba1190100a0e150e835bcd640a9584d9cfb1204"
+      },
+      "harness_v3/channel.mjs": {
+        "file": "policies/base/harness_v3/channel.mjs",
+        "sha256": "28de93e3623a4a4b31eba47df327645a5a2869f34690b99a15f68294c4b5b546"
+      },
+      "harness_v3/errors.mjs": {
+        "file": "policies/base/harness_v3/errors.mjs",
+        "sha256": "043bb22be022407876ea72ab096f0d3c3573c28e1ad618a45bc8acda9437c91c"
+      },
+      "harness_v3/gateway.mjs": {
+        "file": "policies/inhand-free-force/harness_v3/gateway.mjs",
+        "sha256": "9b56d2bf524e89cecbb9f0aea9c740fe1fdb826c6bf243a0a091edfe0cd0e9cf"
+      },
+      "harness_v3/prompt.mjs": {
+        "file": "policies/inhand-free-force/harness_v3/prompt.mjs",
+        "sha256": "a435bce3eac517a34c049a5696de464bd69d2fe86a881af20d91abc8fbd75957"
+      },
+      "harness_v3/tasks.mjs": {
+        "file": "policies/inhand-free-force/harness_v3/tasks.mjs",
+        "sha256": "fa5ae093b201091e1d7f97cd70cf34361d75152638ac5a96edf7faa5c50c68a3"
+      }
+    },
+    "mass": {
+      "agent_harness/agent_tools_v2.schema.json": {
+        "file": "policies/base/agent_harness/agent_tools_v2.schema.json",
+        "sha256": "54e30ba3c7a689cce80fe1844a5f2d9a17ec3a66759c3b48200cd2586810a044"
+      },
+      "codex/atom_policy_loop.mjs": {
+        "file": "policies/base/codex/atom_policy_loop.mjs",
+        "sha256": "c2ad4426695603b6569a2fd89d8d25935a1169ca1efb9d9b243f50b895dd27ce"
+      },
+      "harness_v3/boundary.mjs": {
+        "file": "policies/base/harness_v3/boundary.mjs",
+        "sha256": "65747cdeb90cb0ad37375676e16a768cfd5b937eaeaffa76fbeaf26927a8662c"
+      },
+      "harness_v3/budget.mjs": {
+        "file": "policies/base/harness_v3/budget.mjs",
+        "sha256": "e2f7d1a4dd62354e1be783924733ee11f8676427dff82775eeb65069be3870a6"
+      },
+      "harness_v3/calibration.mjs": {
+        "file": "policies/base/harness_v3/calibration.mjs",
+        "sha256": "0329807b619390b4f903be64eba1190100a0e150e835bcd640a9584d9cfb1204"
+      },
+      "harness_v3/channel.mjs": {
+        "file": "policies/base/harness_v3/channel.mjs",
+        "sha256": "28de93e3623a4a4b31eba47df327645a5a2869f34690b99a15f68294c4b5b546"
+      },
+      "harness_v3/errors.mjs": {
+        "file": "policies/base/harness_v3/errors.mjs",
+        "sha256": "043bb22be022407876ea72ab096f0d3c3573c28e1ad618a45bc8acda9437c91c"
+      },
+      "harness_v3/gateway.mjs": {
+        "file": "policies/base/harness_v3/gateway.mjs",
+        "sha256": "566475cdc2dde28a5173b6d6f87b80a1e99d44b854b874f318d740ae63e42318"
+      },
+      "harness_v3/prompt.mjs": {
+        "file": "policies/base/harness_v3/prompt.mjs",
+        "sha256": "b33df64c0753b85653cf9d33200aa9968e7c5bf40ab3ef6206482b4cd89d3a1e"
+      },
+      "harness_v3/tasks.mjs": {
+        "file": "policies/mass/harness_v3/tasks.mjs",
+        "sha256": "2c33ca6b39bd8ae63ccc677e93b7d81ab2950bedeb9e975eb9665a4ea66d70be"
+      }
+    },
+    "youngs": {
+      "agent_harness/agent_tools_v2.schema.json": {
+        "file": "policies/base/agent_harness/agent_tools_v2.schema.json",
+        "sha256": "54e30ba3c7a689cce80fe1844a5f2d9a17ec3a66759c3b48200cd2586810a044"
+      },
+      "codex/atom_policy_loop.mjs": {
+        "file": "policies/base/codex/atom_policy_loop.mjs",
+        "sha256": "c2ad4426695603b6569a2fd89d8d25935a1169ca1efb9d9b243f50b895dd27ce"
+      },
+      "harness_v3/boundary.mjs": {
+        "file": "policies/base/harness_v3/boundary.mjs",
+        "sha256": "65747cdeb90cb0ad37375676e16a768cfd5b937eaeaffa76fbeaf26927a8662c"
+      },
+      "harness_v3/budget.mjs": {
+        "file": "policies/base/harness_v3/budget.mjs",
+        "sha256": "e2f7d1a4dd62354e1be783924733ee11f8676427dff82775eeb65069be3870a6"
+      },
+      "harness_v3/calibration.mjs": {
+        "file": "policies/base/harness_v3/calibration.mjs",
+        "sha256": "0329807b619390b4f903be64eba1190100a0e150e835bcd640a9584d9cfb1204"
+      },
+      "harness_v3/channel.mjs": {
+        "file": "policies/base/harness_v3/channel.mjs",
+        "sha256": "28de93e3623a4a4b31eba47df327645a5a2869f34690b99a15f68294c4b5b546"
+      },
+      "harness_v3/errors.mjs": {
+        "file": "policies/base/harness_v3/errors.mjs",
+        "sha256": "043bb22be022407876ea72ab096f0d3c3573c28e1ad618a45bc8acda9437c91c"
+      },
+      "harness_v3/gateway.mjs": {
+        "file": "policies/inhand-free-force/harness_v3/gateway.mjs",
+        "sha256": "9b56d2bf524e89cecbb9f0aea9c740fe1fdb826c6bf243a0a091edfe0cd0e9cf"
+      },
+      "harness_v3/prompt.mjs": {
+        "file": "policies/inhand-free-force/harness_v3/prompt.mjs",
+        "sha256": "a435bce3eac517a34c049a5696de464bd69d2fe86a881af20d91abc8fbd75957"
+      },
+      "harness_v3/tasks.mjs": {
+        "file": "policies/youngs/harness_v3/tasks.mjs",
+        "sha256": "3910d87ef71f848d651f7d44fafd5cccf25c6d2c4353c9f92ec0320d5e0d89cb"
+      }
+    }
+  }
+}

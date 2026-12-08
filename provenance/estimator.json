@@ -1,0 +1,21 @@
+{
+  "source_id": "db220ff4639594b4c3bbd83c541b5d56e7ef687fa53662789b51fcb6a1aedcdd",
+  "checkpoint_sha256": "d36757da07350a20620ae027c76eafe9f88325b4950e973413ef8dcff36cf457",
+  "manifest_sha256": "64da3b0f8b1b258723abe34ca295154acfc2d458709641bbd540b7b243306289",
+  "frame_policy_sha256": "ce76b6e637f1d3c75587851aa0a14a5cca0b101eef530081561f78d4b43d743c",
+  "imagenet_initialization_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "original_sources": {
+    "extension/joint8_stage_priority_inputs.py": "64c5e08101c0e9abb7f117132af3f4642191052c73ba1238a253ea804d760525",
+    "extension/stage_priority24_v2.py": "b67a60334dc1d8b396630907c211f131df8d2d49ac1e5bcb519b91539aa29ccb",
+    "source/friction/dataset.py": "87a5c5589729de4146f349a577c88c10edbae51f0f27475335445c6561454821",
+    "source/friction/marker_repair.py": "d189b73630d4066ad88791b113c422ac0845752d92e6cf7f1ee714f984937a2e",
+    "source/friction/observations.py": "ea886b4ef0e41e6179db840a8ff6d9dbd05494fa333492ccf309ff79bbaeb9d7",
+    "source/friction/transformer.py": "b8d4eb35311d1fc375017d303fc28f5e020d159fdc684281eeb56f2efe9e7cfd",
+    "source/joint_predictor/data.py": "c6302c72f5a5452d802ff475e87d9b671f355e9c27b85386be3031a97baa8914",
+    "source/joint_predictor/equal_five.py": "6be2ad9d98c49f13c3c666f707c5676969cc0b4daba208cf2684b95119c0eced",
+    "source/joint_predictor/model.py": "465e19f88d236e595e60107f140206bff4cca4790541b4c2160247379fd2f9ae",
+    "source/joint_predictor/phase24_v2.py": "1163f8bb159edff69904824a91828b805ee1149fae06c7d974348ce5847d0426",
+    "source/joint_predictor/property_isolated.py": "5d7d41a5ebdc62ed1846ba11d27bbc4b5bdec4eecf3c0d04b9eedbd740c5b961",
+    "source/joint_predictor/recollect_data.py": "25c90d11673c2d5841c22fa4e6ed54b286fba25e6b35adbb8c5ec8313d64e24a"
+  }
+}

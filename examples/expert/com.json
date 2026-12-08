@@ -1,0 +1,10 @@
+{
+  "id": "main105-shared13-v1-com-com-v003-r1",
+  "task": "com",
+  "split": "validation",
+  "group_id": "com-v003",
+  "action_hz": 30,
+  "observation_hz": 30,
+  "action_sha256": "16e667f2b2afaedca9d28b59f31f67d80529cbcd5b5cb9accf4046d8d11bdcdc",
+  "file": "shared13.npz"
+}

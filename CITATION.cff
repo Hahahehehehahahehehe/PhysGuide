@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying PhysGuide paper. Xiyu Zhu, Yunfan Lou and Boxian Yao contributed equally. Zhibo Pang is the corresponding author."
+title: "PhysGuide: Steering Robotic Actions through Active Physical Perception"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Zhu
+    given-names: Xiyu
+    affiliation: Peking University
+  - family-names: Lou
+    given-names: Yunfan
+    affiliation: National University of Singapore
+  - family-names: Yao
+    given-names: Boxian
+    affiliation: Peking University
+  - family-names: Li
+    given-names: Weile
+    affiliation: ShanghaiTech University and Institute of AI for Industries
+  - family-names: Jin
+    given-names: Zinuo
+    affiliation: Peking University
+  - family-names: Han
+    given-names: Xuan
+    affiliation: Peking University
+  - family-names: Pang
+    given-names: Zhibo
+    affiliation: Peking University
+    email: zhibo.pang@pku.edu.cn
+contact:
+  - family-names: Pang
+    given-names: Zhibo
+    affiliation: Peking University
+    email: zhibo.pang@pku.edu.cn

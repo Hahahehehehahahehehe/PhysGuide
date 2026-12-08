@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UniVTAC v2 Agent-visible motion intent",
+  "description": "Agent只提交五种物理动作；环境按原物理评分自动终止，Agent无成功或放弃声明。",
+  "x-status": "five-physical-actions-environment-authoritative-success-CPU-tested-native-requalification-pending",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "TRACK_TCP"
+        },
+        "delta_position_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "TCP平移增量，单位米。"
+        },
+        "delta_rotation_rad": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "TCP旋转增量，rotation vector，单位弧度。"
+        },
+        "frame": {
+          "enum": [
+            "world",
+            "tool"
+          ],
+          "default": "world"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "可选的动作时长，单位秒；省略时由执行层规划。"
+        },
+        "end_linear_velocity_m_s": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "可选的运动终点TCP线速度，适用于运动中释放或跨块连续跟随；默认由执行层规划，不能与显式pivot并用。"
+        },
+        "end_angular_velocity_rad_s": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Endpoint TCP angular velocity in rad/s. With a pure timed pivot, uses a smooth exact circular trajectory with bounded acceleration and measured endpoint TCP speed qualification. Must align with delta_rotation_rad. Tangential linear velocity is derived; retain nonzero speed while opening if continuing along the orbit."
+        },
+        "pivot_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "可选的世界坐标转动中心；省略时绕当前TCP。"
+        },
+        "gripper_width_m": {
+          "type": "number",
+          "minimum": 0,
+          "description": "双指总开度目标（米），上限见当前公开能力。省略 gripper_at_fraction 或填 0 时立即切到开度控制，填正进度时到触发点才切换。TRACK_TCP 同时省略开度和夹力字段时，沿用原有夹爪控制模式和目标。"
+        },
+        "gripper_force_per_jaw_n": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "可选的实际接触夹力目标，每爪牛顿；仅在声明了双侧标定触觉力能力时开放，与开度互斥。"
+        },
+        "gripper_at_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1,
+          "default": 0,
+          "description": "配合 gripper_width_m 使用。默认 0，从首拍进入开度控制。大于 0 时，触发前完整保留原夹爪模式和目标，达到该轨迹进度后才从触发时的实测开度开始改变目标。1 没有剩余执行时间。"
+        },
+        "target_tcp_wxyz": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 7,
+          "maxItems": 7,
+          "description": "可选的单个世界坐标TCP目标[x,y,z,qw,qx,qy,qz]，单位四元数。与增量、frame和pivot互斥；跨观察块不因实测跟踪滞后而移动目标。"
+        },
+        "gripper_force_ramp_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "物理夹力线性过渡时间，秒；从上一个已建立的夹力指令出发，须在显式动作窗口内完成。"
+        },
+        "target_linear_velocity_m_s": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "显式TCP线速度目标（m/s），含零；在 duration_s 内从起始速度参考线性过渡，位姿是反馈锚点。与两种 end_* 末端速度字段及 pivot_m 互斥。"
+        },
+        "target_angular_velocity_rad_s": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "显式TCP角速度目标（rad/s），含零；与线速度目标采用相同原生时钟。与两种 end_* 末端速度字段及 pivot_m 互斥。"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "delta_position_m"
+          ]
+        },
+        {
+          "required": [
+            "delta_rotation_rad"
+          ]
+        },
+        {
+          "required": [
+            "target_tcp_wxyz"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "gripper_at_fraction": [
+          "gripper_width_m"
+        ],
+        "target_linear_velocity_m_s": [
+          "duration_s"
+        ],
+        "target_angular_velocity_rad_s": [
+          "duration_s"
+        ],
+        "gripper_force_ramp_s": [
+          "gripper_force_per_jaw_n",
+          "duration_s"
+        ]
+      },
+      "not": {
+        "required": [
+          "gripper_width_m",
+          "gripper_force_per_jaw_n"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              { "required": ["target_linear_velocity_m_s"] },
+              { "required": ["target_angular_velocity_rad_s"] }
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["end_linear_velocity_m_s"] },
+                { "required": ["end_angular_velocity_rad_s"] },
+                { "required": ["pivot_m"] }
+              ]
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "pivot_m",
+              "end_linear_velocity_m_s"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "target_tcp_wxyz",
+              "delta_position_m"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "target_tcp_wxyz",
+              "delta_rotation_rad"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "target_tcp_wxyz",
+              "frame"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "target_tcp_wxyz",
+              "pivot_m"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "SET_GRIPPER"
+        },
+        "gripper_width_m": {
+          "type": "number",
+          "minimum": 0,
+          "description": "双指总开度，单位米；上限由当前公开能力约束给出。"
+        },
+        "gripper_force_per_jaw_n": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "实际接触夹力目标，每爪牛顿；与开度互斥，要求双侧标定触觉力能力。"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "参考轨迹时长（仿真秒），省略时由执行层规划。开度合拢若在窗口末尾未到位，会保持原目标最多额外等待 0.15 仿真秒，进原容差即结束，受剩余步预算限制。"
+        },
+        "gripper_force_ramp_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "物理夹力线性过渡时间，秒；从上一个已建立的夹力指令出发，须在显式动作窗口内完成。"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "gripper_width_m"
+          ]
+        },
+        {
+          "required": [
+            "gripper_force_per_jaw_n"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "gripper_force_ramp_s": [
+          "gripper_force_per_jaw_n",
+          "duration_s"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "HOLD"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "可选的动作时长，单位秒；省略时由执行层规划。"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "STOP"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "Registered physical fixture actuator",
+      "description": "Set a registered physical fixture actuator. The executor owns the device allowlist, native command mapping, drive caps and effective-step readback. No task stages, object or gel state setters, Python paths, motor arrays or policy callbacks are accepted.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "device_id",
+        "enabled"
+      ],
+      "properties": {
+        "action": {
+          "const": "SET_ACTUATOR"
+        },
+        "device_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional actuation/readback window; default one native control interval."
+        }
+      }
+    }
+  ]
+}

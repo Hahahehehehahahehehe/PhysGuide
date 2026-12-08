@@ -1,0 +1,116 @@
+"""Plan or launch a pinned native simulation fixture with portable host paths."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+BASE = Path(__file__).resolve().parent
+PROFILES = BASE / "profiles"
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def check_inputs(profile, assets):
+    for target, role in profile["input_mounts"].items():
+        if not (assets / role).exists():
+            raise FileNotFoundError(f"Missing fixture input {role} for {target}")
+    identity = json.loads((BASE / "native/profiles.json").read_text(encoding="utf-8"))[
+        profile["native_code_id"]
+    ]
+    tree = (
+        assets
+        / profile["input_mounts"][
+            "/workspace/friction" if profile["task"] == "youngs" else "/harness-code"
+        ]
+    )
+    for name, module in identity["modules"].items():
+        if digest(tree / name) != module["sha256"]:
+            raise ValueError(f"Native code differs from the recorded task revision: {name}")
+    if "/live-contract.json" in profile["input_mounts"]:
+        contract = json.loads(
+            (assets / profile["input_mounts"]["/live-contract.json"]).read_bytes()
+        )
+        if contract["task"] != profile["task"] or contract["case_id"] != profile["case_id"]:
+            raise ValueError("Native contract identifies a different fixture")
+
+
+def docker_command(profile, assets, out, gpu, cpu_list, uid):
+    result = [
+        "docker",
+        "run",
+        "--rm",
+        "--init",
+        "--gpus",
+        f"device={gpu}",
+        *profile["docker_limits"],
+        "--entrypoint",
+        profile["entrypoint"],
+    ]
+    if profile["workdir"]:
+        result.extend(["--workdir", profile["workdir"]])
+    env = dict(profile["environment"], JOINT8_CPU_LIST=cpu_list)
+    if profile["task"] != "youngs":
+        env.update(MAIN8_COLLECTION_OWNER_UID=str(uid), MAIN8_COLLECTION_GPU=str(gpu))
+    for key, value in sorted(env.items()):
+        result.extend(["--env", f"{key}={value}"])
+    for target, role in profile["input_mounts"].items():
+        result.extend(["--volume", f"{assets / role}:{target}:ro"])
+    for target, rel in profile["output_mounts"].items():
+        result.extend(["--volume", f"{out / rel}:{target}"])
+    result.extend([profile["image"], *profile["arguments"]])
+    return result
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("mode", choices=["plan", "check", "run"])
+    cli.add_argument("profile", choices=sorted(p.stem for p in PROFILES.glob("*.json")))
+    cli.add_argument(
+        "--assets", type=Path, required=True, help="this particular fixture's input directory"
+    )
+    cli.add_argument("--out", type=Path, required=True, help="a fresh native output directory")
+    cli.add_argument("--gpu", type=int, default=0)
+    cli.add_argument("--cpus", help="comma-separated available CPU numbers")
+    cli.add_argument("--uid", type=int, default=os.getuid() if hasattr(os, "getuid") else 0)
+    args = cli.parse_args()
+    if args.gpu < 0 or args.uid < 0:
+        cli.error("GPU and UID must be nonnegative")
+    available = (
+        sorted(os.sched_getaffinity(0))
+        if hasattr(os, "sched_getaffinity")
+        else list(range(os.cpu_count() or 1))
+    )
+    cpus = args.cpus or ",".join(map(str, available[:4]))
+    if not re.fullmatch(r"\d+(,\d+)*", cpus):
+        cli.error("--cpus expects a comma-separated list of CPU numbers")
+    profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
+    assets, out = args.assets.resolve(), args.out.resolve()
+    command = docker_command(profile, assets, out, args.gpu, cpus, args.uid)
+    if args.mode == "plan":
+        print(shlex.join(command))
+        return
+    check_inputs(profile, assets)
+    image_id = subprocess.check_output(
+        ["docker", "image", "inspect", "--format", "{{.Id}}", profile["image"]], text=True
+    ).strip()
+    if image_id != profile["image"]:
+        raise ValueError("Simulator image does not match the recorded digest")
+    if args.mode == "check":
+        print(f"Verified {args.profile} inputs and image {image_id}")
+        return
+    out.mkdir(parents=True, exist_ok=False)
+    for relative in set(profile["output_mounts"].values()) - {"."}:
+        (out / relative).mkdir()
+    subprocess.run(command, check=True)
+
+
+if __name__ == "__main__":
+    main()

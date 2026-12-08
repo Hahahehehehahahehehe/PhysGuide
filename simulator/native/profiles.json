@@ -1,0 +1,3675 @@
+{
+  "0682375164b7eda4f92324f0896443a2ec908754261633624569d4ec66e5e012": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "04aa9f6c535b4d7b08237873fa6d9bf1727eb2d76f8c3cc2aa3950d4ade85441",
+        "source": "common/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/complete_learned_session.py": {
+        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "source": "common/agent_harness/complete_learned_session.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "source": "common/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/complete_probe_scene_policy.py": {
+        "sha256": "4cf715c8bc98904a26950f7492feb0dbd2686b5ce79fe196c20a42ea0ccb8122",
+        "source": "common/agent_harness/complete_probe_scene_policy.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/damped_release.py": {
+        "sha256": "8e96ed35ed21c01ef29beba93fce798dcc88d6b6148f59da72a1552b798e826c",
+        "source": "common/agent_harness/damped_release.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_industrial_probe.py": {
+        "sha256": "330772122c29c3d3889452bea956089284289f3e95df9b5f8dbdce57bf30a8b7",
+        "source": "common/agent_harness/fixed_industrial_probe.py"
+      },
+      "agent_harness/fixed_payload_probe.py": {
+        "sha256": "5e9a450f8c287e49c0ef22009eb48b4508b6d1ae22aaa014879543a12d9989aa",
+        "source": "common/agent_harness/fixed_payload_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "6fedb5320706751068cfa1d7e2ef3421550db22b276de9b0d96ff09091ff3063",
+        "source": "common/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inhand_free_scene.py": {
+        "sha256": "5aedd707d7599efafc5a63ab0ba6108f75a9fdf316fc2c7222063a72f3bd86b8",
+        "source": "common/agent_harness/inhand_free_scene.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_industrial_worker.py": {
+        "sha256": "18e19619b3ef16daef3281ba32d546cb7946772b607bbafea8229961eda44576",
+        "source": "common/agent_harness/live_industrial_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "edced022bc0d454f17c47c49b3762083c50c4365794c59913a852bec635f7bf8",
+        "source": "common/agent_harness/live_session.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "210d9258094905f8bed18abde831a7cd055379e93267811e235eac312f8f1eaa",
+        "source": "common/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "7d2f25de3caed91603588c04c350c133a33bef896fdd56ee8811b1a2571d3fbb",
+        "source": "common/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe6_collection_adapter.py": {
+        "sha256": "08004be37240875e312073d6e6e6f90c8a9be076ada92f54e8a779546e82b4b0",
+        "source": "common/agent_harness/probe6_collection_adapter.py"
+      },
+      "agent_harness/probe6_legacy_sampling.py": {
+        "sha256": "6e41940074a6c4aef6900f967362dc270cb2a37c9bc95e8946f53fc314f3d24e",
+        "source": "common/agent_harness/probe6_legacy_sampling.py"
+      },
+      "agent_harness/probe6_speed_profile.py": {
+        "sha256": "a5833af1d2e7f6c4f788278f611dac5f54a6ef8f0f600e5e77269aad43922153",
+        "source": "common/agent_harness/probe6_speed_profile.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "9a873fab623426030cbf3c964afde939c66ef115c8f7b275978bb415923fdd6e",
+        "source": "industrial/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "419dd401b2e33ccc3504a82b62e20b4921e1b38f111466983684cfe603cf2737",
+        "source": "common/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "baac70d96eb597beba2673283f9a2a33f98011d805dae82358bf5dcb7dc05fb4",
+        "source": "common/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe_driver_owner.py": {
+        "sha256": "caac82a4777e16b3347c8d1bfc7e84df64708e9b0360f99cbf91d9de64b67cb0",
+        "source": "common/agent_harness/probe_driver_owner.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/rotation_velocity.py": {
+        "sha256": "11723eee1c6237de5e9e0f17d279cdc7baa864827f3f1c68ce6f8eb81dc49069",
+        "source": "common/agent_harness/rotation_velocity.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "8085055ca07fc5ebbde3bf9b9a62abed7f827626cc5726dfdeaa9c3d46439df9",
+        "source": "common/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "c37e9700a2351e96ce742885b18f8dc7728c33cbf8aec1e3b2424b7dac9bd2a8",
+        "source": "common/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "8d779fcb96f4338855d371a0bd522a9caa0d834b73e9e93c5d9142afc44704a0",
+        "source": "common/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "3149ef14c7a8847fa5062ec214e7622b05cb13dca019260af36dfb6d50397469",
+        "source": "common/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "f9e6006670cdf01b996007eeda2acb4cc142693d3b53ac58b5d456b59e691bbb",
+        "source": "common/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "71d653faa5f448ea40fd8388d9c35f730547282beb82b1fa3e6f4b0967d9da19",
+        "source": "common/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "industrial"
+  },
+  "0bce71c09f4ae371e76456d07b2e234ac5890bd2a43855fa9ee6d0fcf41b2862": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "2f1b11da315c29eaf31773094819fd72476157caad3d1f39c2e6ae7bc43f4a0a",
+        "source": "inhand-free-force/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/complete_learned_session.py": {
+        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "source": "common/agent_harness/complete_learned_session.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "0d5099f1c6ffc5563bd63515d236bf755e86bfbac55ed44e3b24b3ef268d94aa",
+        "source": "inhand-free-force/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/complete_probe_scene_policy.py": {
+        "sha256": "4cf715c8bc98904a26950f7492feb0dbd2686b5ce79fe196c20a42ea0ccb8122",
+        "source": "common/agent_harness/complete_probe_scene_policy.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/damped_release.py": {
+        "sha256": "8e96ed35ed21c01ef29beba93fce798dcc88d6b6148f59da72a1552b798e826c",
+        "source": "common/agent_harness/damped_release.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_inhand_probe.py": {
+        "sha256": "7ef85e681d43662256dcb04048889abbb45332c9b8310575d550dab5d3f5b66a",
+        "source": "common/agent_harness/fixed_inhand_probe.py"
+      },
+      "agent_harness/fixed_payload_probe.py": {
+        "sha256": "5e9a450f8c287e49c0ef22009eb48b4508b6d1ae22aaa014879543a12d9989aa",
+        "source": "common/agent_harness/fixed_payload_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "6fedb5320706751068cfa1d7e2ef3421550db22b276de9b0d96ff09091ff3063",
+        "source": "common/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inhand_fem_table_baseline.py": {
+        "sha256": "92d238df9d4b009d78c3f5f9171b171b5e69aa24a4d7f9edd8ce5a985eddbda9",
+        "source": "common/agent_harness/inhand_fem_table_baseline.py"
+      },
+      "agent_harness/inhand_free_scene.py": {
+        "sha256": "5aedd707d7599efafc5a63ab0ba6108f75a9fdf316fc2c7222063a72f3bd86b8",
+        "source": "common/agent_harness/inhand_free_scene.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/inhand_table_contact_ablation.py": {
+        "sha256": "e6f5e04459ac744162eaff451eab7bfa1a39fba246eb43ceac90488e72fb6eac",
+        "source": "common/agent_harness/inhand_table_contact_ablation.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_inhand_worker.py": {
+        "sha256": "30e007430ad4ec86446b47eadb372a1b0eb1f638afe2769eb75ea9d785a667d0",
+        "source": "common/agent_harness/live_inhand_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "edced022bc0d454f17c47c49b3762083c50c4365794c59913a852bec635f7bf8",
+        "source": "common/agent_harness/live_session.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "210d9258094905f8bed18abde831a7cd055379e93267811e235eac312f8f1eaa",
+        "source": "common/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "7d2f25de3caed91603588c04c350c133a33bef896fdd56ee8811b1a2571d3fbb",
+        "source": "common/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe6_collection_adapter.py": {
+        "sha256": "08004be37240875e312073d6e6e6f90c8a9be076ada92f54e8a779546e82b4b0",
+        "source": "common/agent_harness/probe6_collection_adapter.py"
+      },
+      "agent_harness/probe6_legacy_sampling.py": {
+        "sha256": "6e41940074a6c4aef6900f967362dc270cb2a37c9bc95e8946f53fc314f3d24e",
+        "source": "common/agent_harness/probe6_legacy_sampling.py"
+      },
+      "agent_harness/probe6_speed_profile.py": {
+        "sha256": "67f0fee8a820fd1df8241f4ecc1830a8ecd595fb74b2993563c39d2ea63bf089",
+        "source": "inhand-free-force/agent_harness/probe6_speed_profile.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "7dd02ecaf1b0871fbe3a4074c097ff0d3c6e5d5d435668f1a4d91c308a2b7f9e",
+        "source": "inhand-free-force/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "419dd401b2e33ccc3504a82b62e20b4921e1b38f111466983684cfe603cf2737",
+        "source": "common/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "baac70d96eb597beba2673283f9a2a33f98011d805dae82358bf5dcb7dc05fb4",
+        "source": "common/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe7_scene_cleanup.py": {
+        "sha256": "1656bd55fcd57fadc86117135f525c426eec51ec02a76d0be47b488025ed5851",
+        "source": "common/agent_harness/probe7_scene_cleanup.py"
+      },
+      "agent_harness/probe_driver_owner.py": {
+        "sha256": "caac82a4777e16b3347c8d1bfc7e84df64708e9b0360f99cbf91d9de64b67cb0",
+        "source": "common/agent_harness/probe_driver_owner.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/rotation_velocity.py": {
+        "sha256": "11723eee1c6237de5e9e0f17d279cdc7baa864827f3f1c68ce6f8eb81dc49069",
+        "source": "common/agent_harness/rotation_velocity.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "8085055ca07fc5ebbde3bf9b9a62abed7f827626cc5726dfdeaa9c3d46439df9",
+        "source": "common/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "c37e9700a2351e96ce742885b18f8dc7728c33cbf8aec1e3b2424b7dac9bd2a8",
+        "source": "common/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "8d779fcb96f4338855d371a0bd522a9caa0d834b73e9e93c5d9142afc44704a0",
+        "source": "common/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "3149ef14c7a8847fa5062ec214e7622b05cb13dca019260af36dfb6d50397469",
+        "source": "common/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "e04d1ceaa022f3bafe8a9c156c48ca3e7e1bbabed0ed191620f5b3a0cfb7bdb3",
+        "source": "inhand-free-force/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "f27e1c1c30baea51e1d823820caac28a2d9b5d29327196258bdb13ac4d0ecd5a",
+        "source": "inhand-free-force/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "inhand-free-force"
+  },
+  "2ba292d30ef0ccf47ce692f82c1250f0d602467f471bbb5265d2f38dcb7147e5": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "04aa9f6c535b4d7b08237873fa6d9bf1727eb2d76f8c3cc2aa3950d4ade85441",
+        "source": "common/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/complete_learned_session.py": {
+        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "source": "common/agent_harness/complete_learned_session.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "source": "common/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/complete_probe_scene_policy.py": {
+        "sha256": "4cf715c8bc98904a26950f7492feb0dbd2686b5ce79fe196c20a42ea0ccb8122",
+        "source": "common/agent_harness/complete_probe_scene_policy.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/fixed_slider_probe.py": {
+        "sha256": "0eea743672e21347b433df54ea9b80c7605eff47eecd4f9f9a5928f04b23e641",
+        "source": "common/agent_harness/fixed_slider_probe.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "6fedb5320706751068cfa1d7e2ef3421550db22b276de9b0d96ff09091ff3063",
+        "source": "common/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inhand_free_scene.py": {
+        "sha256": "5aedd707d7599efafc5a63ab0ba6108f75a9fdf316fc2c7222063a72f3bd86b8",
+        "source": "common/agent_harness/inhand_free_scene.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_friction_worker.py": {
+        "sha256": "391d40536fa202b8bb8e00a15adb90b266054584a3a075a40d8837606540db53",
+        "source": "common/agent_harness/live_friction_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "edced022bc0d454f17c47c49b3762083c50c4365794c59913a852bec635f7bf8",
+        "source": "common/agent_harness/live_session.py"
+      },
+      "agent_harness/live_slider_worker.py": {
+        "sha256": "8e6ffd6928d23c1a586c35e81d40ad95e0b518fd516dffd564a583629639f9d0",
+        "source": "common/agent_harness/live_slider_worker.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "210d9258094905f8bed18abde831a7cd055379e93267811e235eac312f8f1eaa",
+        "source": "common/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_control_capability.py": {
+        "sha256": "49379607dc316350cf80a5d561d8110df742dc86f69a5c2626b3bb3a9bac41df",
+        "source": "common/agent_harness/mass_control_capability.py"
+      },
+      "agent_harness/mass_evaluation.py": {
+        "sha256": "0c1d6e7d7af3476ea8612ebd836601c661d4567f6fd2f3ad6a0a0f13b68446c9",
+        "source": "common/agent_harness/mass_evaluation.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "7d2f25de3caed91603588c04c350c133a33bef896fdd56ee8811b1a2571d3fbb",
+        "source": "common/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe6_collection_adapter.py": {
+        "sha256": "08004be37240875e312073d6e6e6f90c8a9be076ada92f54e8a779546e82b4b0",
+        "source": "common/agent_harness/probe6_collection_adapter.py"
+      },
+      "agent_harness/probe6_legacy_sampling.py": {
+        "sha256": "6e41940074a6c4aef6900f967362dc270cb2a37c9bc95e8946f53fc314f3d24e",
+        "source": "common/agent_harness/probe6_legacy_sampling.py"
+      },
+      "agent_harness/probe6_speed_profile.py": {
+        "sha256": "4f3bad48365712da0ee911ed810846c69d115440dda02a7178d977579d6176f8",
+        "source": "friction/agent_harness/probe6_speed_profile.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "9c1fd83e700ab40c205ff2bf39f6a2b42187e71e4e2a30c595cc4fe9129a2cc0",
+        "source": "common/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "419dd401b2e33ccc3504a82b62e20b4921e1b38f111466983684cfe603cf2737",
+        "source": "common/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "0450537235e79466e19c6e628654e748282b70b5dcf56a718c08a7e019a2ea36",
+        "source": "friction/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe_driver_owner.py": {
+        "sha256": "caac82a4777e16b3347c8d1bfc7e84df64708e9b0360f99cbf91d9de64b67cb0",
+        "source": "common/agent_harness/probe_driver_owner.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/rotation_velocity.py": {
+        "sha256": "11723eee1c6237de5e9e0f17d279cdc7baa864827f3f1c68ce6f8eb81dc49069",
+        "source": "common/agent_harness/rotation_velocity.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "8085055ca07fc5ebbde3bf9b9a62abed7f827626cc5726dfdeaa9c3d46439df9",
+        "source": "common/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "c37e9700a2351e96ce742885b18f8dc7728c33cbf8aec1e3b2424b7dac9bd2a8",
+        "source": "common/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "8d779fcb96f4338855d371a0bd522a9caa0d834b73e9e93c5d9142afc44704a0",
+        "source": "common/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "3149ef14c7a8847fa5062ec214e7622b05cb13dca019260af36dfb6d50397469",
+        "source": "common/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "f9e6006670cdf01b996007eeda2acb4cc142693d3b53ac58b5d456b59e691bbb",
+        "source": "common/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "71d653faa5f448ea40fd8388d9c35f730547282beb82b1fa3e6f4b0967d9da19",
+        "source": "common/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "friction"
+  },
+  "35d4174129d1b4f472af0ecd492ba2db8e527678f938284d7b22517a8b778829": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "04aa9f6c535b4d7b08237873fa6d9bf1727eb2d76f8c3cc2aa3950d4ade85441",
+        "source": "common/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/complete_learned_session.py": {
+        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "source": "common/agent_harness/complete_learned_session.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "source": "common/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/complete_probe_scene_policy.py": {
+        "sha256": "4cf715c8bc98904a26950f7492feb0dbd2686b5ce79fe196c20a42ea0ccb8122",
+        "source": "common/agent_harness/complete_probe_scene_policy.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "6fedb5320706751068cfa1d7e2ef3421550db22b276de9b0d96ff09091ff3063",
+        "source": "common/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inhand_free_scene.py": {
+        "sha256": "5aedd707d7599efafc5a63ab0ba6108f75a9fdf316fc2c7222063a72f3bd86b8",
+        "source": "common/agent_harness/inhand_free_scene.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_com_worker.py": {
+        "sha256": "47d213118c34757d679d27cc3e83043a252845f373b814b9c3e684b3745e2514",
+        "source": "common/agent_harness/live_com_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "edced022bc0d454f17c47c49b3762083c50c4365794c59913a852bec635f7bf8",
+        "source": "common/agent_harness/live_session.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "210d9258094905f8bed18abde831a7cd055379e93267811e235eac312f8f1eaa",
+        "source": "common/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "7d2f25de3caed91603588c04c350c133a33bef896fdd56ee8811b1a2571d3fbb",
+        "source": "common/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe6_collection_adapter.py": {
+        "sha256": "08004be37240875e312073d6e6e6f90c8a9be076ada92f54e8a779546e82b4b0",
+        "source": "common/agent_harness/probe6_collection_adapter.py"
+      },
+      "agent_harness/probe6_legacy_sampling.py": {
+        "sha256": "6e41940074a6c4aef6900f967362dc270cb2a37c9bc95e8946f53fc314f3d24e",
+        "source": "common/agent_harness/probe6_legacy_sampling.py"
+      },
+      "agent_harness/probe6_speed_profile.py": {
+        "sha256": "a5833af1d2e7f6c4f788278f611dac5f54a6ef8f0f600e5e77269aad43922153",
+        "source": "common/agent_harness/probe6_speed_profile.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "9c1fd83e700ab40c205ff2bf39f6a2b42187e71e4e2a30c595cc4fe9129a2cc0",
+        "source": "common/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "419dd401b2e33ccc3504a82b62e20b4921e1b38f111466983684cfe603cf2737",
+        "source": "common/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "baac70d96eb597beba2673283f9a2a33f98011d805dae82358bf5dcb7dc05fb4",
+        "source": "common/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/rotation_velocity.py": {
+        "sha256": "11723eee1c6237de5e9e0f17d279cdc7baa864827f3f1c68ce6f8eb81dc49069",
+        "source": "common/agent_harness/rotation_velocity.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "8085055ca07fc5ebbde3bf9b9a62abed7f827626cc5726dfdeaa9c3d46439df9",
+        "source": "common/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "c37e9700a2351e96ce742885b18f8dc7728c33cbf8aec1e3b2424b7dac9bd2a8",
+        "source": "common/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "8d779fcb96f4338855d371a0bd522a9caa0d834b73e9e93c5d9142afc44704a0",
+        "source": "common/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "3149ef14c7a8847fa5062ec214e7622b05cb13dca019260af36dfb6d50397469",
+        "source": "common/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "f9e6006670cdf01b996007eeda2acb4cc142693d3b53ac58b5d456b59e691bbb",
+        "source": "common/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "71d653faa5f448ea40fd8388d9c35f730547282beb82b1fa3e6f4b0967d9da19",
+        "source": "common/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "com"
+  },
+  "7072de441371e835ccbd69ba44016aec1ddfe143ae6774bdbd5e6cbce28f3d28": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "04aa9f6c535b4d7b08237873fa6d9bf1727eb2d76f8c3cc2aa3950d4ade85441",
+        "source": "common/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/complete_learned_session.py": {
+        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "source": "common/agent_harness/complete_learned_session.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "source": "common/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/complete_probe_scene_policy.py": {
+        "sha256": "4cf715c8bc98904a26950f7492feb0dbd2686b5ce79fe196c20a42ea0ccb8122",
+        "source": "common/agent_harness/complete_probe_scene_policy.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/damped_release.py": {
+        "sha256": "8e96ed35ed21c01ef29beba93fce798dcc88d6b6148f59da72a1552b798e826c",
+        "source": "common/agent_harness/damped_release.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_payload_probe.py": {
+        "sha256": "5e9a450f8c287e49c0ef22009eb48b4508b6d1ae22aaa014879543a12d9989aa",
+        "source": "common/agent_harness/fixed_payload_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "6fedb5320706751068cfa1d7e2ef3421550db22b276de9b0d96ff09091ff3063",
+        "source": "common/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inhand_free_scene.py": {
+        "sha256": "5aedd707d7599efafc5a63ab0ba6108f75a9fdf316fc2c7222063a72f3bd86b8",
+        "source": "common/agent_harness/inhand_free_scene.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_payload_worker.py": {
+        "sha256": "6c61173aa46d04247e40611dd6c0b1f2ed933daa74c0e73a81a7f70fc3f741e9",
+        "source": "common/agent_harness/live_payload_worker.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "edced022bc0d454f17c47c49b3762083c50c4365794c59913a852bec635f7bf8",
+        "source": "common/agent_harness/live_session.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "210d9258094905f8bed18abde831a7cd055379e93267811e235eac312f8f1eaa",
+        "source": "common/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "7d2f25de3caed91603588c04c350c133a33bef896fdd56ee8811b1a2571d3fbb",
+        "source": "common/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/physical_actuators.py": {
+        "sha256": "f69d58fbf15e530c8c1f5afb939f3a5c1d615509175086be12534117456590a5",
+        "source": "common/agent_harness/physical_actuators.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe6_collection_adapter.py": {
+        "sha256": "08004be37240875e312073d6e6e6f90c8a9be076ada92f54e8a779546e82b4b0",
+        "source": "common/agent_harness/probe6_collection_adapter.py"
+      },
+      "agent_harness/probe6_legacy_sampling.py": {
+        "sha256": "6e41940074a6c4aef6900f967362dc270cb2a37c9bc95e8946f53fc314f3d24e",
+        "source": "common/agent_harness/probe6_legacy_sampling.py"
+      },
+      "agent_harness/probe6_speed_profile.py": {
+        "sha256": "a5833af1d2e7f6c4f788278f611dac5f54a6ef8f0f600e5e77269aad43922153",
+        "source": "common/agent_harness/probe6_speed_profile.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "41e89410a4539d2ddf3691843648a480faf3cec52c3e68d170a998bb8bb8ea71",
+        "source": "payload/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "419dd401b2e33ccc3504a82b62e20b4921e1b38f111466983684cfe603cf2737",
+        "source": "common/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "baac70d96eb597beba2673283f9a2a33f98011d805dae82358bf5dcb7dc05fb4",
+        "source": "common/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe_driver_owner.py": {
+        "sha256": "caac82a4777e16b3347c8d1bfc7e84df64708e9b0360f99cbf91d9de64b67cb0",
+        "source": "common/agent_harness/probe_driver_owner.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/rotation_velocity.py": {
+        "sha256": "11723eee1c6237de5e9e0f17d279cdc7baa864827f3f1c68ce6f8eb81dc49069",
+        "source": "common/agent_harness/rotation_velocity.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "8085055ca07fc5ebbde3bf9b9a62abed7f827626cc5726dfdeaa9c3d46439df9",
+        "source": "common/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_payload_roundtrip.py": {
+        "sha256": "22665bb3500d1c132d87fada560f8466026cbde8b58bfe964d619eac795f7c1d",
+        "source": "common/agent_harness/v2_payload_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "c37e9700a2351e96ce742885b18f8dc7728c33cbf8aec1e3b2424b7dac9bd2a8",
+        "source": "common/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "8d779fcb96f4338855d371a0bd522a9caa0d834b73e9e93c5d9142afc44704a0",
+        "source": "common/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "3149ef14c7a8847fa5062ec214e7622b05cb13dca019260af36dfb6d50397469",
+        "source": "common/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "f9e6006670cdf01b996007eeda2acb4cc142693d3b53ac58b5d456b59e691bbb",
+        "source": "common/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "71d653faa5f448ea40fd8388d9c35f730547282beb82b1fa3e6f4b0967d9da19",
+        "source": "common/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "payload"
+  },
+  "8958daecf0e599099ac1229bf947f3374d1de3ad44a2f6b2c34cc3ba6383c973": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "2f1b11da315c29eaf31773094819fd72476157caad3d1f39c2e6ae7bc43f4a0a",
+        "source": "inhand-free-force/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/complete_learned_session.py": {
+        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "source": "common/agent_harness/complete_learned_session.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "0d5099f1c6ffc5563bd63515d236bf755e86bfbac55ed44e3b24b3ef268d94aa",
+        "source": "inhand-free-force/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/complete_probe_scene_policy.py": {
+        "sha256": "4cf715c8bc98904a26950f7492feb0dbd2686b5ce79fe196c20a42ea0ccb8122",
+        "source": "common/agent_harness/complete_probe_scene_policy.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/damped_release.py": {
+        "sha256": "8e96ed35ed21c01ef29beba93fce798dcc88d6b6148f59da72a1552b798e826c",
+        "source": "common/agent_harness/damped_release.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_inhand_probe.py": {
+        "sha256": "7ef85e681d43662256dcb04048889abbb45332c9b8310575d550dab5d3f5b66a",
+        "source": "common/agent_harness/fixed_inhand_probe.py"
+      },
+      "agent_harness/fixed_payload_probe.py": {
+        "sha256": "5e9a450f8c287e49c0ef22009eb48b4508b6d1ae22aaa014879543a12d9989aa",
+        "source": "common/agent_harness/fixed_payload_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "6fedb5320706751068cfa1d7e2ef3421550db22b276de9b0d96ff09091ff3063",
+        "source": "common/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inhand_fem_table_baseline.py": {
+        "sha256": "92d238df9d4b009d78c3f5f9171b171b5e69aa24a4d7f9edd8ce5a985eddbda9",
+        "source": "common/agent_harness/inhand_fem_table_baseline.py"
+      },
+      "agent_harness/inhand_free_scene.py": {
+        "sha256": "5aedd707d7599efafc5a63ab0ba6108f75a9fdf316fc2c7222063a72f3bd86b8",
+        "source": "common/agent_harness/inhand_free_scene.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/inhand_table_contact_ablation.py": {
+        "sha256": "e6f5e04459ac744162eaff451eab7bfa1a39fba246eb43ceac90488e72fb6eac",
+        "source": "common/agent_harness/inhand_table_contact_ablation.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_inhand_worker.py": {
+        "sha256": "30e007430ad4ec86446b47eadb372a1b0eb1f638afe2769eb75ea9d785a667d0",
+        "source": "common/agent_harness/live_inhand_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "edced022bc0d454f17c47c49b3762083c50c4365794c59913a852bec635f7bf8",
+        "source": "common/agent_harness/live_session.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "210d9258094905f8bed18abde831a7cd055379e93267811e235eac312f8f1eaa",
+        "source": "common/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "7d2f25de3caed91603588c04c350c133a33bef896fdd56ee8811b1a2571d3fbb",
+        "source": "common/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe6_collection_adapter.py": {
+        "sha256": "08004be37240875e312073d6e6e6f90c8a9be076ada92f54e8a779546e82b4b0",
+        "source": "common/agent_harness/probe6_collection_adapter.py"
+      },
+      "agent_harness/probe6_legacy_sampling.py": {
+        "sha256": "6e41940074a6c4aef6900f967362dc270cb2a37c9bc95e8946f53fc314f3d24e",
+        "source": "common/agent_harness/probe6_legacy_sampling.py"
+      },
+      "agent_harness/probe6_speed_profile.py": {
+        "sha256": "67f0fee8a820fd1df8241f4ecc1830a8ecd595fb74b2993563c39d2ea63bf089",
+        "source": "inhand-free-force/agent_harness/probe6_speed_profile.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "7dd02ecaf1b0871fbe3a4074c097ff0d3c6e5d5d435668f1a4d91c308a2b7f9e",
+        "source": "inhand-free-force/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "419dd401b2e33ccc3504a82b62e20b4921e1b38f111466983684cfe603cf2737",
+        "source": "common/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "baac70d96eb597beba2673283f9a2a33f98011d805dae82358bf5dcb7dc05fb4",
+        "source": "common/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe7_scene_cleanup.py": {
+        "sha256": "1656bd55fcd57fadc86117135f525c426eec51ec02a76d0be47b488025ed5851",
+        "source": "common/agent_harness/probe7_scene_cleanup.py"
+      },
+      "agent_harness/probe_driver_owner.py": {
+        "sha256": "caac82a4777e16b3347c8d1bfc7e84df64708e9b0360f99cbf91d9de64b67cb0",
+        "source": "common/agent_harness/probe_driver_owner.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/rotation_velocity.py": {
+        "sha256": "11723eee1c6237de5e9e0f17d279cdc7baa864827f3f1c68ce6f8eb81dc49069",
+        "source": "common/agent_harness/rotation_velocity.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "8085055ca07fc5ebbde3bf9b9a62abed7f827626cc5726dfdeaa9c3d46439df9",
+        "source": "common/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "c37e9700a2351e96ce742885b18f8dc7728c33cbf8aec1e3b2424b7dac9bd2a8",
+        "source": "common/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "8d779fcb96f4338855d371a0bd522a9caa0d834b73e9e93c5d9142afc44704a0",
+        "source": "common/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "3149ef14c7a8847fa5062ec214e7622b05cb13dca019260af36dfb6d50397469",
+        "source": "common/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "e04d1ceaa022f3bafe8a9c156c48ca3e7e1bbabed0ed191620f5b3a0cfb7bdb3",
+        "source": "inhand-free-force/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "f27e1c1c30baea51e1d823820caac28a2d9b5d29327196258bdb13ac4d0ecd5a",
+        "source": "inhand-free-force/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "inhand-angle"
+  },
+  "9fe2c1e1a43beba90ab25d8ff9ff3be5b009c417a80dddbed4e65bb60ea4783b": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/bounded_frame_archive.py": {
+        "sha256": "f04dcf39a5254d9b14da978c29fecd3f33b6ee13ff28780c758d42707e8c74e5",
+        "source": "common/agent_harness/bounded_frame_archive.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/contact_window.py": {
+        "sha256": "8a153b1af54723bdf8a96fea2714dac63868fd8a800778942380e5b121d93961",
+        "source": "common/agent_harness/contact_window.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/e130_raw_inertia_input.py": {
+        "sha256": "1f731d628b61ed0f37e80084697a207e99219601705001f2fb20e3cce05c5632",
+        "source": "common/agent_harness/e130_raw_inertia_input.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "58ebbcddc527d25bedcebeee47d772777e6b6fffad6fff955703dca83422c41a",
+        "source": "inertia/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_inertia_probe.py": {
+        "sha256": "00cabd33cff978f4e65726430ee192f8f1b267fca4d7ddc8eb12cbcbac9ce2fc",
+        "source": "common/agent_harness/fixed_inertia_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "c26da7c455e926c95b76931642557d6e6e7b0bfff189fbd445d81c6c1d073027",
+        "source": "inertia/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inertia_contact_boundary.py": {
+        "sha256": "363f21b98ed89595487fe6c6abe613c1aa849f5c4208fc450813100c8a57460b",
+        "source": "common/agent_harness/inertia_contact_boundary.py"
+      },
+      "agent_harness/inertia_e130_entry.py": {
+        "sha256": "2c1afd11f3318483cc700d94ff1b5cc547f850fbfe8c18c34526258e6f6a25fe",
+        "source": "common/agent_harness/inertia_e130_entry.py"
+      },
+      "agent_harness/inertia_probe_training_guard.py": {
+        "sha256": "cfedca963dcedf71b7e950b2577da7a4b5911d19ce958212ab5ff38bd2c159bb",
+        "source": "common/agent_harness/inertia_probe_training_guard.py"
+      },
+      "agent_harness/inertia_public_port.py": {
+        "sha256": "3d9162b40101b7395b86351d0c3a1d1ff7649bf65e1a5cbb6476185eae004fcb",
+        "source": "common/agent_harness/inertia_public_port.py"
+      },
+      "agent_harness/inertia_score.py": {
+        "sha256": "51b841443b8f0a10439dd8c2b6fd09550969b51eef8e8659b074d9473cc19400",
+        "source": "common/agent_harness/inertia_score.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/live_inertia_worker.py": {
+        "sha256": "84b8e057fe9dfa36d244e628db5825ce157a26e1cafd0efd5e475706e9177f81",
+        "source": "common/agent_harness/live_inertia_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "ed21919bfd775f0e158085e66cf37bbbdd8e6ba4db11b543452e2cc8a24b0a71",
+        "source": "inertia/agent_harness/live_session.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "0f6f65c64d5af6d85a759f32b4a7ba4e947f855363e5d2b0dece77229d94610c",
+        "source": "inertia/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "7d2f25de3caed91603588c04c350c133a33bef896fdd56ee8811b1a2571d3fbb",
+        "source": "common/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_arm_audit.py": {
+        "sha256": "470045656365265386cb9cbe28037561e8bd95fbd352c19dde38e0ebef0beda0",
+        "source": "common/agent_harness/native_arm_audit.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/physical_servo.py": {
+        "sha256": "e13647dff42a483af1dfdd21ae83d45b334c353e2eaa6ed5e06943f2077f5a0c",
+        "source": "common/agent_harness/physical_servo.py"
+      },
+      "agent_harness/pivot_feedback.py": {
+        "sha256": "6a172ab94c2a7fa40f7d2f49e3a6722b771f241465df9cd793959106a9315cfc",
+        "source": "common/agent_harness/pivot_feedback.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/source_region.py": {
+        "sha256": "7a99837ac1fec7f7f68ea990f5feb762b951272d362aa11603e3506cef914865",
+        "source": "common/agent_harness/source_region.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/stop_qualification.py": {
+        "sha256": "9467bf3889ae9b2f3cb9afbad8b68e9e3e8c824f16005ec6a3c3a7fdf8e60b7d",
+        "source": "common/agent_harness/stop_qualification.py"
+      },
+      "agent_harness/streaming_score.py": {
+        "sha256": "6f3b2215be67bb46ac4ae26bf39b49daf4e15e9ff46cdd61cdada78097a29f77",
+        "source": "common/agent_harness/streaming_score.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "0fd5e44240de6b2781be0c3dbdc3388e98ebdce84bd47a7edcae15f4eb5f5e07",
+        "source": "inertia/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inertia_roundtrip.py": {
+        "sha256": "c0c374d37e649812eeadfbf4c196eeaed9cbfb421845db9b49e59b18798cadcd",
+        "source": "common/agent_harness/v2_inertia_roundtrip.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "801d80f5ccafc9c768935030fae10b6894ab59ae5236c964ad4a72024fb326c9",
+        "source": "inertia/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "aa4bda93f9737452daf35ef6cf855dba1fef8e11e19f7b27b74847e447893905",
+        "source": "inertia/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "eaffdfeee1b1a7870365d89db41d29101aa4df1138bffed1c82cfb17dc639918",
+        "source": "inertia/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/workcell_collision.py": {
+        "sha256": "bcd9a447995fc3da68bbe0f9075099633efdeb914fa0d0cbaaa90a21be7cad88",
+        "source": "common/agent_harness/workcell_collision.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "f9e6006670cdf01b996007eeda2acb4cc142693d3b53ac58b5d456b59e691bbb",
+        "source": "common/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "71d653faa5f448ea40fd8388d9c35f730547282beb82b1fa3e6f4b0967d9da19",
+        "source": "common/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "inertia"
+  },
+  "a84661e8f381b9e67e3e62a24aa2c2777f09cbc91bd3c52d6bb6cf81548057fb": {
+    "modules": {
+      "agent_harness/a_baseline_interface.py": {
+        "sha256": "5ad89a5b25382744cebaa055e70633fac7536acd070bb94343a34c2cd7365eae",
+        "source": "common/agent_harness/a_baseline_interface.py"
+      },
+      "agent_harness/a_native_pd_reference.py": {
+        "sha256": "9c50ce057add33bee2e39805f4bbe6c331a0ab72440c40aabba8477943c9aaa6",
+        "source": "common/agent_harness/a_native_pd_reference.py"
+      },
+      "agent_harness/a_native_pose_reference.py": {
+        "sha256": "b7b7ad91281be773d85f565fcdb73af20b15ba90f3a9d7ce9fbc4eb5acb036a7",
+        "source": "common/agent_harness/a_native_pose_reference.py"
+      },
+      "agent_harness/a_native_reference_timing.py": {
+        "sha256": "01c04164a27ef53866e3c705123dcf491dceaece8807ceab623278b1a68023f4",
+        "source": "common/agent_harness/a_native_reference_timing.py"
+      },
+      "agent_harness/a_native_runtime.py": {
+        "sha256": "4eb940adfeeb2af55250db88f7e2e57e76981070402286693960aa9dd6e8de2d",
+        "source": "common/agent_harness/a_native_runtime.py"
+      },
+      "agent_harness/a_native_score_evidence.py": {
+        "sha256": "d804e0dde232b1d7120c971f5724b1a466e87932a099c6f6856edf01ee8b1f6e",
+        "source": "common/agent_harness/a_native_score_evidence.py"
+      },
+      "agent_harness/a_native_worker.py": {
+        "sha256": "16e6319e4ba16e8cee0e89c29a04d5f55b540aeb9e77baa44daa9aa1cee758dc",
+        "source": "common/agent_harness/a_native_worker.py"
+      },
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "2f1b11da315c29eaf31773094819fd72476157caad3d1f39c2e6ae7bc43f4a0a",
+        "source": "inhand-free-force/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/baseline_actions.py": {
+        "sha256": "3dd1997f2214dcdb2b0377b465429291325d9ee94fef1f1739604008f42dec31",
+        "source": "common/agent_harness/baseline_actions.py"
+      },
+      "agent_harness/baseline_industrial_compat.py": {
+        "sha256": "d94fc12c77c3672ffe18c28be87b3f4e70a08301ad42b545900ba5974de5aeb2",
+        "source": "common/agent_harness/baseline_industrial_compat.py"
+      },
+      "agent_harness/baseline_numerical_compat.py": {
+        "sha256": "0027806961b2598448186817c04593273c66c71c4d8752283846b42bdc79022b",
+        "source": "common/agent_harness/baseline_numerical_compat.py"
+      },
+      "agent_harness/baseline_worker.py": {
+        "sha256": "c5c298885ac6c733ae55f7a923b385716c7668ed82e59a6193a82ced72bb8eec",
+        "source": "common/agent_harness/baseline_worker.py"
+      },
+      "agent_harness/bounded_frame_archive.py": {
+        "sha256": "f04dcf39a5254d9b14da978c29fecd3f33b6ee13ff28780c758d42707e8c74e5",
+        "source": "common/agent_harness/bounded_frame_archive.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/common_probe_execution.py": {
+        "sha256": "25ea32100048dd352227c98129e29a9d627b5608ab1dcc5cb21c5e32f1df33b2",
+        "source": "common/agent_harness/common_probe_execution.py"
+      },
+      "agent_harness/common_probe_recipes.py": {
+        "sha256": "dbcda91591e797d866b5ff381c25db343571d5afa5e51baac98e701b63fa6f57",
+        "source": "common/agent_harness/common_probe_recipes.py"
+      },
+      "agent_harness/common_probe_worker.py": {
+        "sha256": "e19d3a0e68d85a3c03831d19aedcaad15a949645cbdba778f21fbe7a4505bb59",
+        "source": "common/agent_harness/common_probe_worker.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "117e0b0664baaca6b90c2e3fb74e3e99ae44058746060f4cd296bd3189293b95",
+        "source": "youngs/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/contact_window.py": {
+        "sha256": "8a153b1af54723bdf8a96fea2714dac63868fd8a800778942380e5b121d93961",
+        "source": "common/agent_harness/contact_window.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/damped_release.py": {
+        "sha256": "8e96ed35ed21c01ef29beba93fce798dcc88d6b6148f59da72a1552b798e826c",
+        "source": "common/agent_harness/damped_release.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_industrial_probe.py": {
+        "sha256": "330772122c29c3d3889452bea956089284289f3e95df9b5f8dbdce57bf30a8b7",
+        "source": "common/agent_harness/fixed_industrial_probe.py"
+      },
+      "agent_harness/fixed_inertia_probe.py": {
+        "sha256": "13ce634797d1572e792ca5ee13b953738c4e58be5b6d2a5f8be646da3be33524",
+        "source": "youngs/agent_harness/fixed_inertia_probe.py"
+      },
+      "agent_harness/fixed_payload_probe.py": {
+        "sha256": "5e9a450f8c287e49c0ef22009eb48b4508b6d1ae22aaa014879543a12d9989aa",
+        "source": "common/agent_harness/fixed_payload_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "c26da7c455e926c95b76931642557d6e6e7b0bfff189fbd445d81c6c1d073027",
+        "source": "inertia/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inertia_public_port.py": {
+        "sha256": "3d9162b40101b7395b86351d0c3a1d1ff7649bf65e1a5cbb6476185eae004fcb",
+        "source": "common/agent_harness/inertia_public_port.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_industrial_worker.py": {
+        "sha256": "18e19619b3ef16daef3281ba32d546cb7946772b607bbafea8229961eda44576",
+        "source": "common/agent_harness/live_industrial_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "ed21919bfd775f0e158085e66cf37bbbdd8e6ba4db11b543452e2cc8a24b0a71",
+        "source": "inertia/agent_harness/live_session.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "0f6f65c64d5af6d85a759f32b4a7ba4e947f855363e5d2b0dece77229d94610c",
+        "source": "inertia/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_arm_audit.py": {
+        "sha256": "470045656365265386cb9cbe28037561e8bd95fbd352c19dde38e0ebef0beda0",
+        "source": "common/agent_harness/native_arm_audit.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/native_trace_bookkeeping.py": {
+        "sha256": "b4ea671efaff859fd129d03fe7bf50a6117525ce8780784e2cb477b704565ac6",
+        "source": "common/agent_harness/native_trace_bookkeeping.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/physical_servo.py": {
+        "sha256": "e13647dff42a483af1dfdd21ae83d45b334c353e2eaa6ed5e06943f2077f5a0c",
+        "source": "common/agent_harness/physical_servo.py"
+      },
+      "agent_harness/pivot_feedback.py": {
+        "sha256": "6a172ab94c2a7fa40f7d2f49e3a6722b771f241465df9cd793959106a9315cfc",
+        "source": "common/agent_harness/pivot_feedback.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "946f1c50b25dafe09d07fa7bec216cf59178528602b9d9be7daa0a6253a061fb",
+        "source": "youngs/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "f2aca8e618dff7d47c596472b17fea3cac31edbc2c503cd644096520bc354bbc",
+        "source": "youngs/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "19eecf37d14baf4131de0bb2db6d9afd189f035be3882a3a239bef9c4058f2f2",
+        "source": "youngs/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe_driver_owner.py": {
+        "sha256": "caac82a4777e16b3347c8d1bfc7e84df64708e9b0360f99cbf91d9de64b67cb0",
+        "source": "common/agent_harness/probe_driver_owner.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/source_region.py": {
+        "sha256": "7a99837ac1fec7f7f68ea990f5feb762b951272d362aa11603e3506cef914865",
+        "source": "common/agent_harness/source_region.py"
+      },
+      "agent_harness/stop_qualification.py": {
+        "sha256": "9467bf3889ae9b2f3cb9afbad8b68e9e3e8c824f16005ec6a3c3a7fdf8e60b7d",
+        "source": "common/agent_harness/stop_qualification.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "0fd5e44240de6b2781be0c3dbdc3388e98ebdce84bd47a7edcae15f4eb5f5e07",
+        "source": "inertia/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inertia_roundtrip.py": {
+        "sha256": "c0c374d37e649812eeadfbf4c196eeaed9cbfb421845db9b49e59b18798cadcd",
+        "source": "common/agent_harness/v2_inertia_roundtrip.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "801d80f5ccafc9c768935030fae10b6894ab59ae5236c964ad4a72024fb326c9",
+        "source": "inertia/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "69411baa81f78a30dc705d72480af36343538eea5e9e9022cf02fdb66909c8ff",
+        "source": "youngs/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "eaffdfeee1b1a7870365d89db41d29101aa4df1138bffed1c82cfb17dc639918",
+        "source": "inertia/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "b18ef1260abfa7665dc032949b1a96bdd090f6a83f7582dc8e9512e0d8c33cba",
+        "source": "youngs/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "71d653faa5f448ea40fd8388d9c35f730547282beb82b1fa3e6f4b0967d9da19",
+        "source": "common/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "youngs"
+  },
+  "b2d915b3b959772c688ec748a9bac2454a08bb658ffddff901687e9da9caa944": {
+    "modules": {
+      "agent_harness/adaptive_force.py": {
+        "sha256": "89daf393453fead5b3ecf5daeccefc28c04bfbef3cf5b50ae8feef85cca23eb3",
+        "source": "common/agent_harness/adaptive_force.py"
+      },
+      "agent_harness/agent_probe_session.py": {
+        "sha256": "04aa9f6c535b4d7b08237873fa6d9bf1727eb2d76f8c3cc2aa3950d4ade85441",
+        "source": "common/agent_harness/agent_probe_session.py"
+      },
+      "agent_harness/camera_calibration.py": {
+        "sha256": "2d30521c0947bdddf2fac6d4efed61fd69204fd78f2efbbd1eefb850570bdaaf",
+        "source": "common/agent_harness/camera_calibration.py"
+      },
+      "agent_harness/checkpoint_probe_contract.py": {
+        "sha256": "7463cc6c2e977ed5e4d96cc2bbcc8023fc5722eeada538eb2a7cb81613e440da",
+        "source": "common/agent_harness/checkpoint_probe_contract.py"
+      },
+      "agent_harness/complete_learned_session.py": {
+        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "source": "common/agent_harness/complete_learned_session.py"
+      },
+      "agent_harness/complete_probe_handoff.py": {
+        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "source": "common/agent_harness/complete_probe_handoff.py"
+      },
+      "agent_harness/complete_probe_scene_policy.py": {
+        "sha256": "4cf715c8bc98904a26950f7492feb0dbd2686b5ce79fe196c20a42ea0ccb8122",
+        "source": "common/agent_harness/complete_probe_scene_policy.py"
+      },
+      "agent_harness/continuous_inhand.py": {
+        "sha256": "2adcab136910407152a5ee1a05869dc74bf2d086f9430c3244e8921e0a12f4ab",
+        "source": "common/agent_harness/continuous_inhand.py"
+      },
+      "agent_harness/contract.py": {
+        "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
+        "source": "common/agent_harness/contract.py"
+      },
+      "agent_harness/evaluation.py": {
+        "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
+        "source": "common/agent_harness/evaluation.py"
+      },
+      "agent_harness/fem_projection_guard.py": {
+        "sha256": "3dbf92b568cd7958cc9534aaef8fa2d29b1dffb8c29b09f1027e1fba1e0262fe",
+        "source": "common/agent_harness/fem_projection_guard.py"
+      },
+      "agent_harness/fixed_com_probe.py": {
+        "sha256": "13281bcdc5195ec1be016f2e50d8a142160dbb8d9376952bcbffe34c98639723",
+        "source": "common/agent_harness/fixed_com_probe.py"
+      },
+      "agent_harness/fixed_probe_pool.py": {
+        "sha256": "b4db6eede2ddc7cc32069fab64b8bc93aeadfb91e17a9af98577f8e5ec96beba",
+        "source": "common/agent_harness/fixed_probe_pool.py"
+      },
+      "agent_harness/fixed_slider_probe.py": {
+        "sha256": "0eea743672e21347b433df54ea9b80c7605eff47eecd4f9f9a5928f04b23e641",
+        "source": "common/agent_harness/fixed_slider_probe.py"
+      },
+      "agent_harness/geometry.py": {
+        "sha256": "ed67e2c17d019ec454b27f5c70b688b4ecd6422c1c7e9dacbf156a7e2d0ab07b",
+        "source": "common/agent_harness/geometry.py"
+      },
+      "agent_harness/gripper_force.py": {
+        "sha256": "6fedb5320706751068cfa1d7e2ef3421550db22b276de9b0d96ff09091ff3063",
+        "source": "common/agent_harness/gripper_force.py"
+      },
+      "agent_harness/gt_properties.py": {
+        "sha256": "e606db9164d5db2be0ce2216b32c78b3d85de32a45068831cad00682b2703bf0",
+        "source": "common/agent_harness/gt_properties.py"
+      },
+      "agent_harness/gt_worker.py": {
+        "sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
+        "source": "common/agent_harness/gt_worker.py"
+      },
+      "agent_harness/inhand_free_scene.py": {
+        "sha256": "5aedd707d7599efafc5a63ab0ba6108f75a9fdf316fc2c7222063a72f3bd86b8",
+        "source": "common/agent_harness/inhand_free_scene.py"
+      },
+      "agent_harness/inhand_preparation_score.py": {
+        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "source": "common/agent_harness/inhand_preparation_score.py"
+      },
+      "agent_harness/inhand_score.py": {
+        "sha256": "35f248a43d80019b2c98aa7bf614dc775fc9f819d8f18aa36ed45e89d1bd0480",
+        "source": "common/agent_harness/inhand_score.py"
+      },
+      "agent_harness/isaac_backend.py": {
+        "sha256": "317c42d2ae0e29562d716b42e237cf3566c1e96bbea1886f1a10d1c2bb017b21",
+        "source": "common/agent_harness/isaac_backend.py"
+      },
+      "agent_harness/jaw_observation_geometry.py": {
+        "sha256": "be41fbf76c0c5e2cb5e400057ef185b3bd705b0903757a6d6cce0204bfe51894",
+        "source": "common/agent_harness/jaw_observation_geometry.py"
+      },
+      "agent_harness/live_mass_worker.py": {
+        "sha256": "9b79cae79fac6e70f09a30182950ba969f6489d09431899daa70eeff1c3f5409",
+        "source": "common/agent_harness/live_mass_worker.py"
+      },
+      "agent_harness/live_native.py": {
+        "sha256": "5ac2ebae27f4ac2b6f267a45796f2823257938f98c78a3bf35fabf57d7440d91",
+        "source": "common/agent_harness/live_native.py"
+      },
+      "agent_harness/live_session.py": {
+        "sha256": "edced022bc0d454f17c47c49b3762083c50c4365794c59913a852bec635f7bf8",
+        "source": "common/agent_harness/live_session.py"
+      },
+      "agent_harness/live_slider_worker.py": {
+        "sha256": "8e6ffd6928d23c1a586c35e81d40ad95e0b518fd516dffd564a583629639f9d0",
+        "source": "common/agent_harness/live_slider_worker.py"
+      },
+      "agent_harness/live_success.py": {
+        "sha256": "210d9258094905f8bed18abde831a7cd055379e93267811e235eac312f8f1eaa",
+        "source": "common/agent_harness/live_success.py"
+      },
+      "agent_harness/live_youngs_worker.py": {
+        "sha256": "90609af18e7015a16a0cfa916de3239e08f22d0a7256b74cc13bf2e7fd088c2f",
+        "source": "common/agent_harness/live_youngs_worker.py"
+      },
+      "agent_harness/mailbox.py": {
+        "sha256": "29f1f6ce5acdb95487eef5aac25783c5e6af65fcd6ea6170a7cbdf74f036022f",
+        "source": "common/agent_harness/mailbox.py"
+      },
+      "agent_harness/mass_control_capability.py": {
+        "sha256": "49379607dc316350cf80a5d561d8110df742dc86f69a5c2626b3bb3a9bac41df",
+        "source": "common/agent_harness/mass_control_capability.py"
+      },
+      "agent_harness/mass_evaluation.py": {
+        "sha256": "0c1d6e7d7af3476ea8612ebd836601c661d4567f6fd2f3ad6a0a0f13b68446c9",
+        "source": "common/agent_harness/mass_evaluation.py"
+      },
+      "agent_harness/mass_hand_table_collision_ablation.py": {
+        "sha256": "a5e685161295d8a24281365d7eca4545c7df5fde3b26a07d4eec8c0ab945c5e2",
+        "source": "mass/agent_harness/mass_hand_table_collision_ablation.py"
+      },
+      "agent_harness/method_tap.py": {
+        "sha256": "2fc1dd9beb79d1700c666b2ede145598d18947acb8018d48f9a8d556e886800f",
+        "source": "common/agent_harness/method_tap.py"
+      },
+      "agent_harness/motion_readback.py": {
+        "sha256": "24ec3390f2b2a6d0fe7ffe6150bbb503d3aabd4c3fa7e7f73ee0f4c01e62ceb0",
+        "source": "common/agent_harness/motion_readback.py"
+      },
+      "agent_harness/native_cadence.py": {
+        "sha256": "ebfc62dd17554ad815dc365b159abf4640fb3959e0b0323a6406ae3e9c2e4058",
+        "source": "common/agent_harness/native_cadence.py"
+      },
+      "agent_harness/numerical_queue.py": {
+        "sha256": "8f82b35b503d743c982f3c67a0c7cecf664e78cdbe3f0b06261eb0b50d45befc",
+        "source": "common/agent_harness/numerical_queue.py"
+      },
+      "agent_harness/payload_score.py": {
+        "sha256": "5e35062ee2e445dc37f36d66b451fcdf2716ceaea5ee3dd8ae0013097ffa74ed",
+        "source": "common/agent_harness/payload_score.py"
+      },
+      "agent_harness/pressure_force.py": {
+        "sha256": "9a3f213b7fcf7162057c3c6393965d7335fd9b20a73919bd97039257fde841ff",
+        "source": "common/agent_harness/pressure_force.py"
+      },
+      "agent_harness/probe6_collection_adapter.py": {
+        "sha256": "08004be37240875e312073d6e6e6f90c8a9be076ada92f54e8a779546e82b4b0",
+        "source": "common/agent_harness/probe6_collection_adapter.py"
+      },
+      "agent_harness/probe6_legacy_sampling.py": {
+        "sha256": "6e41940074a6c4aef6900f967362dc270cb2a37c9bc95e8946f53fc314f3d24e",
+        "source": "common/agent_harness/probe6_legacy_sampling.py"
+      },
+      "agent_harness/probe6_speed_profile.py": {
+        "sha256": "4f3bad48365712da0ee911ed810846c69d115440dda02a7178d977579d6176f8",
+        "source": "friction/agent_harness/probe6_speed_profile.py"
+      },
+      "agent_harness/probe7_native2.py": {
+        "sha256": "9c1fd83e700ab40c205ff2bf39f6a2b42187e71e4e2a30c595cc4fe9129a2cc0",
+        "source": "common/agent_harness/probe7_native2.py"
+      },
+      "agent_harness/probe7_native2_qc.py": {
+        "sha256": "48777e345fe3d212b07c25b77bd2aada06d7dbb4f43f005c6c2396eb90be56cf",
+        "source": "common/agent_harness/probe7_native2_qc.py"
+      },
+      "agent_harness/probe7_native2_sampling.py": {
+        "sha256": "419dd401b2e33ccc3504a82b62e20b4921e1b38f111466983684cfe603cf2737",
+        "source": "common/agent_harness/probe7_native2_sampling.py"
+      },
+      "agent_harness/probe7_native2_worker.py": {
+        "sha256": "baac70d96eb597beba2673283f9a2a33f98011d805dae82358bf5dcb7dc05fb4",
+        "source": "common/agent_harness/probe7_native2_worker.py"
+      },
+      "agent_harness/probe7_runtime.py": {
+        "sha256": "122580a3d59d748d0e39adf10e565f197822e4e661e03e2c8c0dc95c97ab5d68",
+        "source": "common/agent_harness/probe7_runtime.py"
+      },
+      "agent_harness/probe_driver_owner.py": {
+        "sha256": "caac82a4777e16b3347c8d1bfc7e84df64708e9b0360f99cbf91d9de64b67cb0",
+        "source": "common/agent_harness/probe_driver_owner.py"
+      },
+      "agent_harness/probe_recorder.py": {
+        "sha256": "17af60c343d9e28546744e7ef1e147534fb7c87acbd9ff17e960358c2c4535b6",
+        "source": "common/agent_harness/probe_recorder.py"
+      },
+      "agent_harness/public_roundtrip.py": {
+        "sha256": "5bad59872554f34c46c50e2c0bde483f95ea654647d17b57df7b4a577393b192",
+        "source": "common/agent_harness/public_roundtrip.py"
+      },
+      "agent_harness/rotation_velocity.py": {
+        "sha256": "11723eee1c6237de5e9e0f17d279cdc7baa864827f3f1c68ce6f8eb81dc49069",
+        "source": "common/agent_harness/rotation_velocity.py"
+      },
+      "agent_harness/runtime.py": {
+        "sha256": "afa92c55e9a671dc9a4c9aa313dad5b90ab0cfe6f8a5d3c5a621caf170d6b629",
+        "source": "common/agent_harness/runtime.py"
+      },
+      "agent_harness/selected_hole_depth.py": {
+        "sha256": "8854e99aecbcdf147556002cd835540281c5724912db296cef7f53af6f8a56c6",
+        "source": "common/agent_harness/selected_hole_depth.py"
+      },
+      "agent_harness/selected_hole_geometry.py": {
+        "sha256": "0f844e9476f389db32387f7fd17934685b2db029dc1f53067794599faddcaf12",
+        "source": "common/agent_harness/selected_hole_geometry.py"
+      },
+      "agent_harness/sensors.py": {
+        "sha256": "001cb057d7494d46e7e1e4cf7c1e793636ccb79a7eb730e18d191dc073f4cc29",
+        "source": "common/agent_harness/sensors.py"
+      },
+      "agent_harness/shared_grasp_geometry.py": {
+        "sha256": "59eba691d90af745464df122d3522507efa48cb971994460492921e19f8e53df",
+        "source": "common/agent_harness/shared_grasp_geometry.py"
+      },
+      "agent_harness/shared_hand_stream.py": {
+        "sha256": "db9b159fb6c9b8247651969a476806f347c2b35a6e0094b47a7ed06d48ec6a9a",
+        "source": "common/agent_harness/shared_hand_stream.py"
+      },
+      "agent_harness/shared_scoring.py": {
+        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "source": "common/agent_harness/shared_scoring.py"
+      },
+      "agent_harness/softgel_boundary.py": {
+        "sha256": "1da30d76eb8b27f2d0267c83a6a0181a57fdb832236ab8c99d74e2901c0da941",
+        "source": "common/agent_harness/softgel_boundary.py"
+      },
+      "agent_harness/source_probe_recorder.py": {
+        "sha256": "af88d581efc6dec5c634fd89d4fcb6cdeade40d843f82bfd475833981347e22a",
+        "source": "common/agent_harness/source_probe_recorder.py"
+      },
+      "agent_harness/stage_priority_predictor.py": {
+        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "source": "common/agent_harness/stage_priority_predictor.py"
+      },
+      "agent_harness/task_goal_contracts.py": {
+        "sha256": "7f246ec984f10ad92cf779e11c082d31edc352c1938ac0f96eac946ae6f83da7",
+        "source": "common/agent_harness/task_goal_contracts.py"
+      },
+      "agent_harness/tcp_velocity_readback.py": {
+        "sha256": "5a235c6a64862cd37c33fda3a847af80bda6c1bfd5470fc403b5f308a49750b9",
+        "source": "common/agent_harness/tcp_velocity_readback.py"
+      },
+      "agent_harness/teacher_intents.py": {
+        "sha256": "43ea612bcd3d7807763e1ed68f940be18a54c89f490bb12d0022c8765aaa3c54",
+        "source": "common/agent_harness/teacher_intents.py"
+      },
+      "agent_harness/unloaded_jaw_geometry.py": {
+        "sha256": "d3826274d9f6995eb7343381e9092b8caf590b874268c0a01bab57511d57036a",
+        "source": "common/agent_harness/unloaded_jaw_geometry.py"
+      },
+      "agent_harness/v2_backend.py": {
+        "sha256": "b1c2ce984692c2c6e069222c73e6aab85785463d6a5c0afbf6017769f2969b1e",
+        "source": "common/agent_harness/v2_backend.py"
+      },
+      "agent_harness/v2_com_roundtrip.py": {
+        "sha256": "73fb4d9e44db0d578dff8f8a991dfac3991281cf1d700365c74e04e42d62a158",
+        "source": "common/agent_harness/v2_com_roundtrip.py"
+      },
+      "agent_harness/v2_contract.py": {
+        "sha256": "8085055ca07fc5ebbde3bf9b9a62abed7f827626cc5726dfdeaa9c3d46439df9",
+        "source": "common/agent_harness/v2_contract.py"
+      },
+      "agent_harness/v2_inhand_roundtrip.py": {
+        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "source": "common/agent_harness/v2_inhand_roundtrip.py"
+      },
+      "agent_harness/v2_planner.py": {
+        "sha256": "c37e9700a2351e96ce742885b18f8dc7728c33cbf8aec1e3b2424b7dac9bd2a8",
+        "source": "common/agent_harness/v2_planner.py"
+      },
+      "agent_harness/v2_quarantine.py": {
+        "sha256": "a74435308cb6e5bb2ab6c2ee3d0a9e66e63a98cdb1ae5a447a372b63946a6490",
+        "source": "common/agent_harness/v2_quarantine.py"
+      },
+      "agent_harness/v2_runtime.py": {
+        "sha256": "8d779fcb96f4338855d371a0bd522a9caa0d834b73e9e93c5d9142afc44704a0",
+        "source": "common/agent_harness/v2_runtime.py"
+      },
+      "agent_harness/v3_backend.py": {
+        "sha256": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+        "source": "common/agent_harness/v3_backend.py"
+      },
+      "agent_harness/v3_camera_pose.py": {
+        "sha256": "eecd69dfee51c65c1184d706d6660cc6aad04b2a4170966e77184cfea476e204",
+        "source": "common/agent_harness/v3_camera_pose.py"
+      },
+      "agent_harness/v3_config.py": {
+        "sha256": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+        "source": "common/agent_harness/v3_config.py"
+      },
+      "agent_harness/v3_coupling.py": {
+        "sha256": "3a299de66e185f7c680f940ab79abcdb9894f6dbaaf3426b135c9a472dac7969",
+        "source": "common/agent_harness/v3_coupling.py"
+      },
+      "agent_harness/v3_feedback.py": {
+        "sha256": "791f696fc2306a08b76abd58025f01242af57f31f835eb98627495dbaec0007e",
+        "source": "common/agent_harness/v3_feedback.py"
+      },
+      "agent_harness/v3_fixed_assembly_collisions.py": {
+        "sha256": "24388b6c6611229bb7e6f964458277cb5b550db84759c4ffe02bfca3ab7dbfea",
+        "source": "common/agent_harness/v3_fixed_assembly_collisions.py"
+      },
+      "agent_harness/v3_force.py": {
+        "sha256": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+        "source": "common/agent_harness/v3_force.py"
+      },
+      "agent_harness/v3_initial_sensors.py": {
+        "sha256": "fdfdb9cb1ef1f3fbef33d7a3f059411717b675d7e9b8c630c8f9df88301d945d",
+        "source": "common/agent_harness/v3_initial_sensors.py"
+      },
+      "agent_harness/v3_integration.py": {
+        "sha256": "839c3c7e06f4d22d2b96cf0643537e57b88dc28621857433cc3f6ef1393b3796",
+        "source": "common/agent_harness/v3_integration.py"
+      },
+      "agent_harness/v3_native_gripper.py": {
+        "sha256": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+        "source": "common/agent_harness/v3_native_gripper.py"
+      },
+      "agent_harness/v3_runtime.py": {
+        "sha256": "3149ef14c7a8847fa5062ec214e7622b05cb13dca019260af36dfb6d50397469",
+        "source": "common/agent_harness/v3_runtime.py"
+      },
+      "agent_harness/v3_score_evidence.py": {
+        "sha256": "d74ab2ce54f40386753a97e30c59409b471c20b1accd635f6c6c618f250c1c53",
+        "source": "common/agent_harness/v3_score_evidence.py"
+      },
+      "agent_harness/v3_stop.py": {
+        "sha256": "81baeaf33542581510d8a6c106febfbea3e9b4ab3e09ed67d78308e1fb3573f1",
+        "source": "common/agent_harness/v3_stop.py"
+      },
+      "agent_harness/youngs_cadence.py": {
+        "sha256": "b7e8e42739312ddbed06b7fe8be3ba34fc009f89224fa0abc195d0535e105f23",
+        "source": "common/agent_harness/youngs_cadence.py"
+      },
+      "agent_harness/youngs_contact_handoff31.py": {
+        "sha256": "2fd40c0375c6bcb5391023eb0016f80eb9c573ae82545ddbf7812212894d557d",
+        "source": "common/agent_harness/youngs_contact_handoff31.py"
+      },
+      "agent_harness/youngs_measurement.py": {
+        "sha256": "13fa22751c3102de49c6353b304e31c7828e1c290bb487216ef6e14864a27a45",
+        "source": "common/agent_harness/youngs_measurement.py"
+      },
+      "agent_harness/youngs_native_port.py": {
+        "sha256": "d7154c740a23c160b9b0dc599cddc2be5019e5f9c80508176c76748e239a3861",
+        "source": "common/agent_harness/youngs_native_port.py"
+      },
+      "agent_harness/youngs_public_port.py": {
+        "sha256": "41ba5714502f0c9fd1dfa75058e95a419b3a442e11e4475a1319b7590bba0cd3",
+        "source": "common/agent_harness/youngs_public_port.py"
+      },
+      "agent_harness/youngs_score.py": {
+        "sha256": "f4522bd7cc5ddc9fb3e2ad558f59657e843c789c89b9ebd97b184f85c8af3650",
+        "source": "common/agent_harness/youngs_score.py"
+      },
+      "agent_harness/youngs_score_gate.py": {
+        "sha256": "afa3eb2f654b23d68e2e249d378c66353f2994d53e85306020d170789e9c1f9d",
+        "source": "common/agent_harness/youngs_score_gate.py"
+      },
+      "harness_v3/__init__.py": {
+        "sha256": "28d772ff1957b919ff93a24bd8d9ea02663aba7b14826db2faf9c9b7b48f4575",
+        "source": "common/harness_v3/__init__.py"
+      },
+      "harness_v3/collection_optics_bootstrap.py": {
+        "sha256": "0973e9420839a23c2a68a4790ea991bbb435439fad16389b426c28b986c2a82b",
+        "source": "common/harness_v3/collection_optics_bootstrap.py"
+      },
+      "harness_v3/native_aperture.py": {
+        "sha256": "5a1eced53f3db7044b7c0ba0369a61915f603769bf3998f8618df01168aa159f",
+        "source": "common/harness_v3/native_aperture.py"
+      },
+      "harness_v3/native_calibration.py": {
+        "sha256": "f9e6006670cdf01b996007eeda2acb4cc142693d3b53ac58b5d456b59e691bbb",
+        "source": "common/harness_v3/native_calibration.py"
+      },
+      "harness_v3/native_lifecycle.py": {
+        "sha256": "71d653faa5f448ea40fd8388d9c35f730547282beb82b1fa3e6f4b0967d9da19",
+        "source": "common/harness_v3/native_lifecycle.py"
+      },
+      "harness_v3/native_limits.py": {
+        "sha256": "defeba60c27f503203200aba7eca78c434c4d7b4f78a0219ffe72b558790c221",
+        "source": "common/harness_v3/native_limits.py"
+      },
+      "harness_v3/native_motion.py": {
+        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "source": "common/harness_v3/native_motion.py"
+      },
+      "harness_v3/native_visual.py": {
+        "sha256": "ee22ad2ff5c65e35eced3082b972a619bf13939bcde83fd52767820cc9497add",
+        "source": "common/harness_v3/native_visual.py"
+      }
+    },
+    "profile": "mass"
+  }
+}

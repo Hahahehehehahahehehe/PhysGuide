@@ -1,0 +1,59 @@
+{
+  "arguments": [
+    "--kill-after=20",
+    "0",
+    "/bin/bash",
+    "/workspace/friction/entry.sh",
+    "--config",
+    "/workspace/friction/config.json",
+    "--output-dir",
+    "/outputs",
+    "--youngs-pa",
+    "31314.1942224751",
+    "--seed",
+    "175607363"
+  ],
+  "case_id": "yg-09379c9d327e22e2",
+  "docker_limits": [
+    "--shm-size=8g",
+    "--memory",
+    "24g",
+    "--memory-swap",
+    "24g",
+    "--pids-limit",
+    "768"
+  ],
+  "entrypoint": "/usr/bin/timeout",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/phase-native/bin:/usr/local/cuda-12.8/lib64:/isaac-sim/kit:/opt/legacy-third-party/TacEx/source/tacex_uipc/libuipc/python/src:/opt/legacy-third-party/TacEx/source/tacex_uipc/libuipc/build/Release/bin",
+    "MKL_NUM_THREADS": "4",
+    "NVIDIA_DRIVER_CAPABILITIES": "all",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONPATH": "/workspace/friction:/workspace/friction/dependencies/pilot:/workspace/friction/dependencies/pilot/vendor/show-harness:/workspace/shared:/workspace/shared/vendor/show-harness:/workspace/UniVTAC:/phase-native/bin:/opt/legacy-third-party/TacEx/source/tacex_uipc/libuipc/python/src:/opt/legacy-third-party/TacEx/source/tacex:/opt/legacy-third-party/TacEx/source/tacex_assets:/opt/legacy-third-party/TacEx/source/tacex_tasks:/opt/legacy-third-party/TacEx/source/tacex_uipc",
+    "UNIVTAC_ENABLE_CAMERAS": "1",
+    "UNIVTAC_LIFT_CAN_FIXEDCAM": "0"
+  },
+  "image": "sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09",
+  "input_mounts": {
+    "/data/univtac-assets": "scene-assets",
+    "/opt/legacy-third-party": "third-party",
+    "/phase-native/bin": "native-bin",
+    "/predictor": "predictor",
+    "/usr/local/cuda-12.8": "cuda-12.8",
+    "/workspace/UniVTAC": "univtac",
+    "/workspace/friction": "task-source",
+    "/workspace/probe": "probe",
+    "/workspace/shared": "shared"
+  },
+  "native_code_id": "a84661e8f381b9e67e3e62a24aa2c2777f09cbc91bd3c52d6bb6cf81548057fb",
+  "original_command_source_sha256": "496590989ca551a130caff526fe01dd156b327779ba67b4f48454e403eeba4b4",
+  "output_mounts": {
+    "/harness-output": ".",
+    "/outputs": "."
+  },
+  "policy_id": "09fd28d72cc53dde231461f85ebc8fad6920b3242f247cf3ab286362d346f292",
+  "task": "youngs",
+  "workdir": "/outputs"
+}
