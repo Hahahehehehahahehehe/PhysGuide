@@ -1,5 +1,6 @@
-"""Global-attention estimator used by the released epoch-93 checkpoint."""
+"""Global-attention estimator for physical properties."""
 
+import re
 from dataclasses import dataclass
 
 import torch
@@ -74,19 +75,20 @@ class JointEncoder(nn.Module):
 class PhysGuideEstimator(nn.Module):
     def __init__(self, config, protocols):
         super().__init__()
-        if config["architecture"] != "e130_global_transformer_v1":
+        architecture = str(config["architecture"])
+        if not re.fullmatch(r"global_transformer|e\d+_global_transformer_v1", architecture):
             raise ValueError("Expected the PhysGuide global-attention estimator")
         self.c = EqualFiveConfig(**config["model"])
         self.config = config
         if self.c != EqualFiveConfig() or config["frames"] != 24:
-            raise ValueError("Unapproved equal-five dimensions")
+            raise ValueError("Incompatible encoder configuration or frame count")
         if config["training"].get("modality_dropout", 0) != 0:
-            raise ValueError("Whole-vision dropout is not part of equal-five design")
+            raise ValueError("The property estimator expects all five sensor streams")
         self.frames = 24
         self.protocol_names = sorted(protocols)
         self.current_epoch = 0
         if len(self.protocol_names) != 11:
-            raise ValueError("Expected11 sealed atomic protocols")
+            raise ValueError("Expected 11 probe protocols")
         c = self.c
         d = c.d_model
         # Retain .rgb.layers/.flow.layers names for the proven backbone LR
@@ -144,7 +146,7 @@ class PhysGuideEstimator(nn.Module):
 
     def tokenize_atom(self, obs, bank):
         if set(obs) != OBS_KEYS:
-            raise ValueError("Equal-five expects exactly the8 frozen observation tensors")
+            raise ValueError("The estimator expects eight observation tensors")
         mask = obs["frame_mask"]
         b, t = mask.shape
         if t != 24 or bank not in self.protocol_names:

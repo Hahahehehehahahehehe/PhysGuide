@@ -1,4 +1,4 @@
-"""Opt-in E130 sensor-only inference. Never imported by the running GT workers.
+"""Estimate physical properties from the registered sensor streams.
 
 Use a separate process: the model and its preprocessing modules must come from
 the returned training source, not from a simulator's existing import cache.
@@ -35,7 +35,7 @@ def sha(path):
 def profile_read(path):
     value = json.loads(Path(path).read_text(encoding='utf8'))
     if digest(value) != PROFILE_ID:
-        raise ValueError('Predictor profile differs from the reviewed E130 bundle')
+        raise ValueError('Predictor profile differs from the recorded estimator bundle')
     return value
 
 
@@ -85,7 +85,7 @@ def load(profile, *, base=None):
     checkpoint = base / 'seed-20261028' / 'best-checkpoint.pt'
     before = checkpoint.stat()
     if before.st_size != profile['checkpoint_bytes'] or sha(checkpoint) != CHECKPOINT_SHA:
-        raise ValueError('Checkpoint bytes differ from the requested E130 model')
+        raise ValueError('Checkpoint bytes differ from the recorded estimator')
     import torch
     from joint_predictor.hierarchical_fusion import HierarchicalFusionPredictor, MODEL_TYPE, CONTRACT, PROPERTY_ROUTES
     from joint_predictor.data import TASKS

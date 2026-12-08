@@ -12,7 +12,9 @@ For the COM example the original seed is `2026115057`, the case ID is `ale61-com
 
 Place the matching fixture inputs in one directory. The **values** of `input_mounts` in the chosen profile are the filenames or subdirectories the launcher expects. For example, `fixtures/com/task-source` supplies the task code, `fixtures/com/native` supplies the frozen native package, `fixtures/com/predictor` supplies the historical estimator bundle, and `fixtures/com/live-contract.json` supplies its case contract. A full runtime also needs the matching Isaac Sim environment, UniVTAC scene assets, UIPC/TacEx extensions and registered probe assets. Obtain these under their respective terms. A redistributable fixture bundle and image download are pending.
 
-`native/common` and its task-specific sibling directories preserve the first-party worker, probe, observation and score modules. Each profile in `native/profiles.json` maps the original module name to a source file and SHA-256. The full fixture contains further resources loaded dynamically by the simulator. The checker verifies the project modules against the fixture before a native run.
+`native/common` and the task-specific directories contain the first-party worker, probe, observation and scoring modules. In `native/profiles.json`, each module’s `sha256` identifies the source in this repository. Where the published source differs from the recorded fixture, `fixture_sha256` identifies the original bytes that the launcher checks before replay. The full fixture also supplies resources loaded dynamically by the simulator.
+
+The standalone property estimator and the policy evaluation used different checkpoints. Of the 800 recorded evaluation episodes, 799 include the policy estimator’s checksum and one omits it. Both checkpoint hashes are available in the [estimator provenance](../provenance/estimator.json).
 
 ## Run one episode
 

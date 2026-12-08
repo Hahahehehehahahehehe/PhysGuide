@@ -19,12 +19,20 @@ def validate_registration(fixed,authority,profile):
     require(fixed['source_id']==SOURCE_ID and fixed['source_manifest_sha256']==SOURCE_ID,'registered source')
     require(fixed['protocol']==PROTOCOL,'registered protocol')
     require(fixed['source_sha256']==authority['source_sha256'],'complete acquisition source map')
-    require(profile['checkpoint_sha256']==authority['checkpoint_sha256']==CHECKPOINT,'E130 checkpoint')
-    require(profile['identity']['manifest_sha256']==MANIFEST,'E130 dataset identity')
-    require(profile['input_policy']==authority['input_policy'] and profile['policy_sha256']==authority['input_policy_sha256'],'E130 selector')
+    require(profile['checkpoint_sha256']==authority['checkpoint_sha256']==CHECKPOINT,'estimator checkpoint')
+    require(profile['identity']['manifest_sha256']==MANIFEST,'estimator dataset identity')
+    require(profile['input_policy']==authority['input_policy'] and profile['policy_sha256']==authority['input_policy_sha256'],'estimator frame selection')
 
 def verify(code,*,source=None,manifest_path=None,predictor_root=None,settings=None,out=None):
-    code=Path(code);authority=read(code/'configs/inertia-training-authority-v72.json')
+    code=Path(code)
+    config_dir = code / 'configs'
+    authority_path = config_dir / 'inertia-training-authority.json'
+    if not authority_path.is_file():
+        candidates = [p for p in config_dir.glob('inertia-training-authority-*.json')
+                      if sha(p) == '4fd10dcfddd11628f0152f3c35ebf3fc9bf0b00a78ee20582fa3508bca7dd5b5']
+        require(len(candidates) == 1, 'recorded acquisition authority')
+        authority_path = candidates[0]
+    authority = read(authority_path)
     fixed=read(manifest_path or code/'configs/inertia-fixed-probe.json')
     profile=read(code/'configs/stage-priority-predictor-profile.json')
     validate_registration(fixed,authority,profile)
@@ -33,7 +41,7 @@ def verify(code,*,source=None,manifest_path=None,predictor_root=None,settings=No
         require(sha(base/name)==digest,'source file '+name)
     if predictor_root is not None:
         f=Path(predictor_root)/'manifest.json'
-        require(sha(f)==MANIFEST,'mounted E130 manifest')
+        require(sha(f)==MANIFEST,'mounted estimator manifest')
         rows=[r for r in read(f)['episodes'] if r['task']=='inertia']
         require({r['id']:r['audit_sha256'] for r in rows}==authority['training_audit_sha256'],'mounted training episode audits')
     if settings is not None:

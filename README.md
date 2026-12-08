@@ -1,105 +1,91 @@
 # PhysGuide
 
-With PhysGuide, a robot probes an object, estimates properties such as mass and friction from visual and tactile observations, and uses those estimates to choose its next action. This repository includes the estimator, simulation harness, and data readers for the eight tasks in PhysVarBench.
+## Overview
 
-## Run the bundled examples
+PhysGuide lets a language-model policy probe an object before choosing how to manipulate it. A shared Transformer estimates physical properties from camera RGB and optical flow, tactile RGB and optical flow, and fingertip marker motion. The policy uses those estimates to choose an action and receives fresh observations after the robot executes it.
 
-Use Python 3.11. The data readers and the scoring example run on CPU. Node.js is needed only for the policy harness. Run these commands from the repository root.
+**PhysVarBench** contains eight simulated tasks. Five isolate friction, mass, center-of-mass offset, rotational inertia, or Young’s modulus. Industrial transfer, payload balancing, and in-hand manipulation each depend on two properties.
+
+## Repository Structure
+
+```text
+physguide/       Probe and action readers, property estimator, training and inference
+harness/         Policy tools, prompts and the interface to the simulator
+simulator/       Native task profiles, launch scripts and physical goal scoring
+examples/        A probe window, two expert action sequences and a balance trace
+metadata/        Episode indexes, dataset splits and evaluation case identifiers
+provenance/      Checkpoint checksums and reference predictions
+environments/    Pinned Python dependencies for the tested GPU environment
+tests/           Simulator fixture and policy interface tests
+```
+
+## Quick Start
+
+Use Python 3.11 to run the bundled examples on CPU.
 
 ```sh
+git clone https://github.com/Hahahehehehahahehehe/PhysGuide.git
+cd PhysGuide
 python -m pip install .
+python -m physguide expert examples/expert/inertia.jsonl
+python simulator/score.py --balance-trace examples/balance-score/episode.json
+```
+
+The first example reads **1,320 commands across 330 observations**. The second replays a beam-balancing episode. It reports `"success": true` after 1,028 measured ticks, with a final stable interval of about 0.758 s.
+
+## Data
+
+| Dataset | Train episodes | Validation episodes | Contents |
+| --- | ---: | ---: | --- |
+| Active probes | 1,200 | 600 | 2,475 probe windows with synchronized vision, touch and property labels |
+| Expert actions | 800 | 40 | 840 manipulation demonstrations with commands aligned to observations |
+
+The indexes include the task, episode ID, configuration group, split, relative file path and SHA-256. Inspect them with the data reader.
+
+```sh
 python -m physguide index metadata/probes.jsonl
 python -m physguide index metadata/experts.jsonl
 python -m physguide expert examples/expert/shared13.npz
-python -m physguide expert examples/expert/inertia.jsonl
-python simulator/score.py --balance-trace examples/balance-score/episode.json
-node harness/cli.mjs describe friction
 ```
 
-Both expert examples contain 330 observation intervals. The COM example has 330 shared13 commands. The inertia example has 1,320 native commands, four per observation. The scoring example recomputes a successful balance from 1,028 measured ticks and a final stable interval of 0.75833 s.
+For the full dataset, place files under a data root using the paths in the indexes. Probe files follow `probe/TASK/ID/ATOM.npz`. Seven tasks record one expert command per 30 Hz observation in `actions.npz`. Inertia records four 120 Hz commands per observation in `actions.jsonl`. The expert reader returns the command interval for each observation in `action_bounds`.
 
-## Reproduce an E93 prediction
+## Property Estimation
 
-Install the estimator dependencies and place the E93 checkpoint at `e93.pt`. The loader verifies its full SHA-256 before loading the tensor state. The checkpoint and full data are separate release artifacts. Their public download revisions are pending.
+**Inference.** The example input and reference prediction are included in this repository. Public download links for the full dataset and pretrained weights are pending. Once you have the checkpoint, save it as `physguide.pt` in the repository root and run the following commands.
 
 ```sh
 python -m pip install ".[estimator]"
-python -m physguide predict --episode examples/friction/episode.json --checkpoint e93.pt --reference examples/friction/reference.json
+python -m physguide predict --episode examples/friction/episode.json --checkpoint physguide.pt --reference examples/friction/reference.json
 ```
 
-For validation episode `c03-r1-friction-v001`, the archived E93 friction estimate is **0.0299081709**. The command exits with an error if the absolute deviation exceeds 0.00001. The sample contains the measured 24-frame input. The target and archived prediction are in the separate reference file. Use `--device cuda` for GPU inference.
+The example estimates a track friction coefficient of **0.02990817**. The command checks the checkpoint’s SHA-256 and compares its prediction with the reference. Use `--device cuda` for GPU inference. [Checkpoint checksum](provenance/estimator.json) · [Tested H200 dependencies](environments/h200.txt)
 
-| Artifact | Identity |
-| --- | --- |
-| E93 checkpoint | `d36757da07350a20620ae027c76eafe9f88325b4950e973413ef8dcff36cf457` |
-| Frame policy | `stage_priority24_c03_v2` |
-| Model | 49,431,179 parameters, 11 atomic protocols, 5 token streams |
-| Validation example | 2 camera views and 2 tactile views, optical flow for each view, marker displacement and reference, frame mask and measured time |
-
-The H200 estimator check used Python 3.11.14, PyTorch 2.7.1 with CUDA 12.6, torchvision 0.22.1, NumPy 1.26.4, Pillow 12.0.0 and OpenCV 4.11.0.86. The GPU driver was 560.35.05. For that environment install the matching PyTorch wheels first, then apply the pinned Python dependencies. [PyTorch wheel instructions](https://pytorch.org/get-started/previous-versions/)
-
-```sh
-python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install -c environments/h200.txt ".[estimator]"
-```
-
-## Read the full simulation data
-
-`metadata/probes.jsonl` identifies 1,800 episodes, with 1,200 training and 600 validation episodes across 2,475 atomic windows. `metadata/experts.jsonl` identifies 840 expert episodes, with 800 training and 40 validation episodes. Each entry preserves the task, original episode ID, split, physical configuration group, file hash and portable path under the dataset root.
-
-| Task | Probe or probes | Estimated quantity |
-| --- | --- | --- |
-| Friction | Friction | Track friction coefficient |
-| Center of mass | Center of mass | Signed center-of-mass offset along local X (m) |
-| Mass | Mass | Mass (kg) |
-| Inertia | Inertia | Shaft inertia (kg·m²) |
-| Young’s modulus | Young’s modulus | Young’s modulus (Pa) |
-| Industrial transfer | Mass, friction | Mass and track friction |
-| Payload balance | Mass, center of mass | Mass and center-of-mass offset |
-| In-hand manipulation | Friction, center of mass | Finger–object friction and center-of-mass offset |
-
-The public directory layout for raw probes is `probe/TASK/ID/ATOM.npz`. The reader checks the file hash, reconstructs the 24 native indices for the task and confirms them against the index. RGB, flow and tactile markers share the selected timestamps. Expert files use `expert/TASK/ID/actions.npz` for shared13 and `expert/inertia/ID/actions.jsonl` for inertia. Indexing `actions[action_bounds[i]:action_bounds[i+1]]` returns the native commands for observation interval `i`. The NPZ reader also returns the recorded dimension masks, center, scale, proprioception and tick indices.
-
-```sh
-python -m physguide predict --index metadata/probes.jsonl --root datasets/PhysVarBench --id c03-r1-friction-v001 --checkpoint e93.pt
-```
-
-## Train the estimator
-
-Supply the raw windows under the indexed paths and torchvision’s ResNet-18 IMAGENET1K_V1 initialization. The trainer verifies the initialization checksum, fits marker and target statistics on the training split, accumulates one example from each of the eight tasks per update, and selects a checkpoint by group-averaged validation Smooth L1. The original job distributed tasks across two devices. The portable trainer accumulates the same eight task losses on one device. Training trajectories can differ with device count and floating-point reduction order. [ResNet-18 weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
+**Training and validation.** With the full probe dataset, train the estimator using the torchvision ResNet-18 ImageNet initialization. The trainer fits calibration statistics on the training split, takes one example from each task per update, and writes the best checkpoint to the run directory. [ResNet-18 weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 
 ```sh
 python -m physguide.train --index metadata/probes.jsonl --root datasets/PhysVarBench --imagenet resnet18-f37072fd.pth --out runs/training --device cuda
 python -m physguide predict --episode examples/friction/episode.json --trained --checkpoint runs/training/best.pt
+python -m physguide.verify --root datasets/PhysVarBench --checkpoint physguide.pt --device cuda
 ```
 
-Use a new output directory for each training run. It contains `best.pt` and `history.jsonl`.
+The last command checks the pretrained estimator against one reference episode from each of the eight tasks.
 
-## Run the policy harness and native scoring
+## Simulation
 
-The harness includes the prompt, action schema, observation filter and decision budget used by the simulated policy. The release maps 800 historical episodes to their recorded policy, native code and controller IDs. It preserves seven distinct public policy implementations across 17 historical policy IDs and nine native snapshots. The eight task profiles include two historical revisions for in-hand manipulation. The `--case` option selects the historical policy for a given episode.
+Inspect the policy’s available tools with Node.js, or preview a native launch with Python. Both commands work without a running simulator.
 
 ```sh
-node harness/cli.mjs describe inhand --case ale61-inhand-019-0959ab65 --prompt
+node harness/cli.mjs describe friction
 python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
 ```
 
-The native simulation needs its matching image and fixture inputs. The runner supports a multimodal tool-calling policy through a configurable Chat Completions endpoint. The native replay instructions cover the fixed seed, mount layout, two-process launch and scoring outputs. [Native simulation guide](simulator/README.md)
+To run a closed-loop episode, supply the matching simulator image, scene assets and a multimodal policy endpoint. The native worker records the physical success verdict. [Simulator setup and scoring](simulator/README.md)
 
-## Reproduction record
-
-With the full probe dataset and E93 checkpoint, reproduce the eight-case check from the repository root.
-
-```sh
-python -m physguide.verify --root datasets/PhysVarBench --checkpoint e93.pt --device cuda
-```
-
-One validation episode per task was read from the original simulation windows and run through the released E93 checkpoint, on both CPU and an NVIDIA H200. All 11 outputs agreed with the archived predictions within `rtol=1e-4, atol=1e-6`. All eight input tensors reconstructed from the compact friction example matched those decoded from the full window. A separate single-device training check used two training episodes and one validation episode per task and reloaded the new checkpoint.
-
-The historical closed-loop cohort used a separate estimator. Of 800 episodes, 799 have prediction receipts identifying E130 and one lacks a predictor digest. Cite those runs separately from the E93 estimator validation. Inputs and project-native source pins for all nine simulator startup recipes were checked against the retained fixtures. Full simulation cold starts with the publication package are pending.
-
-## Citation and distribution
+## Citation
 
 If you use PhysGuide or PhysVarBench in your research, please cite *PhysGuide: Steering Robotic Actions through Active Physical Perception*. [Citation details](CITATION.cff)
 
-The original PhysGuide source code is licensed under the Apache License, Version 2.0. The authors will publish separate terms for the simulation data and trained weights. [Code license](LICENSE) · [Third-party components](THIRD_PARTY.md)
+## License
+
+The original PhysGuide code is licensed under Apache-2.0. Simulation data, trained weights and third-party assets have separate terms. [License](LICENSE) · [Third-party components](THIRD_PARTY.md)

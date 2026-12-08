@@ -1,0 +1,57 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from simulator import launch
+
+
+class SimulatorFixtureTests(unittest.TestCase):
+    def test_inertia_entry_script_keeps_its_container_path(self):
+        roles = {"/gt-entry.sh": "entry.sh", "/inertia-bootstrap.py": "inertia-bootstrap.py"}
+        profile = {"input_mounts": roles}
+        with tempfile.TemporaryDirectory() as folder:
+            assets = Path(folder)
+            self.assertEqual(launch.input_mounts(profile, assets), profile["input_mounts"])
+
+            entry = assets / "entry.sh"
+            target = "/inertia-archived-bootstrap.py"
+            entry.write_text(f'exec python /threads.py {target} "$@"\n', encoding="utf-8")
+            (assets / target[1:]).touch()
+            self.assertEqual(launch.input_mounts(profile, assets)[target], target[1:])
+
+            (assets / "inertia-bootstrap.py").touch()
+            mounts = launch.input_mounts(profile, assets)
+            self.assertEqual(mounts, {"/gt-entry.sh": "entry.sh", target: "inertia-bootstrap.py"})
+
+            entry.write_text('exec python /unrelated.py "$@"\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "bootstrap path"):
+                launch.input_mounts(profile, assets)
+
+    def test_renamed_module_matches_the_recorded_bytes(self):
+        profile = {
+            "task": "inertia",
+            "native_code_id": "inertia",
+            "input_mounts": {"/harness-code": "native"},
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            native = root / "native"
+            native.mkdir()
+            original = native / "inertia_archived_entry.py"
+            original.write_bytes(b"# recorded source\n")
+            public = native / "public.py"
+            public.write_bytes(b"# published source\n")
+            module = {
+                "sha256": launch.digest(public),
+                "fixture_sha256": launch.digest(original),
+                "fixture_pattern": "inertia_*_entry.py",
+            }
+            manifest = {"inertia": {"modules": {"inertia_estimator_entry.py": module}}}
+            (native / "profiles.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with patch.object(launch, "BASE", root):
+                launch.check_inputs(profile, root)
+                original.write_bytes(public.read_bytes())
+                with self.assertRaisesRegex(ValueError, "recorded native module"):
+                    launch.check_inputs(profile, root)

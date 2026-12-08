@@ -1,5 +1,5 @@
 """Opt in to common motion-reference handoff without changing finite drives."""
-PROFILE = 'common_motion_reference_handoff_v39'
+PROFILE = 'common_motion_reference_handoff'
 
 
 def plan_intents(self, atoms, state, limits, *, initial_twist=None):

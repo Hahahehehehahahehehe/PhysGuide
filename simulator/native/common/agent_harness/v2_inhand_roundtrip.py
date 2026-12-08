@@ -206,7 +206,9 @@ record_preload(self.task,force)
 def install_preparation_tap(source,hashes):
     import sys
     import types
-    name='deploy.main8_inhand_preparation_v15';relative='deploy/main8_inhand_preparation_v15.py'
+    from .inhand_preparation_score import preparation_source
+    relative = preparation_source(hashes)
+    name = 'deploy.' + Path(relative).stem
     if name in sys.modules:raise RuntimeError('Preparation module loaded before passive observer')
     path=Path(source)/relative
     tree=instrument_preparation_force(path.read_bytes(),hashes[relative])

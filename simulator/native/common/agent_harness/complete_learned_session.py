@@ -1,4 +1,4 @@
-"""One engineering c03 probe -> E130 -> autonomous main, on the same native scene.
+"""Run a registered probe, predict its properties and act in the same simulated scene.
 
 The probe reference program is copied byte-for-byte from its actual training
 acquisition release. Main motion remains the existing common executor. Nothing
@@ -32,7 +32,7 @@ class LearnedSession(LiveSession):
         self.public_goal.pop('probe_pool',None)
         self.public_goal.pop('probe_timing',None)
         self.public_goal['property_mode']='learned'
-        self.public_goal['workflow']='The complete registered probe and frozen E130 prediction have finished. Control the same physical main task with the common public actions and predicted properties.'
+        self.public_goal['workflow']='The registered probe and property estimation are complete. Control the same physical main task with the common public actions and predicted properties.'
         if self.task_name=='industrial':
             self.public_goal.pop('transport_force_per_jaw_n',None)
             self.public_goal.pop('selection_objective',None)
@@ -51,12 +51,12 @@ class LearnedSession(LiveSession):
             live_agent_atoms=self.policy_kind == 'live_agent', policy_kind=self.policy_kind,
             scene_transitions=self.scene.transitions,
             original_scene_identity_preserved=self.scene._identity() == self.scene.initial,
-            main_entry_authority='environment_after_c03_probe_and_E130_prediction',
+            main_entry_authority='environment_after_probe_and_prediction',
             main_start_control_step=self.main_start.control_step if self.main_start else None,
             main_start_tcp_wxyz=list(self.main_start.tcp_wxyz) if self.main_start else None,
             termination_reason=self.termination_reason, environment_success=self.harness.environment_success,
             environment_failure=self.harness.environment_failure, environment_score_timing=self.harness.environment_score_timing,
-            executions=self.executions, timing=self.ledger.snapshot(), evaluation_condition='learned_c03_E130',
+            executions=self.executions, timing=self.ledger.snapshot(), evaluation_condition='estimated_properties',
             privileged_geometry_assistance_used=False, geometry_assistance_receipts=[],
             geometry_distance_observations=[], private_motor_or_teacher_inputs_used=False)
         (directory / 'live-session.json').write_text(json.dumps(value, indent=2))

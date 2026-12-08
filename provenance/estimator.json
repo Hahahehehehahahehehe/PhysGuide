@@ -17,5 +17,10 @@
     "source/joint_predictor/phase24_v2.py": "1163f8bb159edff69904824a91828b805ee1149fae06c7d974348ce5847d0426",
     "source/joint_predictor/property_isolated.py": "5d7d41a5ebdc62ed1846ba11d27bbc4b5bdec4eecf3c0d04b9eedbd740c5b961",
     "source/joint_predictor/recollect_data.py": "25c90d11673c2d5841c22fa4e6ed54b286fba25e6b35adbb8c5ec8313d64e24a"
+  },
+  "closed_loop_evaluation": {
+    "checkpoint_sha256": "0d324da5b7be1d68a73db11cab53f6e4b8a57b40d944426cff20e48fb0378ac2",
+    "episodes_with_recorded_checksum": 799,
+    "episodes_without_recorded_checksum": 1
   }
 }

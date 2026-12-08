@@ -1,4 +1,4 @@
-"""Opt-in complete frozen c03 worker, then E130 and the current main runtime.
+"""Execute the registered probe, estimate physical properties, then enter the main task.
 
 The original acquisition files stay byte-identical at /harness-code. Main-only
 files live under main-runtime and are loaded only after the complete worker
@@ -141,7 +141,7 @@ def finish_prediction(session, manifest, root, out, quality, pending, windows, o
         '--episode-root',str(out),'--request',str(phase/'predictor-request.json'),'--output',str(phase/'predictor-result.json')],
         env=env,text=True,capture_output=True,timeout=180)
     (phase/'predictor.stdout.log').write_text(proc.stdout);(phase/'predictor.stderr.log').write_text(proc.stderr)
-    if proc.returncode:raise RuntimeError('E130 predictor failed: '+proc.stderr[-1600:])
+    if proc.returncode:raise RuntimeError('Property estimation failed: '+proc.stderr[-1600:])
     prediction=json.loads((phase/'predictor-result.json').read_bytes())
     scene.transition('handoff')
     assert backend.read()==before,'Prediction advanced native physics'
@@ -233,7 +233,7 @@ def complete_then_main(session,directory,*,frozen_serve,manifest,**kwargs):
     def run_probe(atom):
         nonlocal generator,quality,pending,windows,probe_wall_s
         if generator is None:
-            write(phase/'prelude-intent.json',dict(protocol='Agent-execute-probe-E130-main-v2',authority='Agent_tool_call',original_probe_code_id=manifest['probe_code_id'],scene_identity=identity,control_step=backend.read().control_step))
+            write(phase/'prelude-intent.json',dict(protocol='probe-estimate-act',authority='Agent_tool_call',original_probe_code_id=manifest['probe_code_id'],scene_identity=identity,control_step=backend.read().control_step))
             generator=atom_generator(frozen_serve)(session,directory,**kwargs)
         start=time.perf_counter()
         value=next(generator)

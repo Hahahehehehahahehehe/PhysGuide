@@ -1,4 +1,4 @@
-"""Independent v15 preparation measurements, called only after public execution."""
+"""Independent grip preparation measurements, called only after public execution."""
 import ast
 import hashlib
 import math
@@ -19,8 +19,18 @@ def windows(actions,dt):
     return force_start,lift_start,main_start
 
 
+def preparation_source(hashes):
+    paths = [name for name in hashes
+             if Path(name).parent == Path('deploy') and
+             Path(name).match('main8_inhand_preparation*.py')]
+    if len(paths) != 1:
+        raise ValueError('Expected one registered grip preparation module')
+    return paths[0]
+
+
 def ready_checker(source,hashes):
-    relative='deploy/main8_inhand_preparation_v15.py';raw=(Path(source)/relative).read_bytes()
+    relative = preparation_source(hashes)
+    raw = (Path(source) / relative).read_bytes()
     if hashlib.sha256(raw).hexdigest()!=hashes[relative]:raise ValueError('Frozen preparation scorer source mismatch')
     tree=ast.parse(raw);cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='PreparationGrip')
     fn=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='ready')

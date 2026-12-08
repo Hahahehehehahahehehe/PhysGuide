@@ -24,4 +24,4 @@ Repository = "https://github.com/Hahahehehehahahehehe/PhysGuide"
 packages = ["physguide"]
 
 [tool.setuptools.package-data]
-physguide = ["e93.json"]
+physguide = ["estimator.json"]

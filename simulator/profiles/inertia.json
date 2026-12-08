@@ -69,7 +69,7 @@
     "/fixed-probe.json": "fixed-probe.json",
     "/gt-entry.sh": "entry.sh",
     "/harness-code": "native",
-    "/inertia-e130-bootstrap.py": "inertia-e130-bootstrap.py",
+    "/inertia-bootstrap.py": "inertia-bootstrap.py",
     "/inertia-stage-binding.py": "inertia-stage-binding.py",
     "/live-contract.json": "live-contract.json",
     "/opt/legacy-third-party": "third-party",

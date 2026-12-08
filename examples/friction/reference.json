@@ -1,6 +1,6 @@
 {
   "id": "c03-r1-friction-v001",
-  "epoch": 93,
+  "checkpoint_sha256": "d36757da07350a20620ae027c76eafe9f88325b4950e973413ef8dcff36cf457",
   "properties": [
     "track_friction"
   ],

@@ -18,26 +18,55 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def input_mounts(profile, assets):
+    mounts = profile["input_mounts"].copy()
+    bootstrap = "/inertia-bootstrap.py"
+    if bootstrap not in mounts:
+        return mounts
+
+    # A recorded entry script invokes its bootstrap by absolute container path.
+    entry = assets / mounts["/gt-entry.sh"]
+    if entry.is_file():
+        commands = [
+            shlex.split(line, comments=True)
+            for line in entry.read_text(encoding="utf-8").splitlines()
+            if line.lstrip().startswith("exec ")
+        ]
+        if len(commands) != 1 or len(commands[0]) < 3 or commands[0][-1] != "$@":
+            raise ValueError("Cannot identify the inertia bootstrap in the fixture entry script")
+        target = commands[0][-2]
+        if not re.fullmatch(r"/inertia(?:-[a-zA-Z0-9_]+)*-bootstrap\.py", target):
+            raise ValueError("Unrecognized inertia bootstrap path in the fixture entry script")
+        role = mounts.pop(bootstrap)
+        mounts[target] = role if (assets / role).is_file() else target[1:]
+    return mounts
+
+
 def check_inputs(profile, assets):
-    for target, role in profile["input_mounts"].items():
+    mounts = input_mounts(profile, assets)
+    for target, role in mounts.items():
         if not (assets / role).exists():
             raise FileNotFoundError(f"Missing fixture input {role} for {target}")
     identity = json.loads((BASE / "native/profiles.json").read_text(encoding="utf-8"))[
         profile["native_code_id"]
     ]
-    tree = (
-        assets
-        / profile["input_mounts"][
-            "/workspace/friction" if profile["task"] == "youngs" else "/harness-code"
-        ]
-    )
+    code_target = "/workspace/friction" if profile["task"] == "youngs" else "/harness-code"
+    tree = assets / mounts[code_target]
     for name, module in identity["modules"].items():
-        if digest(tree / name) != module["sha256"]:
+        path = tree / name
+        expected = module.get("fixture_sha256", module["sha256"])
+        if not path.is_file() and "fixture_pattern" in module:
+            matches = [
+                p for p in path.parent.glob(module["fixture_pattern"])
+                if p.is_file() and digest(p) == expected
+            ]
+            if len(matches) != 1:
+                raise ValueError(f"Cannot identify the recorded native module for {name}")
+            path = matches[0]
+        if not path.is_file() or digest(path) != expected:
             raise ValueError(f"Native code differs from the recorded task revision: {name}")
-    if "/live-contract.json" in profile["input_mounts"]:
-        contract = json.loads(
-            (assets / profile["input_mounts"]["/live-contract.json"]).read_bytes()
-        )
+    if "/live-contract.json" in mounts:
+        contract = json.loads((assets / mounts["/live-contract.json"]).read_bytes())
         if contract["task"] != profile["task"] or contract["case_id"] != profile["case_id"]:
             raise ValueError("Native contract identifies a different fixture")
 
@@ -61,7 +90,7 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid):
         env.update(MAIN8_COLLECTION_OWNER_UID=str(uid), MAIN8_COLLECTION_GPU=str(gpu))
     for key, value in sorted(env.items()):
         result.extend(["--env", f"{key}={value}"])
-    for target, role in profile["input_mounts"].items():
+    for target, role in input_mounts(profile, assets).items():
         result.extend(["--volume", f"{assets / role}:{target}:ro"])
     for target, rel in profile["output_mounts"].items():
         result.extend(["--volume", f"{out / rel}:{target}"])

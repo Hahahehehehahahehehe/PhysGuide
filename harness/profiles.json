@@ -68,7 +68,8 @@
       },
       "harness_v3/tasks.mjs": {
         "file": "policies/base/harness_v3/tasks.mjs",
-        "sha256": "2418e6db53521aa1ee7e4c6631fc85368390ac535257c8ea3227b017dff414fd"
+        "recorded_sha256": "2418e6db53521aa1ee7e4c6631fc85368390ac535257c8ea3227b017dff414fd",
+        "sha256": "46cbcd156d2cc8792b7a15ca0ec7eb6ad973a9a2e5576705a824c09575e34584"
       }
     },
     "industrial": {
@@ -110,7 +111,8 @@
       },
       "harness_v3/tasks.mjs": {
         "file": "policies/industrial/harness_v3/tasks.mjs",
-        "sha256": "98d4b57173f334974dcbc6a5838087db0c1786d9b9bfef93683c7ed8db7c68f1"
+        "recorded_sha256": "98d4b57173f334974dcbc6a5838087db0c1786d9b9bfef93683c7ed8db7c68f1",
+        "sha256": "c6d358bfe88d7af9df5a1507b7dd8e3017da6d918e4f149999c6d446c848dd65"
       }
     },
     "inertia": {
@@ -152,7 +154,8 @@
       },
       "harness_v3/tasks.mjs": {
         "file": "policies/inertia/harness_v3/tasks.mjs",
-        "sha256": "dc209904e0c26b426a233a21023568ac53178904063d6feb0b6e1f08e3f79233"
+        "recorded_sha256": "dc209904e0c26b426a233a21023568ac53178904063d6feb0b6e1f08e3f79233",
+        "sha256": "55e7e1b23149571efa9d836e1b2c146b7c492caf193c6e6f34ec38e6018166fc"
       }
     },
     "inhand-angle": {
@@ -194,7 +197,8 @@
       },
       "harness_v3/tasks.mjs": {
         "file": "policies/inhand-angle/harness_v3/tasks.mjs",
-        "sha256": "85066aea99c268fdd82e97afeae2dcfa161e26bc4c88100faa8da64bfb50c5cd"
+        "recorded_sha256": "85066aea99c268fdd82e97afeae2dcfa161e26bc4c88100faa8da64bfb50c5cd",
+        "sha256": "9ec36ad7834cda4a67ed2c58f35f5b7b5b683326160b955474a01d94657383e7"
       }
     },
     "inhand-free-force": {
@@ -236,7 +240,8 @@
       },
       "harness_v3/tasks.mjs": {
         "file": "policies/inhand-free-force/harness_v3/tasks.mjs",
-        "sha256": "fa5ae093b201091e1d7f97cd70cf34361d75152638ac5a96edf7faa5c50c68a3"
+        "recorded_sha256": "fa5ae093b201091e1d7f97cd70cf34361d75152638ac5a96edf7faa5c50c68a3",
+        "sha256": "c4c497bb32814a5823746c36ce23afdbcb796f3c6a08980872bedd44d6426bbc"
       }
     },
     "mass": {
@@ -278,7 +283,8 @@
       },
       "harness_v3/tasks.mjs": {
         "file": "policies/mass/harness_v3/tasks.mjs",
-        "sha256": "2c33ca6b39bd8ae63ccc677e93b7d81ab2950bedeb9e975eb9665a4ea66d70be"
+        "recorded_sha256": "2c33ca6b39bd8ae63ccc677e93b7d81ab2950bedeb9e975eb9665a4ea66d70be",
+        "sha256": "5b23af1a55ec3bc30a1cc4969244875968be94bd4e316f35304865269bbdd8a6"
       }
     },
     "youngs": {
@@ -320,7 +326,8 @@
       },
       "harness_v3/tasks.mjs": {
         "file": "policies/youngs/harness_v3/tasks.mjs",
-        "sha256": "3910d87ef71f848d651f7d44fafd5cccf25c6d2c4353c9f92ec0320d5e0d89cb"
+        "recorded_sha256": "3910d87ef71f848d651f7d44fafd5cccf25c6d2c4353c9f92ec0320d5e0d89cb",
+        "sha256": "b8b56ba40f2ce043d10997bfc84a772d15bcd766a36862228cc989ad971b7826"
       }
     }
   }

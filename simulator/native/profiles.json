@@ -18,11 +18,13 @@
         "source": "common/agent_harness/checkpoint_probe_contract.py"
       },
       "agent_harness/complete_learned_session.py": {
-        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "fixture_sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "sha256": "999da3a92e8c041543b69d0ba752cd361491322b4cc4e023be04914be81e5741",
         "source": "common/agent_harness/complete_learned_session.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "fixture_sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "sha256": "26ad6ba364d43759e1acaa2dce5636a5465527ebba7024b5f65beb1c74ccd94e",
         "source": "common/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/complete_probe_scene_policy.py": {
@@ -86,7 +88,8 @@
         "source": "common/agent_harness/inhand_free_scene.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -226,7 +229,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -238,7 +242,8 @@
         "source": "common/agent_harness/source_probe_recorder.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/task_goal_contracts.py": {
@@ -270,7 +275,8 @@
         "source": "common/agent_harness/v2_contract.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -390,7 +396,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -419,11 +426,13 @@
         "source": "common/agent_harness/checkpoint_probe_contract.py"
       },
       "agent_harness/complete_learned_session.py": {
-        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "fixture_sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "sha256": "999da3a92e8c041543b69d0ba752cd361491322b4cc4e023be04914be81e5741",
         "source": "common/agent_harness/complete_learned_session.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "0d5099f1c6ffc5563bd63515d236bf755e86bfbac55ed44e3b24b3ef268d94aa",
+        "fixture_sha256": "0d5099f1c6ffc5563bd63515d236bf755e86bfbac55ed44e3b24b3ef268d94aa",
+        "sha256": "c861ec20c15625b24cca5f6f19154b18aa74391b596478a2c99a99f3e6012316",
         "source": "inhand-free-force/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/complete_probe_scene_policy.py": {
@@ -491,7 +500,8 @@
         "source": "common/agent_harness/inhand_free_scene.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -639,7 +649,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -651,7 +662,8 @@
         "source": "common/agent_harness/source_probe_recorder.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/task_goal_contracts.py": {
@@ -683,7 +695,8 @@
         "source": "common/agent_harness/v2_contract.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -803,7 +816,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -832,11 +846,13 @@
         "source": "common/agent_harness/checkpoint_probe_contract.py"
       },
       "agent_harness/complete_learned_session.py": {
-        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "fixture_sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "sha256": "999da3a92e8c041543b69d0ba752cd361491322b4cc4e023be04914be81e5741",
         "source": "common/agent_harness/complete_learned_session.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "fixture_sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "sha256": "26ad6ba364d43759e1acaa2dce5636a5465527ebba7024b5f65beb1c74ccd94e",
         "source": "common/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/complete_probe_scene_policy.py": {
@@ -892,7 +908,8 @@
         "source": "common/agent_harness/inhand_free_scene.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -1044,7 +1061,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -1056,7 +1074,8 @@
         "source": "common/agent_harness/source_probe_recorder.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/task_goal_contracts.py": {
@@ -1088,7 +1107,8 @@
         "source": "common/agent_harness/v2_contract.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -1208,7 +1228,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -1237,11 +1258,13 @@
         "source": "common/agent_harness/checkpoint_probe_contract.py"
       },
       "agent_harness/complete_learned_session.py": {
-        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "fixture_sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "sha256": "999da3a92e8c041543b69d0ba752cd361491322b4cc4e023be04914be81e5741",
         "source": "common/agent_harness/complete_learned_session.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "fixture_sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "sha256": "26ad6ba364d43759e1acaa2dce5636a5465527ebba7024b5f65beb1c74ccd94e",
         "source": "common/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/complete_probe_scene_policy.py": {
@@ -1293,7 +1316,8 @@
         "source": "common/agent_harness/inhand_free_scene.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -1429,7 +1453,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -1441,7 +1466,8 @@
         "source": "common/agent_harness/source_probe_recorder.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/task_goal_contracts.py": {
@@ -1473,7 +1499,8 @@
         "source": "common/agent_harness/v2_contract.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -1593,7 +1620,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -1622,11 +1650,13 @@
         "source": "common/agent_harness/checkpoint_probe_contract.py"
       },
       "agent_harness/complete_learned_session.py": {
-        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "fixture_sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "sha256": "999da3a92e8c041543b69d0ba752cd361491322b4cc4e023be04914be81e5741",
         "source": "common/agent_harness/complete_learned_session.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "fixture_sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "sha256": "26ad6ba364d43759e1acaa2dce5636a5465527ebba7024b5f65beb1c74ccd94e",
         "source": "common/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/complete_probe_scene_policy.py": {
@@ -1686,7 +1716,8 @@
         "source": "common/agent_harness/inhand_free_scene.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -1830,7 +1861,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -1842,7 +1874,8 @@
         "source": "common/agent_harness/source_probe_recorder.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/task_goal_contracts.py": {
@@ -1874,7 +1907,8 @@
         "source": "common/agent_harness/v2_contract.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_payload_roundtrip.py": {
@@ -1998,7 +2032,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -2027,11 +2062,13 @@
         "source": "common/agent_harness/checkpoint_probe_contract.py"
       },
       "agent_harness/complete_learned_session.py": {
-        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "fixture_sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "sha256": "999da3a92e8c041543b69d0ba752cd361491322b4cc4e023be04914be81e5741",
         "source": "common/agent_harness/complete_learned_session.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "0d5099f1c6ffc5563bd63515d236bf755e86bfbac55ed44e3b24b3ef268d94aa",
+        "fixture_sha256": "0d5099f1c6ffc5563bd63515d236bf755e86bfbac55ed44e3b24b3ef268d94aa",
+        "sha256": "c861ec20c15625b24cca5f6f19154b18aa74391b596478a2c99a99f3e6012316",
         "source": "inhand-free-force/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/complete_probe_scene_policy.py": {
@@ -2099,7 +2136,8 @@
         "source": "common/agent_harness/inhand_free_scene.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -2247,7 +2285,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -2259,7 +2298,8 @@
         "source": "common/agent_harness/source_probe_recorder.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/task_goal_contracts.py": {
@@ -2291,7 +2331,8 @@
         "source": "common/agent_harness/v2_contract.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -2411,7 +2452,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -2450,10 +2492,6 @@
       "agent_harness/contract.py": {
         "sha256": "e43b91915ebda2b1d017172ad4ca8a73facfc4979ed08181f925b5b82430a386",
         "source": "common/agent_harness/contract.py"
-      },
-      "agent_harness/e130_raw_inertia_input.py": {
-        "sha256": "1f731d628b61ed0f37e80084697a207e99219601705001f2fb20e3cce05c5632",
-        "source": "common/agent_harness/e130_raw_inertia_input.py"
       },
       "agent_harness/evaluation.py": {
         "sha256": "4ee3b391a9bdb6df1a2e28e068083a58f6d151f65712715873fc2802ecdd048d",
@@ -2495,12 +2533,21 @@
         "sha256": "363f21b98ed89595487fe6c6abe613c1aa849f5c4208fc450813100c8a57460b",
         "source": "common/agent_harness/inertia_contact_boundary.py"
       },
-      "agent_harness/inertia_e130_entry.py": {
-        "sha256": "2c1afd11f3318483cc700d94ff1b5cc547f850fbfe8c18c34526258e6f6a25fe",
-        "source": "common/agent_harness/inertia_e130_entry.py"
+      "agent_harness/inertia_estimator_entry.py": {
+        "fixture_pattern": "inertia_*_entry.py",
+        "fixture_sha256": "2c1afd11f3318483cc700d94ff1b5cc547f850fbfe8c18c34526258e6f6a25fe",
+        "sha256": "f5072ee45102cbec32e936906ec9303215d00775c939a9af54b6eb230e5da155",
+        "source": "common/agent_harness/inertia_estimator_entry.py"
+      },
+      "agent_harness/inertia_probe_input.py": {
+        "fixture_pattern": "*_raw_inertia_input.py",
+        "fixture_sha256": "1f731d628b61ed0f37e80084697a207e99219601705001f2fb20e3cce05c5632",
+        "sha256": "236fcc415e573afc6b0f8de5b33038f73fe3858d68f460b6d92c1db4f9f22f07",
+        "source": "common/agent_harness/inertia_probe_input.py"
       },
       "agent_harness/inertia_probe_training_guard.py": {
-        "sha256": "cfedca963dcedf71b7e950b2577da7a4b5911d19ce958212ab5ff38bd2c159bb",
+        "fixture_sha256": "cfedca963dcedf71b7e950b2577da7a4b5911d19ce958212ab5ff38bd2c159bb",
+        "sha256": "5c5362595ca552bc3151bdfe1eb2f8f1d8d9c908472e70f57c5f6d73ee3830d2",
         "source": "common/agent_harness/inertia_probe_training_guard.py"
       },
       "agent_harness/inertia_public_port.py": {
@@ -2512,7 +2559,8 @@
         "source": "common/agent_harness/inertia_score.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -2616,7 +2664,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -2632,7 +2681,8 @@
         "source": "common/agent_harness/source_region.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/stop_qualification.py": {
@@ -2672,7 +2722,8 @@
         "source": "common/agent_harness/v2_inertia_roundtrip.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -2796,7 +2847,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -2885,7 +2937,8 @@
         "source": "common/agent_harness/common_probe_worker.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "117e0b0664baaca6b90c2e3fb74e3e99ae44058746060f4cd296bd3189293b95",
+        "fixture_sha256": "117e0b0664baaca6b90c2e3fb74e3e99ae44058746060f4cd296bd3189293b95",
+        "sha256": "e77342ace58ab6b7e6f5e1541e274cab13ad203fc7950c285d92eb4926fac796",
         "source": "youngs/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/contact_window.py": {
@@ -2953,7 +3006,8 @@
         "source": "common/agent_harness/inertia_public_port.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -3089,7 +3143,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -3141,7 +3196,8 @@
         "source": "common/agent_harness/v2_inertia_roundtrip.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -3257,7 +3313,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {
@@ -3286,11 +3343,13 @@
         "source": "common/agent_harness/checkpoint_probe_contract.py"
       },
       "agent_harness/complete_learned_session.py": {
-        "sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "fixture_sha256": "8608cdd1be78bb00d7d3bc3400fd0f3e9ad39056e2324e233b2e354fb031db45",
+        "sha256": "999da3a92e8c041543b69d0ba752cd361491322b4cc4e023be04914be81e5741",
         "source": "common/agent_harness/complete_learned_session.py"
       },
       "agent_harness/complete_probe_handoff.py": {
-        "sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "fixture_sha256": "1025a3e174b846a9f1bdba0336319b12acaeb5b51ececb10749d44c14341034f",
+        "sha256": "26ad6ba364d43759e1acaa2dce5636a5465527ebba7024b5f65beb1c74ccd94e",
         "source": "common/agent_harness/complete_probe_handoff.py"
       },
       "agent_harness/complete_probe_scene_policy.py": {
@@ -3346,7 +3405,8 @@
         "source": "common/agent_harness/inhand_free_scene.py"
       },
       "agent_harness/inhand_preparation_score.py": {
-        "sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "fixture_sha256": "1b7344f2c3b7dcfbdf61019707b9cd7ab2ca885de15a7284d6f41cf91b209eb8",
+        "sha256": "20249b9b850a2e85d9f677161d71fa4434302ddc2f532f10760aac9de078bfa0",
         "source": "common/agent_harness/inhand_preparation_score.py"
       },
       "agent_harness/inhand_score.py": {
@@ -3498,7 +3558,8 @@
         "source": "common/agent_harness/shared_hand_stream.py"
       },
       "agent_harness/shared_scoring.py": {
-        "sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "fixture_sha256": "647f0a842cddcc053c0c90fba1530313709abe68b5e059675a487a5ce79fa4a7",
+        "sha256": "677bde144ed280b0c049b70497e4d6f88cd9c13436de6d02bf5e2be4ce5f6cf8",
         "source": "common/agent_harness/shared_scoring.py"
       },
       "agent_harness/softgel_boundary.py": {
@@ -3510,7 +3571,8 @@
         "source": "common/agent_harness/source_probe_recorder.py"
       },
       "agent_harness/stage_priority_predictor.py": {
-        "sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "fixture_sha256": "7cbf2cb402bf2a6d86600c011d315c294c50843c241b1dfca78fa1c0bb70e0bf",
+        "sha256": "64500893c747769a3440fefb3eed7458abdd156cbf5653c5297f4e3e373a7921",
         "source": "common/agent_harness/stage_priority_predictor.py"
       },
       "agent_harness/task_goal_contracts.py": {
@@ -3542,7 +3604,8 @@
         "source": "common/agent_harness/v2_contract.py"
       },
       "agent_harness/v2_inhand_roundtrip.py": {
-        "sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "fixture_sha256": "4bbfae215f919f4e8adc58307e43f6a83d986f8faa0e103d583fabe2dd32adc6",
+        "sha256": "67e1b2ed79e39011c29a799bd475963b2f4316f830f85e12ee0e5ea23b5e89ec",
         "source": "common/agent_harness/v2_inhand_roundtrip.py"
       },
       "agent_harness/v2_planner.py": {
@@ -3662,7 +3725,8 @@
         "source": "common/harness_v3/native_limits.py"
       },
       "harness_v3/native_motion.py": {
-        "sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "fixture_sha256": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909",
+        "sha256": "fd3082082270e7ca88e0f749b3b10b45322e128d335caa0186abf3412cd628a9",
         "source": "common/harness_v3/native_motion.py"
       },
       "harness_v3/native_visual.py": {

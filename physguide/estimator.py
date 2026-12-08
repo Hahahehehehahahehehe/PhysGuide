@@ -1,4 +1,4 @@
-"""Load the released E93 state or weights produced by the portable trainer."""
+"""Load the pretrained property estimator or a checkpoint from the trainer."""
 
 import json
 from importlib.resources import files
@@ -10,12 +10,12 @@ from .frames import VERSION, policy_sha256
 from .model import PhysGuideEstimator
 from .tasks import TASKS
 
-E93_SHA256 = "d36757da07350a20620ae027c76eafe9f88325b4950e973413ef8dcff36cf457"
+PRETRAINED_SHA256 = "d36757da07350a20620ae027c76eafe9f88325b4950e973413ef8dcff36cf457"
 IMAGENET_SHA256 = "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
 
 
 def config():
-    return json.loads(files("physguide").joinpath("e93.json").read_text(encoding="utf-8"))
+    return json.loads(files("physguide").joinpath("estimator.json").read_text(encoding="utf-8"))
 
 
 def build_model():
@@ -27,16 +27,12 @@ def build_model():
 
 
 def load_model(checkpoint, device="cpu", *, trained=False):
-    if not trained and file_sha256(checkpoint) != E93_SHA256:
-        raise ValueError("Expected the released E93 checkpoint SHA-256")
+    if not trained and file_sha256(checkpoint) != PRETRAINED_SHA256:
+        raise ValueError("Pretrained estimator checkpoint SHA-256 mismatch")
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     if trained:
         if state.get("format") != "physguide-global-v1":
             raise ValueError("Expected a PhysGuide training checkpoint")
-    elif (
-        state.get("epoch") != 93 or state.get("model_type") != "joint8_e130_architecture_control_v1"
-    ):
-        raise ValueError("Expected the released E93 global model")
     if state.get("input_policy") != VERSION or state.get("frame_policy_sha256") != policy_sha256():
         raise ValueError("Frame policy differs from the checkpoint")
     model = build_model()

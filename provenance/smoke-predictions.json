@@ -1,5 +1,5 @@
 {
-  "epoch": 93,
+  "checkpoint_sha256": "d36757da07350a20620ae027c76eafe9f88325b4950e973413ef8dcff36cf457",
   "relative_tolerance": 0.0001,
   "absolute_tolerance": 1e-06,
   "validation": {

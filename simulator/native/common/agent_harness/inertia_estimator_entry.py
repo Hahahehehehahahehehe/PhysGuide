@@ -1,4 +1,4 @@
-"""Agent-invoked original torsional probe, E130, unchanged V67 common main."""
+"""Bind the torsional probe and the closed-loop estimator to the shared executor."""
 import ast,copy,hashlib,json,os,subprocess,time
 from pathlib import Path
 
@@ -8,21 +8,21 @@ def learned_tree(raw,kind):
     class Bind(ast.NodeTransformer):
         def visit_ImportFrom(self,node):
             if node.level==1 and node.module=='live_session':
-                return ast.parse('from .live_session import serve\nfrom .inertia_e130_entry import E130Session as LiveSession').body
+                return ast.parse('from .live_session import serve\nfrom .inertia_estimator_entry import InertiaSession as LiveSession').body
             if node.level==1 and node.module=='live_native':
-                return ast.parse('from .live_native import snapshot\nfrom .inertia_e130_entry import E130Predictor as PredictorProcess').body
+                return ast.parse('from .live_native import snapshot\nfrom .inertia_estimator_entry import InertiaPredictor as PredictorProcess').body
             return node
         def visit_Assign(self,node):
             if [ast.unparse(x) for x in node.targets]==['backend.native_reference_dt_s']:return None
             if [ast.unparse(x) for x in node.targets]==['first'] and ast.unparse(node.value)=='task.physics_substep_count + 1':
-                return [node,*ast.parse("(out/'E130-score-context.json').write_text(json.dumps(dict(native_settings=settings,first_native_step=first,control_dt=backend.dt),indent=2))").body]
+                return [node,*ast.parse("(out/'inertia-score-context.json').write_text(json.dumps(dict(native_settings=settings,first_native_step=first,control_dt=backend.dt),indent=2))").body]
             return self.generic_visit(node)
     tree=ast.fix_missing_locations(ast.Module(body=[Bind().visit(entry)],type_ignores=[]))
     return tree,dict(source_sha256=hashlib.sha256(raw).hexdigest(),learned=True,Agent_owns_probe=True,
-        E130_only=True,GT_supplied=False,original_fixed_inertia_probe_retained=True,
-        same_V67_common_main_executor=True,task_scoring_unchanged=True)
+        recorded_estimator_only=True,GT_supplied=False,original_fixed_inertia_probe_retained=True,
+        shared_main_executor=True,task_scoring_unchanged=True)
 
-class E130Predictor:
+class InertiaPredictor:
     def __init__(self,directory):self.directory=Path(directory)
     def __call__(self,task,windows):
         if task!='inertia' or set(windows)!={'inertia'}:raise ValueError('Exact inertia probe required')
@@ -30,9 +30,9 @@ class E130Predictor:
         verify_completed(self.directory)
         from .stage_priority_predictor import exclusive_json,profile_read,validate_prediction
         root=Path(__file__).resolve().parent.parent;profile=root/'configs/stage-priority-predictor-profile.json'
-        # The old compact24 is retained for original probe QC only. E130
+        # The compact window is used for probe quality checks. The estimator
         # must apply its own frozen selector to the complete native prefix.
-        from .e130_raw_inertia_input import snapshot_raw_probe
+        from .inertia_probe_input import snapshot_raw_probe
         raw=snapshot_raw_probe(self.directory,windows['inertia'])
         request=dict(task=task,windows={'inertia':raw})
         d=self.directory/'learned-prelude';d.mkdir(exist_ok=True)
@@ -43,13 +43,13 @@ class E130Predictor:
             '--base','/predictor','--episode-root',str(self.directory),'--request',str(d/'predictor-request.json'),
             '--output',str(d/'predictor-result.json')],env=env,capture_output=True,text=True,timeout=180)
         (d/'predictor.stdout.log').write_text(r.stdout);(d/'predictor.stderr.log').write_text(r.stderr)
-        if r.returncode:raise RuntimeError('E130 inference failed: '+r.stderr[-1600:])
+        if r.returncode:raise RuntimeError('Inertia property estimation failed: '+r.stderr[-1600:])
         result=json.loads((d/'predictor-result.json').read_bytes());validate_prediction(profile_read(profile),task,result)
         exclusive_json(d/'predictor-service-timing.json',dict(service_wall_s=time.perf_counter()-started))
         return result
 
 from agent_harness.live_session import LiveSession
-class E130Session(LiveSession):
+class InertiaSession(LiveSession):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
         from dataclasses import replace
@@ -85,7 +85,7 @@ class E130Session(LiveSession):
         value=super().write_evidence(directory)
         value.update(single_RPC_session=True,probe_authority='Agent_execute_probe_tool',
             registered_probe_order=['inertia'],completed_probes=list(self.completed_trial_receipts),
-            predictor_calls=1 if self.prediction is not None else 0,E130_profile_id=__import__('agent_harness.stage_priority_predictor',fromlist=['PROFILE_ID']).PROFILE_ID)
+            predictor_calls=1 if self.prediction is not None else 0,estimator_profile_id=__import__('agent_harness.stage_priority_predictor',fromlist=['PROFILE_ID']).PROFILE_ID)
         Path(directory,'live-session.json').write_text(json.dumps(value,indent=2))
         return value
 

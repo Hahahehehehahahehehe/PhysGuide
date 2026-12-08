@@ -40,8 +40,8 @@ def install_inhand(session):
         return list(forces(key))
     inhand_score.jaw_forces=cached_forces
     session.shared_inhand_cache_stats=lambda:dict(observe=value.cache_info()._asdict(),forces=forces.cache_info()._asdict())
-    # The v15 checker predates one TRACK_TCP per30Hz sample. Locate a real
-    # upward command, rather than interpreting float32 holding jitter as lift.
+    # Identify lift from an upward command in the 30 Hz samples.
+    # Float32 holding jitter can move the reported position slightly.
     def preparation(native,proprio,executions,transitions,*,initial_step,main_start_step,source,source_hashes,finger_ids=(7,8),dt=1/120):
         robot={r['control_step']:r for r in proprio};force_start=None;lift_start=None;anchor=None
         if main_start_step is None:return dict(applicable=True,passed=False,reason='No physical main handoff')

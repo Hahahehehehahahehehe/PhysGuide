@@ -1,5 +1,5 @@
 {
-  "architecture": "e130_global_transformer_v1",
+  "architecture": "global_transformer",
   "model": {
     "d_model": 256,
     "n_heads": 8,
