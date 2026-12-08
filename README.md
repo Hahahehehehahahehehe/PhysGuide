@@ -41,7 +41,7 @@ The first five tasks vary friction, mass, center-of-mass offset, rotational iner
   <tr>
     <td align="center" valign="top" width="25%">
       <a href="assets/tasks/targeted-sliding.png"><img src="assets/tasks/targeted-sliding.png" alt="A slider at rest in the center of a red and blue bullseye." width="100%"></a><br>
-      <sub><strong>Tar&shy;geted Sliding</strong></sub>
+      <sub><strong>Tar&shy;geted Slid&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
       <a href="assets/tasks/collision-based-placement.png"><img src="assets/tasks/collision-based-placement.png" alt="The target stone rests inside the scoring ring, with the striker beside it." width="100%"></a><br>
@@ -49,11 +49,11 @@ The first five tasks vary friction, mass, center-of-mass offset, rotational iner
     </td>
     <td align="center" valign="top" width="25%">
       <a href="assets/tasks/beam-balancing.png"><img src="assets/tasks/beam-balancing.png" alt="A blue beam balances on a narrow support beneath the open gripper." width="100%"></a><br>
-      <sub><strong>Beam Bal&shy;ancing</strong></sub>
+      <sub><strong>Beam Bal&shy;anc&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
       <a href="assets/tasks/inertial-reorientation.png"><img src="assets/tasks/inertial-reorientation.png" alt="The stopped blue rotor and its handle on the marked turntable." width="100%"></a><br>
-      <sub><strong>Inertial Reori&shy;enta&shy;tion</strong></sub>
+      <sub><strong>Iner&shy;tial Reori&shy;enta&shy;tion</strong></sub>
     </td>
   </tr>
   <tr>
@@ -67,7 +67,7 @@ The first five tasks vary friction, mass, center-of-mass offset, rotational iner
     </td>
     <td align="center" valign="top" width="25%">
       <a href="assets/tasks/platform-balancing.png"><img src="assets/tasks/platform-balancing.png" alt="A load rests on a level platform above its central pivot." width="100%"></a><br>
-      <sub><strong>Plat&shy;form Bal&shy;ancing</strong></sub>
+      <sub><strong>Plat&shy;form Bal&shy;anc&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
       <a href="assets/tasks/in-hand-pivoting.png"><img src="assets/tasks/in-hand-pivoting.png" alt="A blue rod is held at an angle between the gripper fingers." width="100%"></a><br>
