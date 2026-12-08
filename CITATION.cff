@@ -3,6 +3,8 @@ message: "Please cite the accompanying PhysGuide paper. Xiyu Zhu, Yunfan Lou and
 title: "PhysGuide: Steering Robotic Actions through Active Physical Perception"
 type: software
 version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/Hahahehehehahahehehe/PhysGuide"
 authors:
   - family-names: Zhu
     given-names: Xiyu

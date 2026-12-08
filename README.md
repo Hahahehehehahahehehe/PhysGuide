@@ -108,4 +108,6 @@ The historical closed-loop cohort used a separate estimator. Of 800 episodes, 79
 
 ## Citation and distribution
 
-The publication candidate was prepared on 8 December 2026. Author order, affiliations and correspondence are recorded in the citation file. The authors are selecting the original-code license and the separate terms for weights and data. [Citation](CITATION.cff) · [Third-party components](THIRD_PARTY.md)
+The publication candidate was prepared on 8 December 2026. Author order, affiliations and correspondence are recorded in the citation file. [Citation](CITATION.cff)
+
+The original PhysGuide source code is licensed under the Apache License, Version 2.0. The authors will publish separate terms for the simulation data and trained weights. [Code license](LICENSE) · [Third-party components](THIRD_PARTY.md)

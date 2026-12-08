@@ -1,11 +1,13 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "physguide"
 version = "0.1.0"
 description = "PhysGuide physical property estimation and PhysVarBench simulation data readers"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<2", "Pillow>=10,<13", "opencv-python-headless>=4.9,<4.12"]
 
@@ -14,6 +16,9 @@ estimator = ["torch>=2.5,<2.8", "torchvision>=0.20,<0.23"]
 
 [project.scripts]
 physguide = "physguide.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/Hahahehehehahahehehe/PhysGuide"
 
 [tool.setuptools]
 packages = ["physguide"]

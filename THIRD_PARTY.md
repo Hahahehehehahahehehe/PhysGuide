@@ -9,4 +9,4 @@
 
 The Python package installs numerical dependencies from their upstream distributions. Training takes the original ResNet-18 weights as a separate input. Native simulation takes externally supplied runtime files and assets. Their upstream licenses and accompanying notices apply to those components. Each provider controls the terms for its hosted policy model.
 
-The original code, simulation data, trained weights and native scene assets have separate release decisions. Redistribution terms for the project artifacts are being confirmed by the authors.
+The original PhysGuide source code is licensed under the Apache License, Version 2.0. The authors will publish separate terms for the simulation data and trained weights. Each upstream license governs its respective native scene assets. [PhysGuide code license](LICENSE)
