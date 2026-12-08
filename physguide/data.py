@@ -150,11 +150,17 @@ def expert_actions(path):
                 for line in stream
                 if line.strip()
             ]
-        if not chunks or any(c.shape != (4, 32) for c in chunks):
-            raise ValueError("Expected four 120 Hz inertia commands per observation")
+        if (
+            not chunks
+            or any(chunk.shape != (4, 32) for chunk in chunks[:-1])
+            or chunks[-1].ndim != 2
+            or chunks[-1].shape[1] != 32
+            or not 1 <= len(chunks[-1]) <= 4
+        ):
+            raise ValueError("Expected four 120 Hz inertia commands per observation, with a possibly shorter final chunk")
         result = {
             "actions": np.concatenate(chunks),
-            "action_bounds": np.arange(len(chunks) + 1) * 4,
+            "action_bounds": np.cumsum([0] + [len(chunk) for chunk in chunks]),
             "action_hz": 120,
         }
     else:

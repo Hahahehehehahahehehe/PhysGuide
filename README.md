@@ -105,7 +105,7 @@ python -m physguide index metadata/experts.jsonl
 python -m physguide expert examples/expert/shared13.npz
 ```
 
-For the full dataset, place files under a data root using the paths in the indexes. Probe files follow `probe/TASK/ID/ATOM.npz`. Seven tasks record one expert command per 30 Hz observation in `actions.npz`. Inertia records four 120 Hz commands per observation in `actions.jsonl`. The expert reader returns the command interval for each observation in `action_bounds`.
+For the full dataset, place files under a data root using the paths in the indexes. Probe files follow `probe/TASK/ID/ATOM.npz`. Seven tasks record one expert command per 30 Hz observation in `actions.npz`. Inertia records four 120 Hz commands per 30 Hz observation in `actions.jsonl`. The final observation may have fewer commands when the episode ends between observation ticks. The expert reader returns the command interval for each observation in `action_bounds`.
 
 ## Property Estimation
 
