@@ -97,6 +97,13 @@ The first five tasks vary friction, mass, center-of-mass offset, rotational iner
 | Active probes | 1,200 | 600 | 2,475 probe windows with synchronized vision, touch and property labels |
 | Expert actions | 800 | 40 | 840 manipulation demonstrations with commands aligned to observations |
 
+Download the simulation data from [PhysVarBench on Hugging Face](https://huggingface.co/datasets/XiyuZhu/PhysVarBench). The dataset is released under CC BY 4.0.
+
+```sh
+python -m pip install -U huggingface_hub
+hf download XiyuZhu/PhysVarBench --repo-type dataset --local-dir datasets/PhysVarBench
+```
+
 The indexes include the task, episode ID, configuration group, split, relative file path and SHA-256. Inspect them with the data reader.
 
 ```sh
@@ -109,7 +116,7 @@ For the full dataset, place files under a data root using the paths in the index
 
 ## Property Estimation
 
-**Inference.** The example input and reference prediction are included in this repository. Public download links for the full dataset and pretrained weights are pending. Once you have the checkpoint, save it as `physguide.pt` in the repository root and run the following commands.
+**Inference.** The example input and reference prediction are included in this repository. Pretrained weights are pending publication. Once you have the checkpoint, save it as `physguide.pt` in the repository root and run the following commands.
 
 ```sh
 python -m pip install ".[estimator]"
