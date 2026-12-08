@@ -2,13 +2,21 @@
 
 ## Overview
 
-Vision-language-action (VLA) models and world-action models (WAMs) have broadened the range of tasks robots can perform. Many manipulation decisions still depend on quantitative physical properties. In targeted sliding, the robot chooses a release speed based on surface friction. In beam balancing, it places the beam so its center of mass is above the support. Visual appearance can leave these properties ambiguous, and tactile responses vary with the applied force and contact geometry.
+1. **Active physical perception** combines controlled visuo-tactile probing with a shared global Transformer to estimate friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus.
+2. **PhysGuide** connects a large language model (LLM) agent, active perception tools, the estimator, and a shared robot executor. The agent uses the estimated properties to select actions and revises its decisions using execution feedback.
+3. **PhysVarBench** provides eight simulated tasks with single and coupled physical dependencies. Property-labeled interaction sequences and synchronized manipulation demonstrations support training and evaluating agent, vision-language-action (VLA), and world-action model (WAM) policies.
 
-**PhysGuide** integrates active physical perception, property estimation, and closed-loop manipulation. Its harness connects a large language model (LLM) agent, active perception tools, a shared global Transformer estimator, and a shared robot executor. The agent invokes the tools to probe objects through controlled visuo-tactile interactions. The Transformer uses visual appearance and motion, tactile images, and fingertip marker dynamics to estimate friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus. The agent combines these estimates with the task goal, physical priors, and current observations to select actions. The executor carries out the commands and returns updated observations and execution feedback so the agent can revise its decisions.
+### Key Results
 
-**PhysVarBench** varies material and inertial parameters under controlled task geometry to evaluate whether policies adapt to individual and coupled physical dependencies. Its eight simulation tasks provide property-labeled interaction sequences and synchronized manipulation demonstrations for training and evaluating agent, VLA, and WAM policies.
+Table 2 of the paper reports mean success rates across the eight PhysVarBench tasks.
 
-The paper reports **98.00% task-averaged validation accuracy** for the estimator within a tolerance of 2% of each property’s design range. PhysGuide achieves **68.00% mean success** on PhysVarBench, 47.63 percentage points above the strongest VLA/WAM baseline. Across four real-world tasks, it achieves **51.25% mean success**, 38.75 percentage points above the strongest baseline.
+| Policy | Mean success rate |
+| --- | ---: |
+| π<sub>0.5</sub> | 11.88% |
+| N0-VTLA | 20.38% |
+| Fast-WAM | 8.50% |
+| N0-TWAM | 17.38% |
+| **PhysGuide** | **68.00%** |
 
 ## Repository Structure
 
