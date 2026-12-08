@@ -2,6 +2,8 @@
 
 ## Overview
 
+PhysGuide is a robotic manipulation framework for tasks where the same goal can require different actions as friction, mass, or other physical properties vary. The policy actively probes the object and uses quantitative property estimates to guide its actions.
+
 1. **Active physical perception** combines controlled visuo-tactile probing with a shared global Transformer to estimate friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus.
 2. **PhysGuide** connects a large language model (LLM) agent, active perception tools, the estimator, and a shared robot executor. The agent uses the estimated properties to select actions and revises its decisions using execution feedback.
 3. **PhysVarBench** provides eight simulated tasks with single and coupled physical dependencies. Property-labeled interaction sequences and synchronized manipulation demonstrations support training and evaluating agent, vision-language-action (VLA), and world-action model (WAM) policies.
