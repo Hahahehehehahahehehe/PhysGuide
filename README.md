@@ -35,24 +35,44 @@ The first example reads **1,320 commands across 330 observations**. The second r
 
 ## PhysVarBench tasks
 
-The first five tasks vary friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus, respectively. The remaining three combine pairs of these properties. Each image shows the final head-camera view from a successful rollout. Select an image to open the full 640 × 480 frame.
+The first five tasks vary friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus, respectively. The last three combine two of these properties. The images show the final head-camera views of successful rollouts.
 
-<table align="center">
+<table width="100%">
   <tr>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/targeted-sliding.png"><img src="assets/tasks/targeted-sliding.png" alt="A slider at rest in the center of a red and blue bullseye." width="256"></a><br><strong>Targeted Sliding</strong></td>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/collision-based-placement.png"><img src="assets/tasks/collision-based-placement.png" alt="The target stone rests inside the scoring ring, with the striker beside it." width="256"></a><br><strong>Collision-based Placement</strong></td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/targeted-sliding.png"><img src="assets/tasks/targeted-sliding.png" alt="A slider at rest in the center of a red and blue bullseye." width="100%"></a><br>
+      <sub><strong>Tar&shy;geted Sliding</strong></sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/collision-based-placement.png"><img src="assets/tasks/collision-based-placement.png" alt="The target stone rests inside the scoring ring, with the striker beside it." width="100%"></a><br>
+      <sub><strong>Col&shy;lision-based Place&shy;ment</strong></sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/beam-balancing.png"><img src="assets/tasks/beam-balancing.png" alt="A blue beam balances on a narrow support beneath the open gripper." width="100%"></a><br>
+      <sub><strong>Beam Bal&shy;ancing</strong></sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/inertial-reorientation.png"><img src="assets/tasks/inertial-reorientation.png" alt="The stopped blue rotor and its handle on the marked turntable." width="100%"></a><br>
+      <sub><strong>Inertial Reori&shy;enta&shy;tion</strong></sub>
+    </td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/beam-balancing.png"><img src="assets/tasks/beam-balancing.png" alt="A blue beam balances on a narrow support beneath the open gripper." width="256"></a><br><strong>Beam Balancing</strong></td>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/inertial-reorientation.png"><img src="assets/tasks/inertial-reorientation.png" alt="The stopped blue rotor and its handle on the marked turntable." width="256"></a><br><strong>Inertial Reorientation</strong></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/load-selection.png"><img src="assets/tasks/load-selection.png" alt="A selected yellow weight sits on the soft block beside the compression gauge." width="256"></a><br><strong>Load Selection</strong></td>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/push-or-lift-transport.png"><img src="assets/tasks/push-or-lift-transport.png" alt="The cargo stands upright in the marked goal beside the open gripper." width="256"></a><br><strong>Push-or-Lift Transport</strong></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/platform-balancing.png"><img src="assets/tasks/platform-balancing.png" alt="A load rests on a level platform above its central pivot." width="256"></a><br><strong>Platform Balancing</strong></td>
-    <td align="center" valign="top" width="50%"><a href="assets/tasks/in-hand-pivoting.png"><img src="assets/tasks/in-hand-pivoting.png" alt="A blue rod is held at an angle between the gripper fingers." width="256"></a><br><strong>In-Hand Pivoting</strong></td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/load-selection.png"><img src="assets/tasks/load-selection.png" alt="A selected yellow weight sits on the soft block beside the compression gauge." width="100%"></a><br>
+      <sub><strong>Load Selec&shy;tion</strong></sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/push-or-lift-transport.png"><img src="assets/tasks/push-or-lift-transport.png" alt="The cargo stands upright in the marked goal beside the open gripper." width="100%"></a><br>
+      <sub><strong>Push-or-Lift Trans&shy;port</strong></sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/platform-balancing.png"><img src="assets/tasks/platform-balancing.png" alt="A load rests on a level platform above its central pivot." width="100%"></a><br>
+      <sub><strong>Plat&shy;form Bal&shy;ancing</strong></sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <a href="assets/tasks/in-hand-pivoting.png"><img src="assets/tasks/in-hand-pivoting.png" alt="A blue rod is held at an angle between the gripper fingers." width="100%"></a><br>
+      <sub><strong>In-Hand Pivot&shy;ing</strong></sub>
+    </td>
   </tr>
 </table>
 
