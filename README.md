@@ -4,7 +4,28 @@
 
 PhysGuide lets a language-model policy probe an object before choosing how to manipulate it. A shared Transformer estimates physical properties from camera RGB and optical flow, tactile RGB and optical flow, and fingertip marker motion. The policy uses those estimates to choose an action and receives fresh observations after the robot executes it.
 
-**PhysVarBench** contains eight simulated tasks. Five isolate friction, mass, center-of-mass offset, rotational inertia, or Young’s modulus. Industrial transfer, payload balancing, and in-hand manipulation each depend on two properties.
+### PhysVarBench tasks
+
+The first five tasks vary friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus, respectively. The remaining three combine pairs of these properties. Each image shows the final frame of a successful simulation rollout.
+
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/targeted-sliding.png" alt="A slider at rest in the center of a red and blue bullseye." width="280"><br><strong>Targeted Sliding</strong></td>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/collision-based-placement.png" alt="The target stone rests inside the scoring ring, with the striker beside it." width="280"><br><strong>Collision-based Placement</strong></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/beam-balancing.png" alt="A blue beam balances on a narrow support beneath the open gripper." width="280"><br><strong>Beam Balancing</strong></td>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/inertial-reorientation.png" alt="The stopped blue rotor and its handle on the marked turntable." width="280"><br><strong>Inertial Reorientation</strong></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/load-selection.png" alt="A selected yellow weight sits on the soft block beside the compression gauge." width="280"><br><strong>Load Selection</strong></td>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/push-or-lift-transport.png" alt="The cargo stands upright in the marked goal beside the open gripper." width="280"><br><strong>Push-or-Lift Transport</strong></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/platform-balancing.png" alt="A load rests on a level platform above its central pivot." width="280"><br><strong>Platform Balancing</strong></td>
+    <td align="center" valign="top" width="50%"><img src="assets/tasks/in-hand-pivoting.png" alt="A blue rod is held at an angle between the gripper fingers." width="280"><br><strong>In-Hand Pivoting</strong></td>
+  </tr>
+</table>
 
 ## Repository Structure
 
