@@ -23,14 +23,14 @@ Table 2 of the paper reports mean success rates across the eight PhysVarBench ta
 ## Repository Structure
 
 ```text
-physguide/       Probe and action readers, property estimator, training and inference
-harness/         Policy tools, prompts and the interface to the simulator
-simulator/       Native task profiles, launch scripts and physical goal scoring
-examples/        A probe window, two expert action sequences and a balance trace
-metadata/        Episode indexes, dataset splits and evaluation case identifiers
-provenance/      Checkpoint checksums and reference predictions
-environments/    Pinned Python dependencies for the tested GPU environment
-tests/           Simulator fixture and policy interface tests
+src/physguide/              Dataset readers, property estimation, and training
+harness/                    Agent policy, tools, and simulator interface
+simulator/                  Native workers, launch profiles, and scoring
+benchmarks/physvarbench/    Episode indexes, evaluation cases, and reference results
+examples/                   Minimal samples for reading, inference, and scoring
+docs/                       Simulator guide and task figures
+requirements/               Pinned dependencies for the H200 environment
+tests/                      Simulator fixture and harness interface tests
 ```
 
 ## Quick Start
@@ -54,37 +54,37 @@ The first five tasks vary friction, mass, center-of-mass offset, rotational iner
 <table width="100%">
   <tr>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/targeted-sliding.png"><img src="assets/tasks/targeted-sliding.png" alt="A slider at rest in the center of a red and blue bullseye." width="100%"></a><br>
+      <a href="docs/assets/tasks/targeted-sliding.png"><img src="docs/assets/tasks/targeted-sliding.png" alt="A slider at rest in the center of a red and blue bullseye." width="100%"></a><br>
       <sub><strong>Tar&shy;geted Slid&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/collision-based-placement.png"><img src="assets/tasks/collision-based-placement.png" alt="The target stone rests inside the scoring ring, with the striker beside it." width="100%"></a><br>
+      <a href="docs/assets/tasks/collision-based-placement.png"><img src="docs/assets/tasks/collision-based-placement.png" alt="The target stone rests inside the scoring ring, with the striker beside it." width="100%"></a><br>
       <sub><strong>Col&shy;lision-based Place&shy;ment</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/beam-balancing.png"><img src="assets/tasks/beam-balancing.png" alt="A blue beam balances on a narrow support beneath the open gripper." width="100%"></a><br>
+      <a href="docs/assets/tasks/beam-balancing.png"><img src="docs/assets/tasks/beam-balancing.png" alt="A blue beam balances on a narrow support beneath the open gripper." width="100%"></a><br>
       <sub><strong>Beam Bal&shy;anc&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/inertial-reorientation.png"><img src="assets/tasks/inertial-reorientation.png" alt="The stopped blue rotor and its handle on the marked turntable." width="100%"></a><br>
+      <a href="docs/assets/tasks/inertial-reorientation.png"><img src="docs/assets/tasks/inertial-reorientation.png" alt="The stopped blue rotor and its handle on the marked turntable." width="100%"></a><br>
       <sub><strong>Iner&shy;tial Reori&shy;enta&shy;tion</strong></sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/load-selection.png"><img src="assets/tasks/load-selection.png" alt="A selected yellow weight sits on the soft block beside the compression gauge." width="100%"></a><br>
+      <a href="docs/assets/tasks/load-selection.png"><img src="docs/assets/tasks/load-selection.png" alt="A selected yellow weight sits on the soft block beside the compression gauge." width="100%"></a><br>
       <sub><strong>Load Selec&shy;tion</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/push-or-lift-transport.png"><img src="assets/tasks/push-or-lift-transport.png" alt="The cargo stands upright in the marked goal beside the open gripper." width="100%"></a><br>
+      <a href="docs/assets/tasks/push-or-lift-transport.png"><img src="docs/assets/tasks/push-or-lift-transport.png" alt="The cargo stands upright in the marked goal beside the open gripper." width="100%"></a><br>
       <sub><strong>Push-or-Lift Trans&shy;port</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/platform-balancing.png"><img src="assets/tasks/platform-balancing.png" alt="A load rests on a level platform above its central pivot." width="100%"></a><br>
+      <a href="docs/assets/tasks/platform-balancing.png"><img src="docs/assets/tasks/platform-balancing.png" alt="A load rests on a level platform above its central pivot." width="100%"></a><br>
       <sub><strong>Plat&shy;form Bal&shy;anc&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="assets/tasks/in-hand-pivoting.png"><img src="assets/tasks/in-hand-pivoting.png" alt="A blue rod is held at an angle between the gripper fingers." width="100%"></a><br>
+      <a href="docs/assets/tasks/in-hand-pivoting.png"><img src="docs/assets/tasks/in-hand-pivoting.png" alt="A blue rod is held at an angle between the gripper fingers." width="100%"></a><br>
       <sub><strong>In-Hand Pivot&shy;ing</strong></sub>
     </td>
   </tr>
@@ -107,8 +107,8 @@ hf download XiyuZhu/PhysVarBench --repo-type dataset --local-dir datasets/PhysVa
 The indexes include the task, episode ID, configuration group, split, relative file path and SHA-256. Inspect them with the data reader.
 
 ```sh
-python -m physguide index metadata/probes.jsonl
-python -m physguide index metadata/experts.jsonl
+python -m physguide index benchmarks/physvarbench/indexes/probes.jsonl
+python -m physguide index benchmarks/physvarbench/indexes/experts.jsonl
 python -m physguide expert examples/expert/shared13.npz
 ```
 
@@ -123,12 +123,12 @@ python -m pip install ".[estimator]"
 python -m physguide predict --episode examples/friction/episode.json --checkpoint physguide.pt --reference examples/friction/reference.json
 ```
 
-The example estimates a track friction coefficient of **0.02990817**. The command checks the checkpoint’s SHA-256 and compares its prediction with the reference. Use `--device cuda` for GPU inference. [Checkpoint checksum](provenance/estimator.json) · [Tested H200 dependencies](environments/h200.txt)
+The example estimates a track friction coefficient of **0.02990817**. The command checks the checkpoint’s SHA-256 and compares its prediction with the reference. Use `--device cuda` for GPU inference. [Checkpoint checksum](benchmarks/physvarbench/checkpoints.json) · [Tested H200 dependencies](requirements/h200.txt)
 
 **Training and validation.** With the full probe dataset, train the estimator using the torchvision ResNet-18 ImageNet initialization. The trainer fits calibration statistics on the training split, takes one example from each task per update, and writes the best checkpoint to the run directory. [ResNet-18 weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 
 ```sh
-python -m physguide.train --index metadata/probes.jsonl --root datasets/PhysVarBench --imagenet resnet18-f37072fd.pth --out runs/training --device cuda
+python -m physguide.train --index benchmarks/physvarbench/indexes/probes.jsonl --root datasets/PhysVarBench --imagenet resnet18-f37072fd.pth --out runs/training --device cuda
 python -m physguide predict --episode examples/friction/episode.json --trained --checkpoint runs/training/best.pt
 python -m physguide.verify --root datasets/PhysVarBench --checkpoint physguide.pt --device cuda
 ```
@@ -144,7 +144,7 @@ node harness/cli.mjs describe friction
 python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
 ```
 
-To run a closed-loop episode, supply the matching simulator image, scene assets and a multimodal policy endpoint. The native worker records the physical success verdict. [Simulator setup and scoring](simulator/README.md)
+To run a closed-loop episode, supply the matching simulator image, scene assets and a multimodal policy endpoint. The native worker records the physical success verdict. [Simulator setup and scoring](docs/simulation.md)
 
 ## Citation
 

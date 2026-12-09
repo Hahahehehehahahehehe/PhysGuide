@@ -21,7 +21,7 @@ const pins = await load(path.join(here, "profiles.json"));
 let policy = pins.defaults[task];
 if (!policy) throw Error("Unknown task: " + task);
 if (args.values.case) {
-  const text = await readFile(path.join(here, "../metadata/evaluation-cases.jsonl"), "utf8");
+  const text = await readFile(path.join(here, "../benchmarks/physvarbench/evaluation-cases.jsonl"), "utf8");
   const row = text.trim().split("\n").map(JSON.parse).find(r => r.id === args.values.case);
   if (row?.task !== task) throw Error("Case ID and task do not match");
   policy = row.policy_id;

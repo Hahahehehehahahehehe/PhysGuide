@@ -20,8 +20,10 @@ physguide = "physguide.__main__:main"
 [project.urls]
 Repository = "https://github.com/Hahahehehehahahehehe/PhysGuide"
 
-[tool.setuptools]
-packages = ["physguide"]
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["physguide", "physguide.*"]
+namespaces = false
 
 [tool.setuptools.package-data]
 physguide = ["estimator.json"]

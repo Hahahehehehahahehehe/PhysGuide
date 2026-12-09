@@ -14,8 +14,10 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, required=True)
     cli.add_argument("--checkpoint", type=Path, required=True)
-    cli.add_argument("--index", type=Path, default=Path("metadata/probes.jsonl"))
-    cli.add_argument("--references", type=Path, default=Path("provenance/smoke-predictions.json"))
+    cli.add_argument("--index", type=Path, default=Path("benchmarks/physvarbench/indexes/probes.jsonl"))
+    cli.add_argument(
+        "--references", type=Path, default=Path("benchmarks/physvarbench/reference-predictions.json")
+    )
     cli.add_argument("--device", default="cpu")
     args = cli.parse_args()
     model = load_model(args.checkpoint, args.device)
