@@ -151,7 +151,7 @@ node harness/cli.mjs describe friction
 python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
 ```
 
-The recorded evaluation used a logged-in Codex app-server with `gpt-6.1-sol` at medium reasoning effort. The simulator returns camera and tactile images, executes tool calls and records physical success. Running a fresh episode also requires the native image and per-case runtime assets. [Simulator setup and scoring](docs/simulation.md)
+The recorded evaluation used a logged-in Codex app-server with `gpt-6.1-sol` at medium reasoning effort. The simulator returns camera and tactile images, executes tool calls and records physical success. On H200, the beam-balancing agent completed a live probe, predicted the center of mass using the released closed-loop checkpoint, and placed the beam successfully. A fresh episode requires the native simulator image and case assets. [Simulator setup and scoring](docs/simulation.md)
 
 ## Citation
 

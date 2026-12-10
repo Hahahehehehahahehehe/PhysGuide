@@ -44,6 +44,7 @@ async function run(spec, channel) {
   const out = path.resolve(args.values.out);
   const host = args.values["ssh-host"];
   const caseDir = host ? args.values["case-dir"] : path.resolve(args.values["case-dir"]);
+  await mkdir(path.dirname(out), { recursive: true });
   await mkdir(out);
   const log = record => appendFile(path.join(out, "gateway.jsonl"), JSON.stringify(record) + "\n");
   const provider = args.values.policy ?? (process.env.PHYSGUIDE_CHAT_URL ? "chat" : "codex");

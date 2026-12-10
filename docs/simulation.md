@@ -18,12 +18,27 @@ The [checkpoint manifest](../benchmarks/physvarbench/checkpoints.json) records t
 
 ## Run one episode
 
-On Linux with Docker and an NVIDIA GPU, install or load the required image and prepare the fixture directory. Use an unused output directory and set `--gpu` to the host device index. The recorded simulator runs in the foreground.
+On Linux with Docker and an NVIDIA GPU, install or load the required image and prepare the fixture directory. Use an unused output directory and set `--gpu` to the host device index. The simulator runs in the foreground. Download the closed-loop checkpoint as described in the README, then use the launch commands for your GPU.
+
+### RTX 4090
 
 ```sh
 python simulator/launch.py check com --assets fixtures/com --out runs/native-com
 python simulator/launch.py run com --assets fixtures/com --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
 ```
+
+### H200
+
+For the beam-balancing fixture on H200, rebuild the tactile solver and the five cuRobo motion-planning extensions for Hopper before launching the worker. The build checks the project’s solver patches against their original digests and records the digest of each new library. It uses the fixture’s libuipc sources, cached build dependencies and CUDA 12.8 toolkit, plus the PyTorch and CUDA 11.8 installation in the simulator image.
+
+```sh
+python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8
+python simulator/launch.py run com --assets fixtures/com --sm90-backend builds/solver-sm90 --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
+```
+
+The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run.
+
+### Start the agent and read the score
 
 After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal. The paper used one ephemeral Codex app-server thread per physical episode, with `gpt-6.1-sol` and medium reasoning effort. Use Node.js 24, install the pinned dependencies, and sign in on the policy host with an account that can run that model. The robot tools supply RGB and tactile images and submit actions to the simulator. The native scorer determines success.
 
@@ -37,15 +52,6 @@ python simulator/score.py --native-score runs/native-com/case/live-task-score.js
 The policy writes `policy-result.json` and `gateway.jsonl`. Native requests carry unique IDs and hashed responses. A timeout leaves the outstanding command unresolved. The native worker writes the physical task verdict. A model’s text or a successful tool call does not establish task success.
 
 If the simulator runs on another Linux host, pass `--ssh-host` with its SSH alias, `--case-dir` with the absolute remote case directory, and `--python python3`. The Codex session and its login stay on the policy host. A Chat Completions adapter is also available with `--policy chat`, `PHYSGUIDE_CHAT_URL`, `PHYSGUIDE_MODEL`, and an optional `PHYSGUIDE_API_KEY`.
-
-The recorded GPU was an RTX 4090. For the beam-balancing fixture on H200, rebuild the tactile solver and the five cuRobo motion-planning extensions for Hopper before launching the worker. The build checks the project’s solver patches against their original digests and records the digest of each new library. It uses the fixture’s libuipc sources, cached build dependencies and CUDA 12.8 toolkit, plus the PyTorch and CUDA 11.8 installation in the simulator image.
-
-```sh
-python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8
-python simulator/launch.py run com --assets fixtures/com --sm90-backend builds/solver-sm90 --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/h200-com --gpu 0
-```
-
-The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run.
 
 For a fresh run, the launcher initializes the case file and records the current host UID and GPU in `execution-host.json`. It verifies the original host adapter and handoff manifest before generating the manifest for the new run. The archived host binding and the new binding appear separately in the output. `--offline` selects an isolated container network when the required scene materials are cached locally.
 
