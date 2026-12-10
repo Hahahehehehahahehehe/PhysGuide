@@ -12,13 +12,15 @@ export async function closeBudgetedEpisode(caseDir, terminal, python, host) {
     assistant_turn_guard_exhausted: "Agent_decision_budget_exhausted",
     assistant_turn_budget_exhausted: "Agent_decision_budget_exhausted",
     policy_service_error: "policy_service_error",
+    provider_or_session_failure: "provider_or_session_failure",
     native_rejection_unresolved: "native_rejection_unresolved",
     policy_wall_budget_exhausted: "Agent_wall_budget_exhausted",
   };
   if (terminal.terminated || terminal.physical_goal_success || !Object.hasOwn(reasons, terminal.termination_reason)) return;
   const reason = reasons[terminal.termination_reason];
   const request = {request_id: "supervisor-budget-close", operation: "abort", arguments: {reason}};
-  const result = await invokeMailbox(caseDir, request, 120, python, host);
+  // The native loop finishes the current physical action before reading abort.
+  const result = await invokeMailbox(caseDir, request, 720, python, host);
   if (!result.already_ended && !result.reply?.ok) throw Error("Native worker rejected the supervisor close");
   return result;
 }
