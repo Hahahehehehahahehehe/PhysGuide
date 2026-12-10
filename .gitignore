@@ -13,3 +13,7 @@ node_modules/
 runs/
 datasets/
 .ruff_cache/
+
+/downloads/
+/runtime/
+/simulator/container/curobo-lfs/

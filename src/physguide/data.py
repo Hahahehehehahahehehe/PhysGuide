@@ -13,7 +13,10 @@ from .tasks import OBS_KEYS, TASKS, protocol
 
 def file_sha256(path):
     with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        checksum = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(block)
+    return checksum.hexdigest()
 
 
 def checked_path(root, entry, *, verify=True):

@@ -14,7 +14,7 @@ node harness/node_modules/@openai/codex/bin/codex.js login status
 
 ## Run Beam Balancing
 
-Start the [native worker](simulation.md#run-one-episode) with the released closed-loop predictor. Once the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy in a second terminal. Use a fresh output directory for every episode.
+Start the [Beam Balancing worker](environment.md#prepare-and-launch-beam-balancing) with the released closed-loop predictor. Once the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy in a second terminal. Use a fresh output directory for every episode.
 
 ```sh
 node harness/cli.mjs run com --policy codex --case ale61-com-001-c8aae575 \

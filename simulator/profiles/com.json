@@ -92,6 +92,12 @@
     "UNIVTAC_LIFT_CAN_FIXEDCAM": "0"
   },
   "handoff_manifest_sha256": "1f29708c807ab43bda157472a2d9edb601c0752b366d1f26f4161ad0d1356eee",
+  "portable_fixture": {
+    "handoff_manifest_sha256": "7b0384f7c4099bbd6342e6dab651868204d61c60d0c8d4ef8a67aeda50e845ef",
+    "module_sha256": {
+      "agent_harness/stage_priority_predictor.py": "e9aafde30af9f1c1b39a0cff7ede1acad6a85356b0cc8d5625c183768a7e35ab"
+    }
+  },
   "image": "sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09",
   "input_mounts": {
     "/assets": "asset-root",

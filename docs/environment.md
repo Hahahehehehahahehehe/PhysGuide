@@ -36,19 +36,20 @@ The installer covers Isaac Sim, Isaac Lab, TacEx and cuRobo. UniVTAC’s demonst
 
 ### Download the simulation files
 
-Get the three archives from [GitHub Releases](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1). During private validation, sign in with a GitHub account that can read this repository. The predictor checkpoint is on Hugging Face. The GPT policy uses the reader’s own account. [Predictor download](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [GPT setup](policy-service.md)
+Get the four archives from [GitHub Releases](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1). During private validation, sign in with a GitHub account that can read this repository. The predictor checkpoint is on Hugging Face. The GPT policy uses the reader’s own account. [Predictor download](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [GPT setup](policy-service.md)
 
 | Release asset | Contents |
 | --- | --- |
-| [Launch inputs](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1/physguide-launch-inputs.tar.gz) | Task and probe source, scene parameters, native workers and per-case startup files for eight tasks across nine launch profiles. |
-| [Native libraries](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1/physguide-native-libraries-linux-x86_64.tar.gz) | Original x86-64 libuipc libraries and Python binding. The `youngs` profile uses the alternate CUDA library in `youngs-native-bin/`. |
-| [H200 backend](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1/physguide-h200-backend-linux-x86_64.tar.gz) | Hopper tactile solver, five cuRobo extensions, six optimizer configurations, build receipt, source and notices. The H200 Beam Balancing run used these binaries. The cuRobo components carry their own research license. |
+| [Launch inputs](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-launch-inputs.tar.gz) | Task and probe source, scene parameters, native workers and per-case startup files for eight tasks across nine launch profiles. |
+| [Native libraries](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-native-libraries-linux-x86_64.tar.gz) | Original x86-64 libuipc libraries and Python binding. The `youngs` profile uses the alternate CUDA library in `youngs-native-bin/`. |
+| [Beam Balancing fixture](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-beam-fixture.tar.gz) | Controller and probe bindings, checkpoint adapter, and UniVTAC/TacEx source changes used by the [fixture installer](../simulator/prepare_beam.py). |
+| [H200 backend](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-h200-backend-linux-x86_64.tar.gz) | Hopper tactile solver, five cuRobo extensions, six optimizer configurations, build receipt, source and notices. The H200 Beam Balancing run used these binaries. The cuRobo components carry their own research license. |
 
-From the repository root on Linux, download and verify the archives. If using the website, save the three archives under `downloads/` and start at the checksum command.
+From the repository root on Linux, download and verify the archives. If using the website, save the four archives under `downloads/` and start at the checksum command.
 
 ```sh
 mkdir -p downloads runtime/launch runtime/native runtime/hopper
-gh release download sim-runtime-v1 --repo Hahahehehehahahehehe/PhysGuide \
+gh release download sim-runtime-v1.1 --repo Hahahehehehahahehehe/PhysGuide \
   --pattern '*.tar.gz' --dir downloads
 (cd downloads && sha256sum -c ../simulator/container/downloads.sha256)
 tar -xzf downloads/physguide-launch-inputs.tar.gz -C runtime/launch
@@ -68,7 +69,7 @@ Build from the NVIDIA-published Linux/amd64 images under NVIDIA’s license. The
 docker build --platform linux/amd64 -t physguide-runtime:4.5 simulator/container
 ```
 
-The local build gets its own image ID. Pass `--image physguide-runtime:4.5` to `simulator/launch.py`. The launcher resolves the tag and records the immutable image it runs. Omitting `--image` selects the archived experiment image (`sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff`). After accepting NVIDIA’s terms, set `ACCEPT_EULA=Y` and `OMNI_KIT_ACCEPT_EULA=YES` in the shell that launches a locally built image.
+By default the build fetches the pinned cuRobo Git LFS objects from GitHub. For machines with an existing checkout of that revision, copying its `.git/lfs/objects/` directory to `simulator/container/curobo-lfs/` before building reuses that cache. The build checks the objects with `git lfs fsck`. The local build gets its own image ID. Pass `--image physguide-runtime:4.5` to `simulator/launch.py`. The launcher resolves the tag and records the immutable image it runs. Omitting `--image` selects the archived experiment image (`sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff`). After accepting NVIDIA’s terms, set `ACCEPT_EULA=Y` and `OMNI_KIT_ACCEPT_EULA=YES` in the shell that launches a locally built image.
 
 ### Fetch NVIDIA fixture assets
 
@@ -100,16 +101,30 @@ ln -sr runtime/vendor/materials runtime/launch/fixtures/com/materials
 ln -sr runtime/vendor/cuda-12.8 runtime/launch/fixtures/com/cuda-12.8
 ```
 
-### Fixture coverage and validation
+### Prepare and launch Beam Balancing
 
-The release archives can be downloaded, verified and inspected independently. A fresh installation still needs the complete task-specific controller and probe bindings, the recorded predictor metadata, and the mounted vendor assets, TacEx installation, materials and CUDA 12.8 runtime. The upstream checkout provides the [67 shared files with verified checksums](../simulator/scenes/univtac.sha256). The launch archive supplies part of each recorded fixture. A complete cold-start agent episode using only the hosted downloads is still pending.
+The [Beam Balancing fixture](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-beam-fixture.tar.gz) contains the controller and probe code, the case bindings and the changes to the upstream UniVTAC/TacEx source. Its predictor reads the pinned Hugging Face checkpoint through the published PhysGuide estimator. The handoff manifest pins the sensor processing and scoring code. The installer checks the upstream revision, resolves the Franka robot and GelSight Git LFS assets against their SHA-256 IDs, applies the verified patches and places the assembled fixture in a new directory. Allow outbound HTTPS to GitHub on the first installation. Repeated installs reuse the verified asset cache next to the output directory.
 
-With a complete fixture at `fixtures/com`, check it, download the pinned checkpoint and start the [worker and GPT policy](simulation.md#run-one-episode). The H200 backend extracted above can be passed directly to `--sm90-backend`.
+From the PhysGuide repository root, after downloading the release archives, UniVTAC, the CUDA toolkit and the MDL files above, run the following on Linux. Set `--univtac` to the path to your pinned checkout. The native simulator and the policy run in separate terminals.
 
 ```sh
-python simulator/launch.py check com --assets fixtures/com --out runs/native-com --image physguide-runtime:4.5
+python simulator/prepare_beam.py \
+  --archive downloads/physguide-beam-fixture.tar.gz --univtac ../UniVTAC \
+  --native-bin runtime/native/native-bin --cuda runtime/vendor/cuda-12.8 \
+  --materials runtime/vendor/materials --out runtime/beam
 python benchmarks/physvarbench/download_reference.py --root datasets/PhysVarBench
+export ACCEPT_EULA=Y OMNI_KIT_ACCEPT_EULA=YES
+python simulator/launch.py check com --assets runtime/beam/fixtures/com \
+  --image physguide-runtime:4.5 --out runs/native-com
+python simulator/launch.py run com --assets runtime/beam/fixtures/com \
+  --image physguide-runtime:4.5 --gpu 0 --offline \
+  --sm90-backend runtime/hopper/physguide-h200-backend \
+  --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com
 ```
+
+Start the [recorded GPT policy](policy-service.md#run-beam-balancing) once the native mailbox is ready. The RTX 4090 configuration uses the same fixture and original base libraries. Omit the Hopper-specific `--sm90-backend` argument for that architecture.
+
+The general launch-input archive covers all eight tasks. Beam Balancing has the dedicated fixture installer. The other seven tasks still require their remaining task-specific bindings to be distributed and tested. The nine original profiles passed input checks against the archived H200 environment.
 
 ## Task scene configurations
 

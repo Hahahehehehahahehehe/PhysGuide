@@ -66,9 +66,14 @@ def check_inputs(profile, assets):
     ]
     code_target = "/workspace/friction" if profile["task"] == "youngs" else "/harness-code"
     tree = assets / mounts[code_target]
+    portable = profile.get("portable_fixture", {})
+    manifest = tree / "full-probe-handoff-manifest.json"
+    replacements = {}
+    if portable and manifest.is_file() and digest(manifest) == portable["handoff_manifest_sha256"]:
+        replacements = portable["module_sha256"]
     for name, module in identity["modules"].items():
         path = tree / name
-        expected = module.get("fixture_sha256", module["sha256"])
+        expected = replacements.get(name, module.get("fixture_sha256", module["sha256"]))
         if not path.is_file() and "fixture_pattern" in module:
             matches = [
                 p for p in path.parent.glob(module["fixture_pattern"])
@@ -92,7 +97,10 @@ def check_inputs(profile, assets):
 
 def prepare_handoff(profile, assets):
     original = assets / profile["input_mounts"]["/harness-code"] / "full-probe-handoff-manifest.json"
-    if digest(original) != profile["handoff_manifest_sha256"]:
+    allowed = {profile["handoff_manifest_sha256"]}
+    if "portable_fixture" in profile:
+        allowed.add(profile["portable_fixture"]["handoff_manifest_sha256"])
+    if digest(original) not in allowed:
         raise ValueError("Unexpected source manifest for the probe-to-action handoff")
     manifest = json.loads(original.read_bytes())
     name = "agent_harness/gt_worker.py"
@@ -248,6 +256,8 @@ def main():
         "case_id": profile["case_id"], "task": profile["task"], "host_uid": args.uid,
         "host_gpu": args.gpu, "source": "physguide-reproduction",
         "original_handoff_sha256": profile.get("handoff_manifest_sha256"),
+        "input_handoff_sha256": digest(assets / "native/full-probe-handoff-manifest.json")
+                                if "handoff_manifest_sha256" in profile else None,
         "mounted_checkpoint_sha256": checkpoint_sha,
         "native_backend_build": backend,
         "image_id": image_id, "recorded_image_id": recorded_id,

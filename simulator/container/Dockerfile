@@ -19,9 +19,13 @@ RUN git clone --depth 1 --branch v2.1.1 https://github.com/isaac-sim/IsaacLab.gi
 RUN /isaac-sim/python.sh -m pip install --no-cache-dir h5py==3.11.0 transforms3d==0.4.2 \
         decorator==5.1.1 pyyaml==6.0.2 tqdm==4.66.5 imageio==2.34.2 imageio-ffmpeg==0.5.1 \
         tomli wheel ninja setuptools-scm
-RUN git clone --branch v0.7.6 --depth 1 https://github.com/NVlabs/curobo.git /opt/curobo && \
+RUN --mount=type=bind,source=.,target=/build-inputs,readonly \
+    GIT_LFS_SKIP_SMUDGE=1 git clone --branch v0.7.6 --depth 1 https://github.com/NVlabs/curobo.git /opt/curobo && \
     cd /opt/curobo && test "$(git rev-parse HEAD)" = "2fbffc35225398cf9d5f382804faa9de2608753b" && \
-    git lfs pull && /isaac-sim/python.sh -m pip install --no-cache-dir --no-build-isolation -e '.[isaacsim]'
+    mkdir -p .git/lfs/objects && \
+    if [ -d /build-inputs/curobo-lfs ]; then cp -a /build-inputs/curobo-lfs/. .git/lfs/objects/; fi && \
+    git lfs pull && git lfs fsck && \
+    /isaac-sim/python.sh -m pip install --no-cache-dir --no-build-isolation -e '.[isaacsim]'
 RUN /isaac-sim/python.sh -m pip install --no-cache-dir --no-deps \
         --find-links https://data.pyg.org/whl/torch-2.5.0+cu118.html \
         svgwrite==1.4.3 pyparsing==3.1.4 wildmeshing==0.4.1 torch-scatter==2.1.2+pt25cu118 \

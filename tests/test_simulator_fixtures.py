@@ -8,6 +8,27 @@ from simulator import launch
 
 
 class SimulatorFixtureTests(unittest.TestCase):
+    def test_portable_handoff_requires_the_published_digest(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            native = root / "native"
+            worker = native / "agent_harness/gt_worker.py"
+            worker.parent.mkdir(parents=True)
+            worker.write_bytes(b"recorded worker")
+            name = "agent_harness/gt_worker.py"
+            manifest = native / "full-probe-handoff-manifest.json"
+            manifest.write_text(json.dumps({"probe_files": {name: launch.digest(worker)}}))
+            profile = {
+                "input_mounts": {"/harness-code": "native"},
+                "handoff_manifest_sha256": "0" * 64,
+                "portable_fixture": {"handoff_manifest_sha256": launch.digest(manifest)},
+            }
+            rebound = launch.prepare_handoff(profile, root)
+            self.assertEqual(rebound["probe_files"][name], launch.digest(launch.BASE / "native/common" / name))
+            manifest.write_bytes(manifest.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "source manifest"):
+                launch.prepare_handoff(profile, root)
+
     def test_hopper_has_room_to_save_sensor_recordings(self):
         profile = json.loads((launch.PROFILES / "com.json").read_bytes())
         with tempfile.TemporaryDirectory() as folder:
