@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
 import shlex
 import shutil
@@ -16,6 +17,8 @@ OUT = Path("/port")
 CUDA = Path("/usr/local/cuda-12.8")
 IMAGE = "sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff"
 LIBRARY = "libuipc_backend_cuda.so"
+PLANNER = Path("/opt/curobo")
+PLANNER_MODULES = ("geom_cu", "kinematics_fused_cu", "lbfgs_step_cu", "line_search_cu", "tensor_step_cu")
 
 
 def sha(path):
@@ -71,6 +74,22 @@ def link(target, output, objects):
     subprocess.run(args, cwd=SOURCE / "build", check=True)
 
 
+def build_planner(jobs):
+    # The image's PyTorch was built for CUDA 11.8. Use its matching toolkit.
+    env = dict(os.environ, CUDA_HOME="/usr/local/cuda-11.8", TORCH_CUDA_ARCH_LIST="9.0", MAX_JOBS=str(jobs))
+    subprocess.run(["/isaac-sim/python.sh", "setup.py", "build_ext", "--force",
+                    "--build-lib", str(OUT / "planner"), "--build-temp", str(OUT / "planner-objects")],
+                   cwd=PLANNER, env=env, check=True)
+    checksums = {}
+    for module in PLANNER_MODULES:
+        lib, = (OUT / "planner/curobo/curobolib").glob(module + ".*.so")
+        elf = subprocess.check_output([CUDA / "bin/cuobjdump", "-lelf", lib], text=True)
+        if ".sm_90.cubin" not in elf:
+            raise ValueError(f"Missing Hopper kernels in {lib.name}")
+        checksums[lib.name] = sha(lib)
+    return checksums
+
+
 def build(jobs, lock):
     prepare(lock)
     specs = json.loads((SOURCE / "build/compile_commands.json").read_bytes())
@@ -90,7 +109,8 @@ def build(jobs, lock):
         raise ValueError("Built library has no Hopper kernel image")
     receipt = {"architecture": "sm_90", "library_sha256": sha(library),
                "original_backend_sha256": lock["original_backend_sha256"],
-               "source_lock_sha256": sha(HERE / "source-lock.json")}
+               "source_lock_sha256": sha(HERE / "source-lock.json"),
+               "planner_modules": build_planner(jobs)}
     (OUT / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 
 

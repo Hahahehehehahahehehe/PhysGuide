@@ -38,7 +38,7 @@ The policy writes `policy-result.json` and `gateway.jsonl`. Native requests carr
 
 If the simulator runs on another Linux host, pass `--ssh-host` with its SSH alias, `--case-dir` with the absolute remote case directory, and `--python python3`. The Codex session and its login stay on the policy host. A Chat Completions adapter is also available with `--policy chat`, `PHYSGUIDE_CHAT_URL`, `PHYSGUIDE_MODEL`, and an optional `PHYSGUIDE_API_KEY`.
 
-The recorded GPU was an RTX 4090. Its native solver failed during tactile initialization on our H200 with driver 560.35.05. For the beam-balancing fixture, build the same solver sources for Hopper before launching the worker. The build checks the project’s solver patches against their original digests and records the digest of the new library. It requires the fixture’s original libuipc source, cached build dependencies and CUDA 12.8 toolkit.
+The recorded GPU was an RTX 4090. For the beam-balancing fixture on H200, rebuild the tactile solver and the five cuRobo motion-planning extensions for Hopper before launching the worker. The build checks the project’s solver patches against their original digests and records the digest of each new library. It uses the fixture’s libuipc sources, cached build dependencies and CUDA 12.8 toolkit, plus the PyTorch and CUDA 11.8 installation in the simulator image.
 
 ```sh
 python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8

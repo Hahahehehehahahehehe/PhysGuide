@@ -172,6 +172,16 @@ def main():
             or backend["library_sha256"] != digest(folder / library)):
             cli.error("Hopper backend receipt does not match the library, source lock and recorded fixture")
         command[2:2] = ["--volume", f"{folder / library}:/phase-native/bin/{library}:ro"]
+        modules = backend["planner_modules"]
+        expected = {"geom_cu", "kinematics_fused_cu", "lbfgs_step_cu", "line_search_cu", "tensor_step_cu"}
+        suffix = ".cpython-310-x86_64-linux-gnu.so"
+        if set(modules) != {name + suffix for name in expected}:
+            cli.error("Hopper backend receipt must include the five cuRobo extensions")
+        for name, checksum in modules.items():
+            path = folder / "planner/curobo/curobolib" / name
+            if digest(path) != checksum:
+                cli.error(f"Hopper planner module differs from its build receipt: {name}")
+            command[2:2] = ["--volume", f"{path}:/opt/curobo/src/curobo/curobolib/{name}:ro"]
     if args.checkpoint:
         checkpoint = args.checkpoint.resolve(strict=True)
         manifest = BASE.parent / "benchmarks/physvarbench/checkpoints.json"
