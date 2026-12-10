@@ -2,6 +2,24 @@ import {spawn} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
+// The policy gateway can exhaust its budget while the simulator still awaits
+// another command. The historical supervisor closes that mailbox explicitly.
+export async function closeBudgetedEpisode(caseDir, terminal, python, host) {
+  const reasons = {
+    native_control_step_budget_exhausted: "native_control_step_budget_exhausted",
+    public_chunk_budget_exhausted: "public_chunk_budget_exhausted",
+    decision_budget_exhausted: "Agent_decision_budget_exhausted",
+    assistant_turn_guard_exhausted: "Agent_decision_budget_exhausted",
+    policy_wall_budget_exhausted: "Agent_wall_budget_exhausted",
+  };
+  if (terminal.terminated || terminal.physical_goal_success || !Object.hasOwn(reasons, terminal.termination_reason)) return;
+  const reason = reasons[terminal.termination_reason];
+  const request = {request_id: "supervisor-budget-close", operation: "abort", arguments: {reason}};
+  const result = await invokeMailbox(caseDir, request, 120, python, host);
+  if (!result.already_ended && !result.reply?.ok) throw Error("Native worker rejected the supervisor close");
+  return result;
+}
+
 export function invokeMailbox(caseDir, request, timeout, python, host) {
   return new Promise((resolve, reject) => {
     const mailbox = fileURLToPath(new URL('./mailbox.py', import.meta.url));

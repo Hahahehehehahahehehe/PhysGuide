@@ -58,12 +58,17 @@ def exchange(case, request, timeout):
         raise ValueError("Invalid native request size or timeout")
     name = request["request_id"] + ".json"
     reply_path = mailbox / "responses" / name
-    if (mailbox / "session-ended.json").exists() and not reply_path.exists():
+    ended = mailbox / "session-ended.json"
+    if ended.exists() and not reply_path.exists():
+        if request["operation"] == "abort":
+            return {"already_ended": True, "session": json.loads(ended.read_bytes())}
         raise RuntimeError("The native episode has ended")
     publish(mailbox / "commands", name, data)
     deadline = time.monotonic() + timeout
     while not reply_path.is_file():
-        if time.monotonic() >= deadline or (mailbox / "session-ended.json").exists():
+        if ended.exists() and request["operation"] == "abort" and not reply_path.is_file():
+            return {"already_ended": True, "session": json.loads(ended.read_bytes())}
+        if time.monotonic() >= deadline or (ended.exists() and not reply_path.is_file()):
             raise TimeoutError("Unresolved native request " + request["request_id"])
         time.sleep(0.1)
     reply = json.loads(reply_path.read_bytes())

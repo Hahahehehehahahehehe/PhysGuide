@@ -3,7 +3,7 @@ import { appendFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { invokeMailbox } from "../transport.mjs";
+import { closeBudgetedEpisode, invokeMailbox } from "../transport.mjs";
 import { isolatedServer, nativeHttpsProvider } from "./config.mjs";
 import { SingleSession } from "./session.mjs";
 
@@ -80,6 +80,8 @@ export async function runCodex({spec, channel, caseDir, host, out, stage, python
       tool_calls:calls, terminal:terminal ?? {physical_goal_success:false,
         termination_reason:Date.now() >= deadline ? "policy_wall_budget_exhausted" : ended ?? "assistant_turn_guard_exhausted"}};
     await writeFile(path.join(out, "policy-result.json"), JSON.stringify(summary, null, 2) + "\n");
+    const close = await closeBudgetedEpisode(caseDir, summary.terminal, python, host);
+    if (close) await writeFile(path.join(out, "supervisor-close.json"), JSON.stringify(close) + "\n");
     console.log(JSON.stringify(summary));
   }
 }
