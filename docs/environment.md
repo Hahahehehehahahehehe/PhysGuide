@@ -70,6 +70,36 @@ docker build --platform linux/amd64 -t physguide-runtime:4.5 simulator/container
 
 The local build gets its own image ID. Pass `--image physguide-runtime:4.5` to `simulator/launch.py`. The launcher resolves the tag and records the immutable image it runs. Omitting `--image` selects the archived experiment image (`sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff`). After accepting NVIDIA’s terms, set `ACCEPT_EULA=Y` and `OMNI_KIT_ACCEPT_EULA=YES` in the shell that launches a locally built image.
 
+### Fetch NVIDIA fixture assets
+
+The fixtures mount a CUDA 12.8 toolkit alongside the image’s CUDA 11.8 toolchain. Obtain the Linux/amd64 CUDA 12.8 donor directly from NVIDIA. Docker can copy its filesystem while the container is stopped.
+
+```sh
+mkdir -p runtime/vendor/cuda-12.8 runtime/vendor/materials
+cuda_image=nvcr.io/nvidia/cuda:12.8.0-devel-ubuntu22.04@sha256:09d8951b943dee03cf8fc841b6ea1f201ad33f82f76567171394853c0f494054
+cuda_container=$(docker create --platform linux/amd64 "$cuda_image")
+docker cp "$cuda_container:/usr/local/cuda-12.8/." runtime/vendor/cuda-12.8/
+docker rm "$cuda_container"
+(cd runtime/vendor/cuda-12.8 && printf '%s  %s\n' \
+  218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71 \
+  lib64/libcudart.so.12.8.57 | sha256sum -c -)
+```
+
+For the cached glass material used by Beam Balancing, fetch the original MDL files from NVIDIA’s Omniverse asset server. Their checksums match the recorded fixture.
+
+```sh
+material_dir=runtime/vendor/materials
+while read -r digest path; do
+  mkdir -p "$material_dir/$(dirname "$path")"
+  curl --fail --location --retry 3 "https://omniverse-content-production.s3-us-west-2.amazonaws.com/$path" \
+    --output "$material_dir/$path" || exit 1
+done < simulator/container/materials.sha256
+(cd "$material_dir" && sha256sum -c ../../../simulator/container/materials.sha256)
+cp "$material_dir/Materials/Base/Glass/Red_Glass.mdl" "$material_dir/Red_Glass.mdl"
+ln -sr runtime/vendor/materials runtime/launch/fixtures/com/materials
+ln -sr runtime/vendor/cuda-12.8 runtime/launch/fixtures/com/cuda-12.8
+```
+
 ### Fixture coverage and validation
 
 The release archives can be downloaded, verified and inspected independently. A fresh installation still needs the complete task-specific controller and probe bindings, the recorded predictor metadata, and the mounted vendor assets, TacEx installation, materials and CUDA 12.8 runtime. The upstream checkout provides the [67 shared files with verified checksums](../simulator/scenes/univtac.sha256). The launch archive supplies part of each recorded fixture. A complete cold-start agent episode using only the hosted downloads is still pending.
