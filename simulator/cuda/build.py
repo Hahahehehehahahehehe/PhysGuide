@@ -138,6 +138,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--assets", type=Path, help="native fixture directory")
     cli.add_argument("--out", type=Path, help="new build directory")
+    cli.add_argument("--image", default=IMAGE, help="Docker image for the build toolchain")
     cli.add_argument("--jobs", type=int, default=4)
     cli.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     args = cli.parse_args()
@@ -154,12 +155,15 @@ def main():
         cli.error("this fixture uses a different solver revision")
     source = (assets / "third-party/TacEx/source/tacex_uipc/libuipc").resolve(strict=True)
     toolkit = (assets / "cuda-12.8").resolve(strict=True)
+    image_id = subprocess.check_output(
+        ["docker", "image", "inspect", "--format", "{{.Id}}", args.image], text=True
+    ).strip()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     cmd = ["docker", "run", "--rm", "--network=none", "--cpus", str(args.jobs),
            "-v", f"{source}:{SOURCE}:ro", "-v", f"{toolkit}:{CUDA}:ro",
            "-v", f"{HERE}:/recipe:ro", "-v", f"{out}:{OUT}",
-           "--entrypoint", "/isaac-sim/python.sh", IMAGE, "/recipe/build.py", "--inside", "--jobs", str(args.jobs)]
+           "--entrypoint", "/isaac-sim/python.sh", image_id, "/recipe/build.py", "--inside", "--jobs", str(args.jobs)]
     subprocess.run(cmd, check=True)
 
 

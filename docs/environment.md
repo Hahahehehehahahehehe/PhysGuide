@@ -34,20 +34,52 @@ The installer covers Isaac Sim, Isaac Lab, TacEx and cuRobo. UniVTAC’s demonst
 
 ## Run the PhysGuide native worker
 
-The worker used for the paper also needs the matching PhysGuide runtime image and a task fixture. A fixture contains the task source, probe registrations, handoff manifests, scene inputs and runtime libraries for one launch profile. For example, Beam Balancing uses the `com` fixture and case `ale61-com-001-c8aae575`.
+### Download the simulation files
 
-**Access to the recorded runtime.** The complete task fixtures and the derived image do not currently have a public download. Contact the corresponding author for access to the project-specific inputs and image setup, giving the task, GPU model, and PhysGuide commit. Obtain NVIDIA components directly from NGC. [Contact Zhibo Pang](mailto:zhibo.pang@pku.edu.cn?subject=PhysGuide%20native%20simulation%20environment)
+Get the three archives from [GitHub Releases](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1). During private validation, sign in with a GitHub account that can read this repository. The predictor checkpoint is on Hugging Face. The GPT policy uses the reader’s own account. [Predictor download](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [GPT setup](policy-service.md)
 
-The recorded image derives from `nvcr.io/nvidia/isaac-sim:4.5.0` and includes PyTorch 2.5.1 with CUDA 11.8, cuRobo v0.7.6, and the PhysGuide solver. The launcher's Docker image ID is `sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff`. Pulling the NVIDIA base or installing upstream UniVTAC alone leaves these project-specific inputs outstanding. [NVIDIA base image](https://catalog.ngc.nvidia.com/orgs/nvidia/-/containers/isaac-sim/4.5.0) · [cuRobo v0.7.6](https://github.com/NVlabs/curobo/tree/v0.7.6)
+| Release asset | Contents |
+| --- | --- |
+| [Launch inputs](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1/physguide-launch-inputs.tar.gz) | Task and probe source, scene parameters, native workers and per-case startup files for eight tasks across nine launch profiles. |
+| [Native libraries](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1/physguide-native-libraries-linux-x86_64.tar.gz) | Original x86-64 libuipc libraries and Python binding. The `youngs` profile uses the alternate CUDA library in `youngs-native-bin/`. |
+| [H200 backend](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1/physguide-h200-backend-linux-x86_64.tar.gz) | Hopper tactile solver, five cuRobo extensions, six optimizer configurations, build receipt, source and notices. The H200 Beam Balancing run used these binaries. The cuRobo components carry their own research license. |
 
-Once the matching image is loaded in Docker and the fixture is available as `fixtures/com`, run the following commands from the **PhysGuide** checkout. The first checks the files and image identity. The second downloads the pinned HF weights and verification samples.
+From the repository root on Linux, download and verify the archives. If using the website, save the three archives under `downloads/` and start at the checksum command.
 
 ```sh
-python simulator/launch.py check com --assets fixtures/com --out runs/native-com
-python benchmarks/physvarbench/download_reference.py --root datasets/PhysVarBench
+mkdir -p downloads runtime/launch runtime/native runtime/hopper
+gh release download sim-runtime-v1 --repo Hahahehehehahahehehe/PhysGuide \
+  --pattern '*.tar.gz' --dir downloads
+(cd downloads && sha256sum -c ../simulator/container/downloads.sha256)
+tar -xzf downloads/physguide-launch-inputs.tar.gz -C runtime/launch
+tar -xzf downloads/physguide-native-libraries-linux-x86_64.tar.gz -C runtime/native
+tar -xzf downloads/physguide-h200-backend-linux-x86_64.tar.gz -C runtime/hopper
+(cd runtime/launch && sha256sum --quiet -c SHA256SUMS)
+(cd runtime/native && sha256sum --quiet -c SHA256SUMS)
 ```
 
-Continue with the [GPU-specific worker commands](simulation.md#run-one-episode) and [the GPT policy](policy-service.md).
+For Beam Balancing the extracted task directory is `runtime/launch/fixtures/com`. Link its base libraries with `ln -sr runtime/native/native-bin runtime/launch/fixtures/com/native-bin`. For Load Selection, copy the base directory to `runtime/launch/fixtures/youngs/native-bin` and replace its CUDA library with `runtime/native/youngs-native-bin/libuipc_backend_cuda.so`.
+
+### Get the simulator image
+
+Build from the NVIDIA-published Linux/amd64 images under NVIDIA’s license. The [Dockerfile](../simulator/container/Dockerfile) pins the Isaac Sim 4.5.0 base and CUDA 11.8 toolkit by digest and uses the Isaac Lab 2.1.1 and cuRobo v0.7.6 source revisions. The release distributes the PhysGuide runtime extensions separately. Section 2.2 of NVIDIA’s license restricts redistribution of the underlying simulator. [NGC image and terms](https://catalog.ngc.nvidia.com/orgs/nvidia/-/containers/isaac-sim/4.5.0) · [Isaac Sim license](https://www.nvidia.com/content/dam/en-zz/Solutions/license-agreements/enterprise-software/NVIDIA-IsaacSim-Additional-Software-and-Materials-License-9June2025.pdf) · [cuRobo license](https://github.com/NVlabs/curobo/blob/v0.7.6/LICENSE)
+
+```sh
+docker build --platform linux/amd64 -t physguide-runtime:4.5 simulator/container
+```
+
+The local build gets its own image ID. Pass `--image physguide-runtime:4.5` to `simulator/launch.py`. The launcher resolves the tag and records the immutable image it runs. Omitting `--image` selects the archived experiment image (`sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff`). After accepting NVIDIA’s terms, set `ACCEPT_EULA=Y` and `OMNI_KIT_ACCEPT_EULA=YES` in the shell that launches a locally built image.
+
+### Fixture coverage and validation
+
+The release archives can be downloaded, verified and inspected independently. A fresh installation still needs the complete task-specific controller and probe bindings, the recorded predictor metadata, and the mounted vendor assets, TacEx installation, materials and CUDA 12.8 runtime. The upstream checkout provides the [67 shared files with verified checksums](../simulator/scenes/univtac.sha256). The launch archive supplies part of each recorded fixture. A complete cold-start agent episode using only the hosted downloads is still pending.
+
+With a complete fixture at `fixtures/com`, check it, download the pinned checkpoint and start the [worker and GPT policy](simulation.md#run-one-episode). The H200 backend extracted above can be passed directly to `--sm90-backend`.
+
+```sh
+python simulator/launch.py check com --assets fixtures/com --out runs/native-com --image physguide-runtime:4.5
+python benchmarks/physvarbench/download_reference.py --root datasets/PhysVarBench
+```
 
 ## Task scene configurations
 

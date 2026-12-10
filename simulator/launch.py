@@ -104,7 +104,7 @@ def prepare_handoff(profile, assets):
     return manifest
 
 
-def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False):
+def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False, image=None):
     limits = profile["docker_limits"]
     if hopper:
         # The worker materializes its sensor archive after publishing the score.
@@ -124,6 +124,9 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False):
     if profile["workdir"]:
         result.extend(["--workdir", profile["workdir"]])
     env = dict(profile["environment"], JOINT8_CPU_LIST=cpu_list)
+    for name in ("ACCEPT_EULA", "OMNI_KIT_ACCEPT_EULA"):
+        if os.environ.get(name):
+            env[name] = os.environ[name]
     if profile["task"] != "youngs":
         env.update(MAIN8_COLLECTION_OWNER_UID=str(uid), MAIN8_COLLECTION_GPU=str(gpu))
     for key, value in sorted(env.items()):
@@ -138,7 +141,7 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False):
         result.extend(["--volume", f"{out / 'execution-host.json'}:/physguide-execution.json:ro"])
         if "handoff_manifest_sha256" in profile:
             result.extend(["--volume", f"{out / 'handoff-manifest.json'}:/harness-code/full-probe-handoff-manifest.json:ro"])
-    result.extend([IMAGE_CONFIGS[profile["image"]], *profile["arguments"]])
+    result.extend([image or IMAGE_CONFIGS[profile["image"]], *profile["arguments"]])
     return result
 
 
@@ -152,6 +155,7 @@ def main():
     cli.add_argument("--out", type=Path, required=True, help="a fresh native output directory")
     cli.add_argument("--checkpoint", type=Path, help="mount the PhysVarBench closed-loop predictor from Hugging Face")
     cli.add_argument("--sm90-backend", type=Path, help="output directory from cuda/build.py for a Hopper GPU")
+    cli.add_argument("--image", help="use a locally built runtime image, resolved to its immutable Docker ID")
     cli.add_argument("--gpu", type=int, default=0)
     cli.add_argument("--cpus", help="comma-separated available CPU numbers")
     cli.add_argument("--offline", action="store_true", help="disable the container network for cached assets")
@@ -172,7 +176,19 @@ def main():
         cli.error("--cpus must select one to three distinct CPUs from the available affinity mask")
     profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
     assets, out = args.assets.resolve(), args.out.resolve()
-    command = docker_command(profile, assets, out, args.gpu, cpus, args.uid, hopper=bool(args.sm90_backend))
+    recorded_id = IMAGE_CONFIGS[profile["image"]]
+    image_id = args.image or recorded_id
+    if args.mode != "plan":
+        check_inputs(profile, assets)
+        image_id = subprocess.check_output(
+            ["docker", "image", "inspect", "--format", "{{.Id}}", image_id], text=True
+        ).strip()
+        if not re.fullmatch(r"sha256:[a-f0-9]{64}", image_id):
+            raise ValueError("Docker did not return an immutable image ID")
+        if args.image is None and image_id != recorded_id:
+            raise ValueError("Simulator image does not match the recorded digest")
+    command = docker_command(profile, assets, out, args.gpu, cpus, args.uid,
+                             hopper=bool(args.sm90_backend), image=image_id)
     checkpoint_sha = None
     backend = None
     if args.sm90_backend:
@@ -218,13 +234,6 @@ def main():
     if args.mode == "plan":
         print(shlex.join(command))
         return
-    check_inputs(profile, assets)
-    expected = IMAGE_CONFIGS[profile["image"]]
-    image_id = subprocess.check_output(
-        ["docker", "image", "inspect", "--format", "{{.Id}}", expected], text=True
-    ).strip()
-    if image_id != expected:
-        raise ValueError("Simulator image does not match the recorded digest")
     if args.mode == "check":
         print(f"Verified {args.profile} inputs and image {image_id}")
         return
@@ -241,6 +250,7 @@ def main():
         "original_handoff_sha256": profile.get("handoff_manifest_sha256"),
         "mounted_checkpoint_sha256": checkpoint_sha,
         "native_backend_build": backend,
+        "image_id": image_id, "recorded_image_id": recorded_id,
     }, indent=2) + "\n", encoding="utf-8")
     for relative in set(profile["output_mounts"].values()) - {"."}:
         (out / relative).mkdir()

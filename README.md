@@ -144,7 +144,7 @@ python -m physguide predict --episode examples/friction/episode.json --trained -
 
 ## Simulation
 
-1. Get UniVTAC, its robot and tactile assets, and the PhysVarBench task inputs. [Environment sources and native runtime access](docs/environment.md)
+1. Download the [PhysGuide runtime files](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1) and the upstream UniVTAC assets. The [environment guide](docs/environment.md) lists the image recipe, fixture coverage and checksums.
 2. Start the task worker on an NVIDIA GPU. [RTX 4090 and H200 launch commands](docs/simulation.md#run-one-episode)
 3. Start the GPT policy with your own Codex login. The experiment used `gpt-6.1-sol` with medium reasoning effort. [Run the GPT policy](docs/policy-service.md)
 

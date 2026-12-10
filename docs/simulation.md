@@ -31,12 +31,13 @@ python simulator/launch.py run com --assets fixtures/com --checkpoint datasets/P
 
 ### H200
 
-For the beam-balancing fixture on H200, rebuild the tactile solver and the five cuRobo motion-planning extensions for Hopper before launching the worker. The build checks the project’s solver patches against their original digests and records the digest of each new library. It uses the fixture’s libuipc sources, cached build dependencies and CUDA 12.8 toolkit, plus the PyTorch and CUDA 11.8 installation in the simulator image.
+Use the [prebuilt H200 backend](environment.md#download-the-simulation-files) with a complete Beam Balancing fixture. For a locally built image, append `--image physguide-runtime:4.5`. The default resolves the original experiment image.
 
 ```sh
-python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8
-python simulator/launch.py run com --assets fixtures/com --sm90-backend builds/solver-sm90 --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
+python simulator/launch.py run com --assets fixtures/com --sm90-backend runtime/hopper/physguide-h200-backend --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
 ```
+
+To rebuild the backend from the recorded libuipc build tree, toolkit and cuRobo checkout, run `python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8` and pass `builds/solver-sm90` to the launcher.
 
 The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run. The H200 launcher allows the container 32 GiB of host RAM so that the worker can finish writing sensor recordings after scoring. Wait for the foreground worker to exit before moving the run directory.
 
