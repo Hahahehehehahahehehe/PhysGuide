@@ -15,6 +15,7 @@
   ],
   "case_id": "yg-09379c9d327e22e2",
   "docker_limits": [
+    "--network=none",
     "--shm-size=8g",
     "--memory",
     "24g",
@@ -36,6 +37,14 @@
     "UNIVTAC_LIFT_CAN_FIXEDCAM": "0"
   },
   "image": "sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09",
+  "integration_case": {
+    "id": "yg-09379c9d327e22e2",
+    "mode": "agent",
+    "task": "youngs",
+    "seed": 175607363,
+    "youngs_pa": 31314.1942224751,
+    "source_identity": "5b1713ed10a43de9232680b71ead95397097fd0ba897b3987b8230a42755be2b"
+  },
   "input_mounts": {
     "/data/univtac-assets": "scene-assets",
     "/opt/legacy-third-party": "third-party",

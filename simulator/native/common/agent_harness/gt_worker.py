@@ -91,16 +91,28 @@ def main():
         if len(guards)!=1 or ast.unparse(guards[0].test)!=expected:raise RuntimeError('Reviewed GT runtime account/GPU guard changed')
         uid=contract['execution_uid'];gpu=contract['host_gpu']
         if uid not in range(1002,1010) or gpu not in range(8):raise RuntimeError('Unregistered GT execution owner/GPU')
+        identity = dict(archived_execution_uid=uid, archived_host_gpu=gpu)
+        context_path = Path('/physguide-execution.json')
+        if context_path.is_file():
+            context = json.loads(context_path.read_bytes())
+            if (context.get('source') != 'physguide-reproduction' or
+                    context.get('case_id') != contract['case_id'] or context.get('task') != kind or
+                    not contract.get('predictor_enabled') or not contract.get('main_enabled')):
+                raise ValueError('Host binding requires the matching learned evaluation case')
+            uid, gpu = context['host_uid'], context['host_gpu']
+            if any(type(value) is not int or value < 0 for value in (uid, gpu)):
+                raise ValueError('Invalid reproduction host binding')
+            identity['source'] = context['source']
         guards[0].test=ast.parse("os.environ.get('MAIN8_COLLECTION_OWNER_UID')=="+repr(str(uid))+" and int(os.environ.get('MAIN8_COLLECTION_GPU','-1'))=="+str(gpu),mode='eval').body
         changes=0
         for node in ast.walk(fn):
             if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='dict':
                 keys={k.arg:k for k in node.keywords}
                 if 'host_uid' in keys and 'allowed_gpus' in keys:
-                    keys['host_uid'].value=ast.Constant(value=uid);keys['allowed_gpus'].value=ast.parse('list(range(8))',mode='eval').body;changes+=1
+                    keys['host_uid'].value=ast.Constant(value=uid);keys['allowed_gpus'].value=ast.parse(repr([gpu]) if context_path.is_file() else 'list(range(8))',mode='eval').body;changes+=1
         if changes!=1:raise RuntimeError('Missing unique GT native identity metadata')
         (out/'GT-execution-identity.json').write_text(json.dumps(dict(source_sha256=lock['source_sha256']['deploy/main8_collect_runtime.py'],execution_uid=uid,host_gpu=gpu,
-            only_startup_identity_and_identity_metadata_changed=True,controller_physics_score_unchanged=True),indent=2))
+            only_startup_identity_and_identity_metadata_changed=True,controller_physics_score_unchanged=True,**identity),indent=2))
         scope=dict(init_globals or {},__name__=run_name or name,__file__=str(source),__package__=spec.parent,__spec__=spec)
         exec(compile(ast.fix_missing_locations(tree),str(source),'exec'),scope);return scope
     runpy.run_module=runtime

@@ -11,6 +11,7 @@ from .model import PhysGuideEstimator
 from .tasks import TASKS
 
 PRETRAINED_SHA256 = "d36757da07350a20620ae027c76eafe9f88325b4950e973413ef8dcff36cf457"
+CLOSED_LOOP_SHA256 = "0d324da5b7be1d68a73db11cab53f6e4b8a57b40d944426cff20e48fb0378ac2"
 IMAGENET_SHA256 = "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
 
 
@@ -27,7 +28,8 @@ def build_model():
 
 
 def load_model(checkpoint, device="cpu", *, trained=False):
-    if not trained and file_sha256(checkpoint) != PRETRAINED_SHA256:
+    checksum = None if trained else file_sha256(checkpoint)
+    if not trained and checksum not in {PRETRAINED_SHA256, CLOSED_LOOP_SHA256}:
         raise ValueError("Pretrained estimator checkpoint SHA-256 mismatch")
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     if trained:
@@ -35,7 +37,12 @@ def load_model(checkpoint, device="cpu", *, trained=False):
             raise ValueError("Expected a PhysGuide training checkpoint")
     if state.get("input_policy") != VERSION or state.get("frame_policy_sha256") != policy_sha256():
         raise ValueError("Frame policy differs from the checkpoint")
-    model = build_model()
+    if checksum == CLOSED_LOOP_SHA256:
+        if state["config"]["architecture"] != "equal_five_intra2_cross2_v1":
+            raise ValueError("Unexpected closed-loop predictor architecture")
+        model = PhysGuideEstimator(state["config"], state["protocols"])
+    else:
+        model = build_model()
     model.load_state_dict(state["model"], strict=True)
     return model.to(device).eval()
 

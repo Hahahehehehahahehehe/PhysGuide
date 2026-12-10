@@ -11,6 +11,11 @@ import subprocess
 
 BASE = Path(__file__).resolve().parent
 PROFILES = BASE / "profiles"
+IMAGE_CONFIGS = {
+    # OCI index -> linux/amd64 image config, the ID used by Docker's local store.
+    "sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09":
+        "sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff",
+}
 
 
 def digest(path):
@@ -65,6 +70,9 @@ def check_inputs(profile, assets):
             path = matches[0]
         if not path.is_file() or digest(path) != expected:
             raise ValueError(f"Native code differs from the recorded task revision: {name}")
+        if name == "agent_harness/gt_worker.py":
+            if digest(BASE / "native" / module["source"]) != module["sha256"]:
+                raise ValueError("Evaluation host adapter differs from its manifest")
     if "/live-contract.json" in mounts:
         contract = json.loads((assets / mounts["/live-contract.json"]).read_bytes())
         if contract["task"] != profile["task"] or contract["case_id"] != profile["case_id"]:
@@ -94,7 +102,11 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid):
         result.extend(["--volume", f"{assets / role}:{target}:ro"])
     for target, rel in profile["output_mounts"].items():
         result.extend(["--volume", f"{out / rel}:{target}"])
-    result.extend([profile["image"], *profile["arguments"]])
+    if "/live-contract.json" in profile["input_mounts"]:
+        worker = BASE / "native/common/agent_harness/gt_worker.py"
+        result.extend(["--volume", f"{worker}:/harness-code/agent_harness/gt_worker.py:ro"])
+        result.extend(["--volume", f"{out / 'execution-host.json'}:/physguide-execution.json:ro"])
+    result.extend([IMAGE_CONFIGS[profile["image"]], *profile["arguments"]])
     return result
 
 
@@ -117,9 +129,12 @@ def main():
         if hasattr(os, "sched_getaffinity")
         else list(range(os.cpu_count() or 1))
     )
-    cpus = args.cpus or ",".join(map(str, available[:4]))
+    cpus = args.cpus or ",".join(map(str, available[:3]))
     if not re.fullmatch(r"\d+(,\d+)*", cpus):
         cli.error("--cpus expects a comma-separated list of CPU numbers")
+    selected = [int(cpu) for cpu in cpus.split(",")]
+    if len(selected) > 3 or len(set(selected)) != len(selected) or not set(selected) <= set(available):
+        cli.error("--cpus must select one to three distinct CPUs from the available affinity mask")
     profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
     assets, out = args.assets.resolve(), args.out.resolve()
     command = docker_command(profile, assets, out, args.gpu, cpus, args.uid)
@@ -127,17 +142,27 @@ def main():
         print(shlex.join(command))
         return
     check_inputs(profile, assets)
+    expected = IMAGE_CONFIGS[profile["image"]]
     image_id = subprocess.check_output(
-        ["docker", "image", "inspect", "--format", "{{.Id}}", profile["image"]], text=True
+        ["docker", "image", "inspect", "--format", "{{.Id}}", expected], text=True
     ).strip()
-    if image_id != profile["image"]:
+    if image_id != expected:
         raise ValueError("Simulator image does not match the recorded digest")
     if args.mode == "check":
         print(f"Verified {args.profile} inputs and image {image_id}")
         return
+    if args.uid != os.getuid():
+        cli.error("--uid must match the user launching the simulation")
     out.mkdir(parents=True, exist_ok=False)
+    (out / "execution-host.json").write_text(json.dumps({
+        "case_id": profile["case_id"], "task": profile["task"], "host_uid": args.uid,
+        "host_gpu": args.gpu, "source": "physguide-reproduction"
+    }, indent=2) + "\n", encoding="utf-8")
     for relative in set(profile["output_mounts"].values()) - {"."}:
         (out / relative).mkdir()
+    if profile["task"] == "youngs":
+        seed = profile["integration_case"]
+        (out / "integration-case.json").write_text(json.dumps(seed, indent=2) + "\n", encoding="utf-8")
     subprocess.run(command, check=True)
 
 

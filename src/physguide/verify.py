@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .data import load_probes, read_index
+from .data import file_sha256, load_probes, read_index
 from .estimator import load_model, predict
 
 
@@ -20,9 +20,11 @@ def main():
     )
     cli.add_argument("--device", default="cpu")
     args = cli.parse_args()
+    scores = json.loads(args.references.read_text(encoding="utf-8"))
+    if file_sha256(args.checkpoint) != scores["checkpoint_sha256"]:
+        cli.error("The reference predictions belong to a different checkpoint")
     model = load_model(args.checkpoint, args.device)
     rows = {r["id"]: r for r in read_index(args.index)}
-    scores = json.loads(args.references.read_text(encoding="utf-8"))
     for task, ref in sorted(scores["validation"].items()):
         row = rows[ref["id"]]
         if row["task"] != task or row["split"] != "validation":

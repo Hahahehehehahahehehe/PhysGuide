@@ -1,0 +1,58 @@
+{
+  "checkpoint_sha256": "0d324da5b7be1d68a73db11cab53f6e4b8a57b40d944426cff20e48fb0378ac2",
+  "relative_tolerance": 0.0001,
+  "absolute_tolerance": 1e-06,
+  "validation": {
+    "friction": {
+      "id": "c03-r1-friction-v001",
+      "prediction": [
+        0.030644692480564117
+      ]
+    },
+    "industrial": {
+      "id": "c03-r1-industrial-v001",
+      "prediction": [
+        0.16935467720031738,
+        0.18806418776512146
+      ]
+    },
+    "inhand": {
+      "id": "c03-r1-inhand-v001",
+      "prediction": [
+        0.3639565706253052,
+        -0.01441789511591196
+      ]
+    },
+    "youngs": {
+      "id": "c03-r1-youngs-v001",
+      "prediction": [
+        11549.5703125
+      ]
+    },
+    "com": {
+      "id": "c03-r1-com-v001",
+      "prediction": [
+        -0.03851020336151123
+      ]
+    },
+    "mass": {
+      "id": "c03-r1-mass-v001",
+      "prediction": [
+        0.08414115756750107
+      ]
+    },
+    "payload": {
+      "id": "c03-r1-payload-v001",
+      "prediction": [
+        0.21236322820186615,
+        -0.01425214670598507
+      ]
+    },
+    "inertia": {
+      "id": "r1-inertia-v024",
+      "prediction": [
+        0.00921457726508379
+      ]
+    }
+  }
+}

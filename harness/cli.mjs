@@ -1,15 +1,15 @@
 import { createHash } from "node:crypto";
-import { spawn } from "node:child_process";
+import { invokeMailbox } from "./transport.mjs";
 import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { createInterface } from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const load = async (file) => JSON.parse(await readFile(file, "utf8"));
 const args = parseArgs({ allowPositionals: true, options: {
+  policy: { type: "string" }, "ssh-host": { type: "string" },
   case: { type: "string" }, "case-dir": { type: "string" }, out: { type: "string" },
   python: { type: "string", default: "python" }, prompt: { type: "boolean" },
 }});
@@ -39,30 +39,22 @@ async function materialize() {
   }
 }
 
-function invoke(caseDir, request, timeout) {
-  return new Promise((resolve, reject) => {
-    const child = spawn(args.values.python, [path.join(here, "mailbox.py"), caseDir, "--timeout", String(timeout)],
-                        { stdio: ["pipe", "pipe", "inherit"] });
-    const chunks = [];
-    child.on("error", reject);
-    child.stdout.on("data", chunk => chunks.push(chunk));
-    child.on("close", code => {
-      if (code !== 0) return reject(Error("Native mailbox did not return a verified receipt"));
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString())); } catch (e) { reject(e); }
-    });
-    child.stdin.on("error", reject);
-    child.stdin.end(JSON.stringify(request));
-  });
-}
-
 async function run(spec, channel) {
   if (!args.values["case-dir"] || !args.values.out) throw Error("run requires --case-dir and --out");
   const out = path.resolve(args.values.out);
-  const caseDir = path.resolve(args.values["case-dir"]);
+  const host = args.values["ssh-host"];
+  const caseDir = host ? args.values["case-dir"] : path.resolve(args.values["case-dir"]);
   await mkdir(out);
   const log = record => appendFile(path.join(out, "gateway.jsonl"), JSON.stringify(record) + "\n");
+  const provider = args.values.policy ?? (process.env.PHYSGUIDE_CHAT_URL ? "chat" : "codex");
+  if (!["codex","chat"].includes(provider)) throw Error("Use --policy codex or --policy chat");
+  if (provider === "codex") {
+    const {runCodex} = await import("./codex/run.mjs");
+    return runCodex({spec, channel, caseDir, host, out, stage, python: args.values.python, policyId: policy});
+  }
+  if (spec.budget.policy_wall_s == null) throw Error("Use the Codex policy for an untimed measurement");
   const deadline = Date.now() + spec.budget.policy_wall_s * 1000;
-  const rpc = request => invoke(caseDir, request, Math.min(720, Math.max(1, (deadline - Date.now()) / 1000)));
+  const rpc = request => invokeMailbox(caseDir, request, Math.min(720, Math.max(1, (deadline - Date.now()) / 1000)), args.values.python, host);
   const calibration = await channel.bootstrapCalibration({ spec, invoke: rpc, log });
   let terminal;
   const gateway = new channel.VlaPolicyChannel({ spec, calibration, invoke: rpc, log,

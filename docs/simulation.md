@@ -25,14 +25,20 @@ python simulator/launch.py check com --assets fixtures/com --out runs/native-com
 python simulator/launch.py run com --assets fixtures/com --out runs/native-com --gpu 0
 ```
 
-After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal. Set `PHYSGUIDE_CHAT_URL` to your endpoint’s full chat-completions URL, `PHYSGUIDE_MODEL` to its multimodal tool-calling model, and `PHYSGUIDE_API_KEY` if it requires a credential. This reference adapter sends only the registered public instructions, tool schemas, observations and RGB/tactile images to the endpoint. The model deployment is part of a new run’s configuration.
+After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal. The paper used one ephemeral Codex app-server thread per physical episode, with `gpt-6.1-sol` and medium reasoning effort. Use Node.js 24, install the pinned dependencies, and sign in on the policy host with an account that can run that model. The robot tools supply RGB and tactile images and submit actions to the simulator. The native scorer determines success.
 
 ```sh
-node harness/cli.mjs run com --case ale61-com-001-c8aae575 --case-dir runs/native-com/case --out runs/policy-com
+npm ci --prefix harness
+node harness/node_modules/@openai/codex/bin/codex.js login
+node harness/cli.mjs run com --policy codex --case ale61-com-001-c8aae575 --case-dir runs/native-com/case --out runs/policy-com
 python simulator/score.py --native-score runs/native-com/case/live-task-score.json
 ```
 
 The policy writes `policy-result.json` and `gateway.jsonl`. Native requests carry unique IDs and hashed responses. A timeout leaves the outstanding command unresolved. The native worker writes the physical task verdict. A model’s text or a successful tool call does not establish task success.
+
+If the simulator runs on another Linux host, pass `--ssh-host` with its SSH alias, `--case-dir` with the absolute remote case directory, and `--python python3`. The Codex session and its login stay on the policy host. A Chat Completions adapter is also available with `--policy chat`, `PHYSGUIDE_CHAT_URL`, `PHYSGUIDE_MODEL`, and an optional `PHYSGUIDE_API_KEY`.
+
+The recorded GPU was an RTX 4090. The archived CUDA backend contains an `sm_89` binary. On an H200 (compute capability 9.0, driver 560.35.05), the tactile simulation exited during CUDA initialization with `cudaErrorUnsupportedPtxVersion`. Use the archived hardware profile for native replay. The offline property predictors run on H200. The non-Youngs launch fixtures also contain historical host UID and device bindings. A successful file or image check verifies dependencies only.
 
 For an offline numerical check, replay the bundled evaluator-only balance trace. Its 1,028 steps use the measured beam pose, rotation, local center of mass, velocities and contact forces. These quantities are consumed by the scorer outside the policy channel.
 

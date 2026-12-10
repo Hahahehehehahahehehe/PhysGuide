@@ -52,9 +52,9 @@ class JointEncoderLayer(nn.Module):
         self.dropout2 = nn.Dropout(c.dropout)
         self.activation = nn.GELU()
 
-    def forward(self, x, padding):
+    def forward(self, x, padding, attention_mask=None):
         s = self.norm1(x)
-        a, _ = self.self_attn(s, s, s, key_padding_mask=padding, need_weights=False)
+        a, _ = self.self_attn(s, s, s, key_padding_mask=padding, attn_mask=attention_mask, need_weights=False)
         x = (x + self.dropout1(a)).masked_fill(padding[..., None], 0)
         f = self.linear2(self.dropout(self.activation(self.linear1(self.norm2(x)))))
         return (x + self.dropout2(f)).masked_fill(padding[..., None], 0)
@@ -72,12 +72,30 @@ class JointEncoder(nn.Module):
         return self.norm(x).masked_fill(padding[..., None], 0)
 
 
+class ClosedLoopEncoder(JointEncoder):
+    """Two within-modality layers followed by two cross-modality layers."""
+
+    def __init__(self, c):
+        super().__init__(c)
+        # Each of the five streams contributes 24 frames × two sensors × four slots.
+        tactile = torch.arange(960) >= 384
+        cross = tactile[:, None] != tactile[None, :]
+        self.register_buffer("cross", cross, persistent=False)
+        self.register_buffer("within", ~cross, persistent=False)
+
+    def forward(self, x, padding):
+        for i, layer in enumerate(self.layers):
+            x = layer(x, padding, self.cross if i < 2 else self.within)
+        return self.norm(x).masked_fill(padding[..., None], 0)
+
+
 class PhysGuideEstimator(nn.Module):
     def __init__(self, config, protocols):
         super().__init__()
         architecture = str(config["architecture"])
-        if not re.fullmatch(r"global_transformer|e\d+_global_transformer_v1", architecture):
-            raise ValueError("Expected the PhysGuide global-attention estimator")
+        hierarchical = architecture == "equal_five_intra2_cross2_v1"
+        if not hierarchical and not re.fullmatch(r"global_transformer|e\d+_global_transformer_v1", architecture):
+            raise ValueError("Unsupported PhysGuide estimator architecture")
         self.c = EqualFiveConfig(**config["model"])
         self.config = config
         if self.c != EqualFiveConfig() or config["frames"] != 24:
@@ -103,7 +121,7 @@ class PhysGuideEstimator(nn.Module):
         self.slot_embedding = nn.Embedding(20, d)
         self.protocol_embeddings = nn.Embedding(11, d)
         self.input_norm = nn.LayerNorm(d)
-        self.encoder = JointEncoder(c)
+        self.encoder = ClosedLoopEncoder(c) if hierarchical else JointEncoder(c)
         self.readout = nn.MultiheadAttention(d, c.n_heads, dropout=c.dropout, batch_first=True)
         self.queries = nn.ParameterDict(
             {

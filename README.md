@@ -116,24 +116,25 @@ For the full dataset, place files under a data root using the paths in the index
 
 ## Property Estimation
 
-**Inference.** The example input and reference prediction are included in this repository. Pretrained weights are pending publication. Once you have the checkpoint, save it as `physguide.pt` in the repository root and run the following commands.
+**Inference.** Download the two predictor checkpoints and the validation example for each task. The download uses a fixed Hugging Face revision and fits in 1.2 GB. The verifier checks file hashes and compares each output with its reference value.
 
 ```sh
 python -m pip install ".[estimator]"
-python -m physguide predict --episode examples/friction/episode.json --checkpoint physguide.pt --reference examples/friction/reference.json
+python benchmarks/physvarbench/download_reference.py --root datasets/PhysVarBench
+python -m physguide predict --episode examples/friction/episode.json --checkpoint datasets/PhysVarBench/weights/physguide.pt --reference examples/friction/reference.json
+python -m physguide.verify --root datasets/PhysVarBench --checkpoint datasets/PhysVarBench/weights/physguide.pt
+python -m physguide.verify --root datasets/PhysVarBench --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --references benchmarks/physvarbench/closed-loop-reference.json
 ```
 
-The example estimates a track friction coefficient of **0.02990817**. The command checks the checkpoint’s SHA-256 and compares its prediction with the reference. Use `--device cuda` for GPU inference. [Checkpoint checksum](benchmarks/physvarbench/checkpoints.json) · [Tested H200 dependencies](requirements/h200.txt)
+The standalone predictor estimates a track friction coefficient of **0.02990817** on the bundled example. The closed-loop predictor uses two within-modality attention layers followed by two cross-modality layers. Its digest is recorded in 799 of the 800 evaluation episodes. The reference values for this checkpoint were computed with the archived implementation. Add `--device cuda` for GPU inference. [Weights on Hugging Face](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [H200 dependencies](requirements/h200.txt)
 
 **Training and validation.** With the full probe dataset, train the estimator using the torchvision ResNet-18 ImageNet initialization. The trainer fits calibration statistics on the training split, takes one example from each task per update, and writes the best checkpoint to the run directory. [ResNet-18 weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 
 ```sh
+curl -fL https://download.pytorch.org/models/resnet18-f37072fd.pth -o resnet18-f37072fd.pth
 python -m physguide.train --index benchmarks/physvarbench/indexes/probes.jsonl --root datasets/PhysVarBench --imagenet resnet18-f37072fd.pth --out runs/training --device cuda
 python -m physguide predict --episode examples/friction/episode.json --trained --checkpoint runs/training/best.pt
-python -m physguide.verify --root datasets/PhysVarBench --checkpoint physguide.pt --device cuda
 ```
-
-The last command checks the pretrained estimator against one reference episode from each of the eight tasks.
 
 ## Simulation
 
@@ -144,7 +145,7 @@ node harness/cli.mjs describe friction
 python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
 ```
 
-To run a closed-loop episode, supply the matching simulator image, scene assets and a multimodal policy endpoint. The native worker records the physical success verdict. [Simulator setup and scoring](docs/simulation.md)
+The recorded evaluation used a logged-in Codex app-server with `gpt-6.1-sol` at medium reasoning effort. The simulator returns camera and tactile images, executes tool calls and records physical success. Running a fresh episode also requires the native image and per-case runtime assets. [Simulator setup and scoring](docs/simulation.md)
 
 ## Citation
 
@@ -152,4 +153,4 @@ If you use PhysGuide or PhysVarBench in your research, please cite *PhysGuide: S
 
 ## License
 
-The original PhysGuide code is licensed under Apache-2.0. Simulation data, trained weights and third-party assets have separate terms. [License](LICENSE) · [Third-party components](THIRD_PARTY.md)
+The original PhysGuide code is licensed under Apache-2.0. The PhysVarBench simulation data and both predictor checkpoints are licensed under CC BY 4.0. [Code license](LICENSE) · [Data and weights](https://huggingface.co/datasets/XiyuZhu/PhysVarBench) · [Third-party components](THIRD_PARTY.md)
