@@ -159,6 +159,8 @@ node harness/cli.mjs run "$TASK" --case "$CASE" --policy codex \
 
 After the worker exits, read `$RUN/container-exit.json` and run `python simulator/score.py --case-dir "$RUN/case"` for the native verdict. A completed evaluation can score false. Load Selection stores its terminal verdict in `result.json` and `agent-result.json`.
 
+Load Selection uses native exit code 2 for a completed episode that misses its physical goal. The launcher accepts this code only with a matching terminal agent record and native verdict. For In-Hand Pivoting, inspect the observed horizon and qualification flags alongside the native score. The [H200 validation record](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.2/h200-validation.json) includes the case ID, policy termination, native verdict and raw container exit for each profile.
+
 | Task | Profile |
 | --- | --- |
 | Targeted Sliding | `friction` |

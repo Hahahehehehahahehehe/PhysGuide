@@ -12,7 +12,7 @@ python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
 
 For the COM example the original seed is `2026115057`, the case ID is `ale61-com-001-c8aae575`, and the original image ID is `sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09`. Planning reads the profile and prints the Docker command. It works before the large runtime assets are available.
 
-For Beam Balancing, [assemble the published fixture and run both launch commands](environment.md#prepare-and-launch-beam-balancing). Replace `fixtures/com` in the examples below with `runtime/beam/fixtures/com` when using that installer.
+The [all-task installation guide](environment.md#run-any-physvarbench-task) prepares nine launch profiles and pairs each worker with its GPT policy. For Beam Balancing alone, [assemble the base fixture](environment.md#prepare-and-launch-beam-balancing) and use `runtime/beam/fixtures/com` in the examples below.
 
 Place the matching fixture inputs in one directory. The **values** of `input_mounts` in the chosen profile are the filenames or subdirectories the launcher expects. For example, `fixtures/com/task-source` supplies the task code, `fixtures/com/native` supplies the frozen native package, `fixtures/com/predictor` supplies the historical estimator bundle, and `fixtures/com/live-contract.json` supplies its case contract. [Scene configuration paths and runtime access](environment.md#run-the-physguide-native-worker)
 
