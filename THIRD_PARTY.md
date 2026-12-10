@@ -5,6 +5,7 @@
 | PyTorch and torchvision | Tensor operations, attention, ResNet-18 architecture and optional ImageNet initialization | [PyTorch](https://github.com/pytorch/pytorch) · [torchvision](https://github.com/pytorch/vision) |
 | NumPy, Pillow and OpenCV | Native arrays, synchronized frame resizing and Farnebäck optical flow | [NumPy](https://github.com/numpy/numpy) · [Pillow](https://github.com/python-pillow/Pillow) · [OpenCV](https://github.com/opencv/opencv) |
 | UniVTAC, Isaac Lab, TacEx and UIPC | Scene, robot and tactile simulation | [UniVTAC installation and dependency sources](https://github.com/univtac/UniVTAC/blob/main/docs/Installation.md) |
+| NVIDIA cuRobo | Robot motion planning and L-BFGS optimization. The Hopper build compiles the extensions from the simulator image. | [cuRobo source and license](https://github.com/NVlabs/curobo) |
 | NVIDIA Isaac Sim and CUDA | Simulator, driver and native CUDA runtime | [Isaac Sim documentation and terms](https://docs.isaacsim.omniverse.nvidia.com/) · [CUDA terms](https://docs.nvidia.com/cuda/eula/index.html) |
 
 The Python package installs numerical dependencies from their upstream distributions. Training takes the original ResNet-18 weights as a separate input. Native simulation takes externally supplied runtime files and assets. Their upstream licenses and accompanying notices apply to those components. Each provider controls the terms for its hosted policy model.
