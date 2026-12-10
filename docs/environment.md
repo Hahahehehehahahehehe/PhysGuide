@@ -124,6 +124,8 @@ python simulator/launch.py run com --assets runtime/beam/fixtures/com \
 
 Start the [recorded GPT policy](policy-service.md#run-beam-balancing) once the native mailbox is ready. The RTX 4090 configuration uses the same fixture and original base libraries. Omit the Hopper-specific `--sm90-backend` argument for that architecture.
 
+On H200, the assembled Beam Balancing worker, the Hugging Face checkpoint and the GPT policy completed case `ale61-com-001-c8aae575`. The native scorer reported success and Docker exited with code 0. [Validation record](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1#h200-reproduction)
+
 The general launch-input archive covers all eight tasks. Beam Balancing has the dedicated fixture installer. The other seven tasks still require their remaining task-specific bindings to be distributed and tested. The nine original profiles passed input checks against the archived H200 environment.
 
 ## Task scene configurations
