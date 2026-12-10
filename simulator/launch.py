@@ -51,7 +51,16 @@ def check_inputs(profile, assets):
     mounts = input_mounts(profile, assets)
     for target, role in mounts.items():
         if not (assets / role).exists():
-            raise FileNotFoundError(f"Missing fixture input {role} for {target}")
+            raise FileNotFoundError(f"Missing fixture input {role} for {target}. See docs/environment.md for sources.")
+    if "/workspace/friction" in mounts:
+        arguments = profile["arguments"]
+        # The sliding worker reads its default configuration relative to its source.
+        config = "configs/task.json" if profile["task"] == "friction" else arguments[arguments.index("--config") + 1]
+        relative = config.removeprefix("/workspace/friction/")
+        supplied = assets / mounts["/workspace/friction"] / relative
+        released = BASE / "scenes" / (profile["task"] + ".json")
+        if digest(supplied) != digest(released):
+            raise ValueError(f"Scene configuration differs from the released {profile['task']} task: {relative}")
     identity = json.loads((BASE / "native/profiles.json").read_text(encoding="utf-8"))[
         profile["native_code_id"]
     ]

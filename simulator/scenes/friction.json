@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "simulator": "Isaac Sim 4.5 / UniVTAC / TacEx UIPC",
+  "seed": 101,
+  "mass_kg": 0.2,
+  "slider_size_m": [
+    0.05,
+    0.035,
+    0.05
+  ],
+  "slider_origin_m": [
+    0.5,
+    0.0
+  ],
+  "finger_slider_friction": 0.8,
+  "track_friction_range": [
+    0.03,
+    0.15
+  ],
+  "target_x_m": 0.685,
+  "target_half_width_m": 0.035,
+  "lane_half_width_m": 0.05,
+  "launch_workspace_x_max_m": 0.65,
+  "probe_distance_m": 0.025,
+  "probe_speed_m_s": 0.08,
+  "gripper_target_joint_m": 0.013,
+  "capture_hz": 30,
+  "tactile_optical_source": "fem_surface",
+  "max_control_steps": 1800,
+  "control_hz": 120,
+  "physics_substeps": 1,
+  "stable_speed_m_s": 0.015,
+  "stable_duration_s": 0.25,
+  "max_slide_duration_s": 3.0,
+  "release_control": {
+    "max_speed_m_s": 0.48,
+    "acceleration_start_x_m": 0.35,
+    "acceleration_m_s2": 0.9,
+    "velocity_kp": 0.15,
+    "velocity_ki": 1.0,
+    "opening_start_x_m": 0.59,
+    "arm_brake_x_m": 0.635,
+    "nominal_release_center_x_m": 0.6,
+    "speed_tolerance_m_s": 0.003,
+    "settled_steps": 6,
+    "open_joint_m": 0.026,
+    "open_clearance_joint_m": 0.022,
+    "opening_speed_m_s": 0.16,
+    "timeout_s": 2.5,
+    "latest_opening_start_x_m": 0.6,
+    "speed_relative_tolerance": 0.01,
+    "velocity_window_steps": 6,
+    "raw_speed_tolerance_m_s": 0.006,
+    "filtered_speed_tolerance_m_s": 0.003,
+    "settled_acceleration_m_s2": 0.1,
+    "gate_velocity_estimator": "window_mean_with_instantaneous_opening"
+  },
+  "appearance_randomization": true,
+  "scene_style": "friction_curling_v1"
+}

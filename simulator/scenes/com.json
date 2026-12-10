@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task": "center_of_mass_balance",
+  "mass_kg": 0.2,
+  "beam_size_m": [
+    0.24,
+    0.035,
+    0.05
+  ],
+  "wall_thickness_m": 0.0012,
+  "ballast_size_m": [
+    0.06,
+    0.028,
+    0.04
+  ],
+  "com_range_m": [
+    -0.04,
+    0.04
+  ],
+  "object_origin_xy_m": [
+    0.5,
+    0.0
+  ],
+  "support_center_xy_m": [
+    0.58,
+    0.18
+  ],
+  "support_size_m": [
+    0.018,
+    0.024,
+    0.12
+  ],
+  "finger_object_friction": 0.8,
+  "support_object_friction": 0.5,
+  "gripper_target_joint_m": 0.0,
+  "open_joint_m": 0.026,
+  "probe_lift_m": 0.09,
+  "probe_pitch_deg": 8.0,
+  "probe_pitch_duration_s": 0.4,
+  "transfer_clearance_m": 0.04,
+  "placement_speed_m_s": 0.12,
+  "capture_hz": 5,
+  "max_control_steps": 2400,
+  "support_margin_m": 0.002,
+  "height_tolerance_m": 0.006,
+  "max_tilt_deg": 8.0,
+  "released_contact_max_N": 0.05,
+  "stable_speed_m_s": 0.01,
+  "stable_angular_speed_rad_s": 0.05,
+  "stable_duration_s": 0.75,
+  "max_rest_duration_s": 8.0,
+  "tactile_optical_source": "fem_surface",
+  "scene_style": "bright_laboratory_solid_wood_v1",
+  "solver": {
+    "eps_velocity": 1e-05
+  }
+}

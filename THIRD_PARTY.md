@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | PyTorch and torchvision | Tensor operations, attention, ResNet-18 architecture and optional ImageNet initialization | [PyTorch](https://github.com/pytorch/pytorch) · [torchvision](https://github.com/pytorch/vision) |
 | NumPy, Pillow and OpenCV | Native arrays, synchronized frame resizing and Farnebäck optical flow | [NumPy](https://github.com/numpy/numpy) · [Pillow](https://github.com/python-pillow/Pillow) · [OpenCV](https://github.com/opencv/opencv) |
-| UniVTAC, Isaac Lab, TacEx and UIPC | Scene, robot and tactile simulation | [UniVTAC installation and dependency sources](https://github.com/univtac/UniVTAC/blob/main/docs/Installation.md) |
+| UniVTAC, Isaac Lab, TacEx and UIPC | Scene, robot and tactile simulation | [Pinned UniVTAC source and assets](https://github.com/univtac/UniVTAC/tree/0dafa10262e22f486f160a55d6f11aeab12d8e7b) · [Environment acquisition](docs/environment.md) |
 | NVIDIA cuRobo | Robot motion planning and L-BFGS optimization. The Hopper build compiles the extensions from the simulator image. | [cuRobo source and license](https://github.com/NVlabs/curobo) |
 | NVIDIA Isaac Sim and CUDA | Simulator, driver and native CUDA runtime | [Isaac Sim documentation and terms](https://docs.isaacsim.omniverse.nvidia.com/) · [CUDA terms](https://docs.nvidia.com/cuda/eula/index.html) |
 

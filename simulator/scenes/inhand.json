@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "predictor_training_enabled": false,
+  "physics_hz": 120,
+  "episode_s": 8.0,
+  "gravity_m_s2": 9.81,
+  "pivot_height_m": 0.82,
+  "deck_size_m": [
+    0.76,
+    0.22,
+    0.02
+  ],
+  "deck_mass_kg": 0.5,
+  "counterweight_mass_kg": 0.3,
+  "counterweight_center_m": [
+    -0.12,
+    0.0,
+    0.04
+  ],
+  "counterweight_size_m": [
+    0.06,
+    0.09,
+    0.06
+  ],
+  "cargo_size_m": [
+    0.24,
+    0.035,
+    0.05
+  ],
+  "shell_wall_m": 0.0012,
+  "ballast_size_m": [
+    0.03179852884204391,
+    0.014971286466205096,
+    0.014971286466205094
+  ],
+  "ballast_mass_fraction": 0.5670798788717377,
+  "cargo_platform_friction": 0.8,
+  "initial_surface_gap_m": 0.0002,
+  "spring_nm_rad": 0.8,
+  "damping_nms_rad": 0.24,
+  "joint_limit_deg": 12.0,
+  "joint_effort_limit_nm": 4.0,
+  "render_width": 1280,
+  "render_height": 800,
+  "video_fps": 20,
+  "score": {
+    "level_deg": 0.5,
+    "hold_s": 1.5,
+    "angular_speed_rad_s": 0.01,
+    "linear_speed_m_s": 0.003,
+    "support_gap_m": 0.0015,
+    "relative_tilt_deg": 2.0,
+    "edge_margin_m": 0.01
+  },
+  "candidate_domain": {
+    "mass_kg": [
+      0.2,
+      0.4
+    ],
+    "com_x_m": [
+      -0.02,
+      0.02
+    ],
+    "placement_x_m": [
+      0.07,
+      0.2
+    ],
+    "status": "sampled_physical_validation_passed_oracle_geometry",
+    "validation_mode": "oracle-geometry",
+    "validation_points": 13,
+    "validation_seed": 71001,
+    "validation_source_id": "0f09a99ab0e02548fff3e0ffca82e2e1be3679863aa1d3b749dc6ec83f625099",
+    "validation_report": "outputs/payload-balance-arm-v1/repair-summary.json"
+  },
+  "task": "friction_com_pivot_probe",
+  "control_hz": 120,
+  "capture_hz": 30,
+  "beam_size_m": [
+    0.2,
+    0.024,
+    0.024
+  ],
+  "object_size_m": [
+    0.2,
+    0.024,
+    0.024
+  ],
+  "wall_thickness_m": 0.0001511993641993532,
+  "mass_range_kg": [
+    0.2,
+    0.2
+  ],
+  "com_range_m": [
+    -0.015,
+    0.015
+  ],
+  "object_origin_xy_m": [
+    0.5,
+    0.0
+  ],
+  "platform_center_xy_m": [
+    0.44,
+    -0.25
+  ],
+  "platform_height_m": 0.13,
+  "finger_object_friction": 0.3,
+  "table_object_friction": 0.3,
+  "open_joint_m": 0.026,
+  "initial_approach_duration_s": 0.2,
+  "grasp_center_height_m": 0.019,
+  "max_control_steps": 6000,
+  "latch_stiffness_nm_rad": 80.0,
+  "latch_damping_nms_rad": 2.0,
+  "solver": {
+    "eps_velocity": 0.0001,
+    "velocity_tol": 1e-06,
+    "logger_level": "Error"
+  },
+  "geometry_version": "pivot_bar_rigid_moment_equivalent_uniform_density_v1",
+  "validation_status": "four-corner probe validation required before remaining collection",
+  "transfer_clearance_m": 0.06,
+  "transfer_speed_m_s": 0.15,
+  "placement_speed_m_s": 0.05,
+  "gripper_actuator": {
+    "stiffness_n_m": 2000.0,
+    "damping_ns_m": 100.0,
+    "effort_limit_n": 200.0
+  },
+  "com_gripper_actuator": {
+    "stiffness_n_m": 2000.0,
+    "damping_ns_m": 100.0,
+    "effort_limit_n": 200.0
+  },
+  "oracle_hover_gap_m": 0.006,
+  "oracle_release_gap_m": 0.002,
+  "slow_control_limit_s": 20.0,
+  "mass_kg": 0.2,
+  "friction_range": [
+    0.3,
+    0.7
+  ],
+  "probe_rail_height_m": 0.0,
+  "pivot_rigid_reference": {
+    "version": "inhand-pivot-franka-v1",
+    "predictor_training_enabled": false,
+    "physics_hz": 480,
+    "position_iterations": 255,
+    "velocity_iterations": 255,
+    "score_all_angular_axes": true,
+    "control_hz": 120,
+    "episode_s": 14.0,
+    "mass_kg": 0.2,
+    "cargo_size_m": [
+      0.2,
+      0.024,
+      0.024
+    ],
+    "shell_wall_m": 0.001,
+    "ballast_size_m": [
+      0.035,
+      0.016,
+      0.016
+    ],
+    "ballast_mass_fraction": 0.7,
+    "grip_x_m": -0.07,
+    "grip_height_m": 0.55,
+    "pad_radius_m": 0.009,
+    "pad_shape": "box",
+    "pad_width_m": 0.012,
+    "torsional_patch_radius_m": 0.0065,
+    "contact_offset_m": 0.0002,
+    "jaw_mass_kg": 0.08,
+    "jaw_force_max_n": 50.0,
+    "jaw_damping_ns_m": 6.0,
+    "initial_jaw_clearance_m": 0.0001,
+    "support_travel_m": 0.2,
+    "target_angle_deg": 60.0,
+    "rotate_start_s": 2.0,
+    "target_speed_rad_s": 0.2,
+    "target_accel_rad_s2": 1.0,
+    "speed_gain_s_inv": 30.0,
+    "friction_integral_gain": 0.8,
+    "normal_force_slew_n_s": 120.0,
+    "hold_force_safety": 1.4,
+    "hold_slip_gain_n_per_rad": 500.0,
+    "brake_lead_s": 0.06,
+    "support_force_safety": 1.12,
+    "score": {
+      "hold_s": 1.5,
+      "angle_tolerance_deg": 2.0,
+      "angular_speed_rad_s": 0.03,
+      "linear_speed_m_s": 0.005,
+      "max_grip_migration_m": 0.012,
+      "max_out_of_plane_deg": 3.0,
+      "min_jaw_contact_n": 0.05,
+      "minimum_support_gap_m": 0.02
+    },
+    "render_width": 1280,
+    "render_height": 800,
+    "video_fps": 24,
+    "grip_migration_axes": [
+      0,
+      1,
+      2
+    ],
+    "arm_joint_reference_rad": [
+      0,
+      -0.7853981634,
+      0,
+      -2.3561944902,
+      0,
+      1.5707963268,
+      0.7853981634
+    ],
+    "initial_finger_joint_m": 0.0121,
+    "hand_tcp_offset_m": [
+      0,
+      0,
+      0.1034
+    ],
+    "arm_position_gain": 800.0,
+    "arm_velocity_gain": 80.0,
+    "solver_type": "PGS",
+    "coincident_isolated_origins": true,
+    "native_physics_hz": 120
+  },
+  "material_binding": "bar-calibrated-flat-support = bar-fingertip = downstream pivot coefficient",
+  "friction_gripper_actuator": {
+    "stiffness_n_m": 2000.0,
+    "damping_ns_m": 200.0,
+    "effort_limit_n": 200.0
+  },
+  "diagnostic_friction_only": false,
+  "placement_feedback": "robot",
+  "main_protocol": "inhand-soft-main-v1"
+}

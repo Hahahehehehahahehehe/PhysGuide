@@ -144,6 +144,10 @@ python -m physguide predict --episode examples/friction/episode.json --trained -
 
 ## Simulation
 
+1. Get UniVTAC, its robot and tactile assets, and the PhysVarBench task inputs. [Environment sources and native runtime access](docs/environment.md)
+2. Start the task worker on an NVIDIA GPU. [RTX 4090 and H200 launch commands](docs/simulation.md#run-one-episode)
+3. Connect your own vision-language model. The guide includes a self-hosted SGLang example, a check for both cameras and both tactile sensors, and the Beam Balancing evaluation command. [Serve your own policy model](docs/policy-service.md)
+
 Inspect the policy’s available tools with Node.js, or preview a native launch with Python. Both commands work without a running simulator.
 
 ```sh
@@ -151,7 +155,7 @@ node harness/cli.mjs describe friction
 python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
 ```
 
-The recorded evaluation used a logged-in Codex app-server with `gpt-6.1-sol` at medium reasoning effort. The simulator returns camera and tactile images, executes tool calls and records physical success. On H200, the beam-balancing agent completed a live probe, predicted the center of mass using the released closed-loop checkpoint, and placed the beam successfully. A fresh episode requires the native simulator image and case assets. [Simulator setup and scoring](docs/simulation.md)
+On H200, the agent used the released closed-loop predictor to estimate the beam’s center of mass, placed the beam and released it. The native simulator scored the outcome. The paper used `gpt-6.1-sol` at medium reasoning effort. Public model-service runs use the model selected by the evaluator.
 
 ## Citation
 

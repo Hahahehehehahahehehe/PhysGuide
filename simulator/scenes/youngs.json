@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task": "gravity_loaded_soft_block",
+  "material_symmetry": "isotropic",
+  "design_status": "native_engineering_passed_robot_gt_grid_partial_pass",
+  "block_size_m": [
+    0.025,
+    0.025,
+    0.015
+  ],
+  "mesh_cells": [
+    6,
+    6,
+    4
+  ],
+  "poisson_ratio": 0.35,
+  "soft_density_kg_m3": 600.0,
+  "youngs_bands_pa": [
+    [
+      11250,
+      13750
+    ],
+    [
+      28125,
+      34375
+    ],
+    [
+      70312.5,
+      85937.5
+    ]
+  ],
+  "weight_ids": [
+    "A",
+    "B",
+    "C"
+  ],
+  "masses_kg": [
+    0.095,
+    0.23700000000000002,
+    0.593
+  ],
+  "mass_design_method": "finite_strain_CPU_FEM_then_native_gravity_contact_check",
+  "weight_foot_size_m": [
+    0.04,
+    0.04,
+    0.016
+  ],
+  "weight_handle_size_m": [
+    0.014,
+    0.02,
+    0.03
+  ],
+  "pad_center_xy_m": [
+    0.0,
+    0.04
+  ],
+  "rack_centers_xy_m": [
+    [
+      -0.08,
+      -0.09
+    ],
+    [
+      0.0,
+      -0.09
+    ],
+    [
+      0.08,
+      -0.09
+    ]
+  ],
+  "base_top_m": 0.03,
+  "base_size_m": [
+    0.042,
+    0.042,
+    0.006
+  ],
+  "target_compression_ratio": [
+    0.08,
+    0.12
+  ],
+  "nominal_compression_ratio": 0.1,
+  "compression_definition": "unloaded_settled_top_material_mean_z_minus_current_top_material_mean_z_divided_by_rest_height",
+  "gravity_m_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "physics_dt_s": 0.008333333333333333,
+  "contact_d_hat_m": 2.5e-05,
+  "contact_resistance_pa": 1000000000.0,
+  "pad_weight_friction": 0.15,
+  "jaw_weight_friction": 0.8,
+  "anchor_strength_ratio": 1000000.0,
+  "max_anchor_error_m": 1e-05,
+  "newton_velocity_tol_m_s": 5e-05,
+  "pcg_tolerance_rate": 1e-05,
+  "newton_max_iter": 256,
+  "friction_eps_velocity_m_s": 1e-05,
+  "unloaded_settle_s": 0.5,
+  "free_settle_s": 5.0,
+  "release_gap_m": 0.0002,
+  "stable_duration_s": 0.5,
+  "stable_speed_m_s": 0.0002,
+  "max_top_height_span_m": 0.0025,
+  "max_weight_tilt_deg": 5.0,
+  "max_weight_center_error_m": 0.0025,
+  "min_weight_pad_load_fraction": 0.9,
+  "max_weight_pad_load_fraction": 1.1,
+  "max_jaw_contact_force_n": 0.02,
+  "min_gripper_clearance_m": 0.01,
+  "maximum_safe_compression_ratio": 0.18,
+  "max_physics_steps": 1800,
+  "mass_rounding_kg": 0.001,
+  "seed": 2026110401,
+  "notes": "Bond only the bottom material face. All other soft vertices remain free. Rigid weights have the same external geometry and centered mass. Score only a released, unsupported weight after the arm retreats. All masses are total assembly masses including the foot and handle. No viscous/material randomness in v1.",
+  "maximum_safe_weight_tilt_deg": 12.0
+}

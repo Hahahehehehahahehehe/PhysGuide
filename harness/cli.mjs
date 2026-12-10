@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { invokeMailbox } from "./transport.mjs";
+import { closeBudgetedEpisode, invokeMailbox } from "./transport.mjs";
+import { decide, policyService } from "./policy.mjs";
 import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -44,36 +45,47 @@ async function run(spec, channel) {
   const out = path.resolve(args.values.out);
   const host = args.values["ssh-host"];
   const caseDir = host ? args.values["case-dir"] : path.resolve(args.values["case-dir"]);
+  const provider = args.values.policy ?? (process.env.PHYSGUIDE_CHAT_URL ? "chat" : "codex");
+  if (!["codex","chat"].includes(provider)) throw Error("Use --policy codex or --policy chat");
+  const service = provider === "chat" ? policyService() : undefined;
   await mkdir(path.dirname(out), { recursive: true });
   await mkdir(out);
   const log = record => appendFile(path.join(out, "gateway.jsonl"), JSON.stringify(record) + "\n");
-  const provider = args.values.policy ?? (process.env.PHYSGUIDE_CHAT_URL ? "chat" : "codex");
-  if (!["codex","chat"].includes(provider)) throw Error("Use --policy codex or --policy chat");
   if (provider === "codex") {
     const {runCodex} = await import("./codex/run.mjs");
     return runCodex({spec, channel, caseDir, host, out, stage, python: args.values.python, policyId: policy});
   }
-  if (spec.budget.policy_wall_s == null) throw Error("Use the Codex policy for an untimed measurement");
-  const deadline = Date.now() + spec.budget.policy_wall_s * 1000;
+  const deadline = spec.budget.policy_wall_s == null ? Infinity : Date.now() + spec.budget.policy_wall_s * 1000;
   const rpc = request => invokeMailbox(caseDir, request, Math.min(720, Math.max(1, (deadline - Date.now()) / 1000)), args.values.python, host);
   const calibration = await channel.bootstrapCalibration({ spec, invoke: rpc, log });
   let terminal;
   const gateway = new channel.VlaPolicyChannel({ spec, calibration, invoke: rpc, log,
     terminate: async result => { terminal = result; } });
-  const { decide } = await import("./policy.mjs");
-  const next = decide(gateway.initial, deadline);
+  const next = decide(gateway.initial, deadline, service);
   let result;
   let turn = 0;
-  while (!terminal && turn < spec.budget.assistant_turns && Date.now() < deadline) {
-    const action = await next(result);
+  let serviceError;
+  while (!terminal && turn < (spec.budget.assistant_turns ?? Infinity) && Date.now() < deadline) {
+    let action;
+    try {
+      action = await next(result);
+    } catch (error) {
+      serviceError = error;
+      terminal = { physical_goal_success: false, termination_reason:
+        Date.now() >= deadline ? "policy_wall_budget_exhausted" : "policy_service_error" };
+      break;
+    }
     if (Date.now() >= deadline) break;
     turn += 1;
     result = await gateway.gateway.call(action.name, action.arguments);
   }
   terminal ??= { physical_goal_success: false, termination_reason:
     Date.now() >= deadline ? "policy_wall_budget_exhausted" : "assistant_turn_budget_exhausted" };
-  const summary = { task, policy_id: policy, profile, assistant_turns: turn, terminal };
+  const summary = { task, policy_id: policy, profile, provider: "chat", model: service.model, assistant_turns: turn, terminal };
   await writeFile(path.join(out, "policy-result.json"), JSON.stringify(summary, null, 2) + "\n");
+  const close = await closeBudgetedEpisode(caseDir, terminal, args.values.python, host);
+  if (close) await writeFile(path.join(out, "supervisor-close.json"), JSON.stringify(close) + "\n");
+  if (serviceError) throw serviceError;
   console.log(JSON.stringify(summary, null, 2));
 }
 

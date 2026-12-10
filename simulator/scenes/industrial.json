@@ -1,0 +1,86 @@
+{
+  "task": "industrial_transfer_contact_two_actions_v2",
+  "physics_hz": 1920,
+  "validation_limits_alarm_only": true,
+  "object_size_m": [
+    0.09,
+    0.035,
+    0.08
+  ],
+  "object_origin_xy_m": [
+    0.48,
+    0.0
+  ],
+  "target_center_xy_m": [
+    0.66,
+    0.0
+  ],
+  "target_half_size_xy_m": [
+    0.058,
+    0.032
+  ],
+  "initial_ground_gap_m": 0.0002,
+  "grasp_center_height_m": 0.05,
+  "finger_object_friction": 0.8,
+  "open_joint_m": 0.026,
+  "initial_approach_duration_s": 1.75,
+  "arm_joint_speed_limit_rad_s": 1.5,
+  "arm_joint_acceleration_limit_rad_s2": 5.0,
+  "grip_normal_per_finger_n": {
+    "push": 0.625,
+    "lift": 2.0,
+    "probe": 4.5
+  },
+  "grip_seek_speed_m_s": 0.004,
+  "grip_regulation_gain_m_s_n": 0.0002,
+  "grip_regulation_speed_m_s": 0.0005,
+  "grip_settle_s": 0.5,
+  "grip_max_settle_s": 4.0,
+  "grip_stable_s": 0.25,
+  "grip_relative_tolerance": 0.1,
+  "probe_lift_m": 0.025,
+  "probe_wiggle_m": 0.005,
+  "probe_slide_m": 0.012,
+  "probe_hold_s": 0.35,
+  "lift_height_m": 0.09,
+  "transfer_duration_s": 3.0,
+  "push_stroke_allowance_m": 0.01,
+  "rest_s": 1.0,
+  "capture_hz": 5,
+  "max_control_steps": 6000,
+  "solver": {
+    "logger_level": "Error",
+    "eps_velocity": 0.0001,
+    "velocity_tol": 0.0001,
+    "tol_rate": 1e-05
+  },
+  "allowed_transport_actions": [
+    "push",
+    "lift"
+  ],
+  "selection_objective": "successful_transfer_then_prefer_push",
+  "task_domain": "Calibrated core cases in industrial-transfer-task-pairs-v2.json; nominal load union is a screening check, not a guarantee for arbitrary parameters",
+  "predictor_training_enabled": false,
+  "frequency_status": "1920 Hz matches original mass/friction integration; prior 1080 Hz transport boundary is not an automatic validation of this composition",
+  "diagnostic_initial_arm_joint_rad": [
+    0.08755689114332199,
+    0.32191023230552673,
+    -0.07702329009771347,
+    -2.457131862640381,
+    0.06801559031009674,
+    2.774092435836792,
+    0.7366476058959961
+  ],
+  "diagnostic_initial_pose_source": "Fixed unloaded robot encoder pose, original 480 Hz ready frame; shared by every frequency and cargo, no object-state input",
+  "frequency_validation_evidence": "outputs/industrial-task-pairs-v2/evaluation.json",
+  "probe_protocol_version": "legacy-aligned-probe-v1",
+  "probe_composition": [
+    "lift_oscillate",
+    "supported_reset_transition",
+    "supported_slide_reciprocate"
+  ],
+  "legacy_probe_config_not_used": true,
+  "probe_recipe_authority": "Audited original single-property action/controller snapshots; transition explicitly separate",
+  "supported_reset_endpoint_settle_s": 1.0,
+  "visual_theme": "factory-logistics-v1"
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "task": "curling_collision_delivery",
+  "engineering_status": "position_difference_velocity_feedback_pending_validation",
+  "striker_size_m": [
+    0.035,
+    0.035,
+    0.03
+  ],
+  "target_size_m": [
+    0.035,
+    0.035,
+    0.03
+  ],
+  "mass_range_kg": [
+    0.08,
+    0.26
+  ],
+  "target_mass_kg": 0.1,
+  "object_origin_xy_m": [
+    0.35,
+    0
+  ],
+  "target_initial_xy_m": [
+    0.72,
+    0.0
+  ],
+  "initial_ground_gap_m": 0.0002,
+  "table_object_friction": 0.02,
+  "finger_object_friction": 0.8,
+  "object_object_friction": 0.0,
+  "wall_object_friction": 0.1,
+  "open_joint_m": 0.026,
+  "grasp_joint_m": 0.008,
+  "initial_approach_duration_s": 2.0,
+  "probe_lift_m": 0.05,
+  "probe_motion_m": 0.01,
+  "probe_hold_s": 0.45,
+  "probe_speed_m_s": 0.1,
+  "probe_acceleration_m_s2": 0.8,
+  "target_center_xy_m": [
+    0.82,
+    0.0
+  ],
+  "target_half_size_xy_m": [
+    0.0275,
+    0.0275
+  ],
+  "lane_half_width_m": 0.16,
+  "cover_entry_x_m": 0.66,
+  "cover_end_x_m": 1.15,
+  "cover_clear_height_m": 0.06,
+  "cover_thickness_m": 0.004,
+  "stable_speed_m_s": 0.01,
+  "stable_duration_s": 1.0,
+  "max_rest_duration_s": 6.0,
+  "released_contact_max_N": 0.05,
+  "release_guard_s": 0.05,
+  "capture_hz": 30,
+  "max_control_steps": 3200,
+  "solver": {
+    "eps_velocity": 0.0001,
+    "logger_level": "Error"
+  },
+  "release_control": {
+    "max_speed_m_s": 0.48,
+    "acceleration_start_x_m": 0.35,
+    "acceleration_m_s2": 1.2,
+    "velocity_kp": 0.15,
+    "velocity_ki": 1.0,
+    "opening_start_x_m": 0.5,
+    "arm_brake_x_m": 0.635,
+    "nominal_release_center_x_m": 0.57,
+    "speed_tolerance_m_s": 0.003,
+    "settled_steps": 6,
+    "open_joint_m": 0.026,
+    "open_clearance_joint_m": 0.022,
+    "opening_speed_m_s": 0.16,
+    "timeout_s": 4.0,
+    "speed_relative_tolerance": 0.01,
+    "raw_speed_tolerance_m_s": 0.02,
+    "velocity_window_steps": 12,
+    "settled_acceleration_m_s2": 0.25,
+    "latest_opening_start_x_m": 0.56,
+    "gate_velocity_estimator": "window_mean_with_instantaneous_opening",
+    "filtered_speed_tolerance_m_s": 0.02,
+    "arm_reference_interpolation": "physics_substeps",
+    "arm_velocity_feedback_gain": 3.0,
+    "arm_velocity_correction_limit_rad_s": 0.08,
+    "arm_velocity_correction_time_constant_s": 0.01,
+    "arm_velocity_measurement": "joint_position_difference"
+  },
+  "curling": {
+    "stone_radius_m": 0.0175,
+    "stone_height_m": 0.03,
+    "house_radii_m": [
+      0.0275,
+      0.05,
+      0.0725,
+      0.095
+    ],
+    "success_ring": 1,
+    "success_rule": "whole_stone_inside",
+    "rink_x_bounds_m": [
+      0.15,
+      1.15
+    ],
+    "rink_half_width_m": 0.16,
+    "rough_start_x_m": 0.64,
+    "smooth_friction": 0.0,
+    "rough_friction": 0.02,
+    "body_rigidity_Pa": 100000000.0
+  },
+  "launch_grasp_joint_m": 0.0135,
+  "grasp_center_height_m": 0.025,
+  "stone_pair_collision": {
+    "model": "rigid_disk_normal_impulse",
+    "restitution_coefficient": 0.2,
+    "tangential_friction_coefficient": 0.0,
+    "collision_radius_m": 0.0175,
+    "activation_gap_m": 1e-06,
+    "maximum_events": 4
+  }
+}
