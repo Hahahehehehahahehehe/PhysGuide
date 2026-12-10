@@ -12,6 +12,7 @@ export async function closeBudgetedEpisode(caseDir, terminal, python, host) {
     assistant_turn_guard_exhausted: "Agent_decision_budget_exhausted",
     assistant_turn_budget_exhausted: "Agent_decision_budget_exhausted",
     policy_service_error: "policy_service_error",
+    native_rejection_unresolved: "native_rejection_unresolved",
     policy_wall_budget_exhausted: "Agent_wall_budget_exhausted",
   };
   if (terminal.terminated || terminal.physical_goal_success || !Object.hasOwn(reasons, terminal.termination_reason)) return;
