@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import subprocess
@@ -90,6 +91,25 @@ def build_planner(jobs):
     return checksums
 
 
+def planner_configs():
+    # cuRobo supplies both the fused and the PyTorch implementation of L-BFGS.
+    # The fused step raises CUDA 715 on this Hopper / CUDA 11.8 combination.
+    out = OUT / "planner-configs"
+    out.mkdir()
+    hashes = {}
+    for file in sorted((PLANNER / "src/curobo/content/configs/task").glob("*.yml")):
+        text = file.read_text(encoding="utf-8")
+        changed, count = re.subn(r"(?im)^([ \t]*use_cuda_kernel:[ \t]*)true([ \t]*)$",
+                                 r"\g<1>False\2", text)
+        if count:
+            dest = out / file.name
+            dest.write_text(changed, encoding="utf-8")
+            hashes[file.name] = sha(dest)
+    if len(hashes) != 6:
+        raise ValueError("Unexpected cuRobo optimization configs in the pinned image")
+    return hashes
+
+
 def build(jobs, lock):
     prepare(lock)
     specs = json.loads((SOURCE / "build/compile_commands.json").read_bytes())
@@ -110,7 +130,7 @@ def build(jobs, lock):
     receipt = {"architecture": "sm_90", "library_sha256": sha(library),
                "original_backend_sha256": lock["original_backend_sha256"],
                "source_lock_sha256": sha(HERE / "source-lock.json"),
-               "planner_modules": build_planner(jobs)}
+               "planner_modules": build_planner(jobs), "planner_configs": planner_configs()}
     (OUT / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 
 

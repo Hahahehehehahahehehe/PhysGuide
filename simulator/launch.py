@@ -182,6 +182,16 @@ def main():
             if digest(path) != checksum:
                 cli.error(f"Hopper planner module differs from its build receipt: {name}")
             command[2:2] = ["--volume", f"{path}:/opt/curobo/src/curobo/curobolib/{name}:ro"]
+        configs = backend["planner_configs"]
+        expected_configs = {"gradient_ik", "gradient_ik_autotune", "gradient_mpc", "gradient_trajopt",
+                            "finetune_trajopt", "finetune_trajopt_slow"}
+        if set(configs) != {name + ".yml" for name in expected_configs}:
+            cli.error("Hopper backend receipt must identify the cuRobo optimizer settings")
+        for name, checksum in configs.items():
+            path = folder / "planner-configs" / name
+            if digest(path) != checksum:
+                cli.error(f"Hopper planner configuration differs from its receipt: {name}")
+            command[2:2] = ["--volume", f"{path}:/opt/curobo/src/curobo/content/configs/task/{name}:ro"]
     if args.checkpoint:
         checkpoint = args.checkpoint.resolve(strict=True)
         manifest = BASE.parent / "benchmarks/physvarbench/checkpoints.json"

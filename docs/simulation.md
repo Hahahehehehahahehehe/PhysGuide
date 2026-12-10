@@ -45,6 +45,8 @@ python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --
 python simulator/launch.py run com --assets fixtures/com --sm90-backend builds/solver-sm90 --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/h200-com --gpu 0
 ```
 
+The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run.
+
 For a fresh run, the launcher initializes the case file and records the current host UID and GPU in `execution-host.json`. It verifies the original host adapter and handoff manifest before generating the manifest for the new run. The archived host binding and the new binding appear separately in the output. `--offline` selects an isolated container network when the required scene materials are cached locally.
 
 For an offline numerical check, replay the bundled evaluator-only balance trace. Its 1,028 steps use the measured beam pose, rotation, local center of mass, velocities and contact forces. These quantities are consumed by the scorer outside the policy channel.
