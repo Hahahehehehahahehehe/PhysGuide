@@ -24,6 +24,43 @@
     "oracle-geometry"
   ],
   "case_id": "ale61-payload-001-4509a7b6",
+  "case_parameters": {
+    "controller_source_id": "8d5f9b6a1579c51e330fe3727254a218c1507834210eadc3e0538139fe2c595c",
+    "evaluation_split": "test",
+    "execution_native_code_id": "7072de441371e835ccbd69ba44016aec1ddfe143ae6774bdbd5e6cbce28f3d28",
+    "formal_GT_benchmark": false,
+    "formal_agent_evaluation": true,
+    "formal_evaluation": true,
+    "frozen_executor_hashes": {
+      "agent_harness/v3_backend.py": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+      "agent_harness/v3_config.py": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+      "agent_harness/v3_force.py": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+      "agent_harness/v3_native_gripper.py": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+      "reports/controller-consistency-20261031/unified-executor-v3-candidate-03.json": "ee12cf5556dbce4cc6e07592b00ca822aa3de981171aaa91fc491619f6ca66f3"
+    },
+    "group_id": "payload-v001",
+    "id": "ale61-payload-001-4509a7b6",
+    "parameters": {
+      "center_of_mass_offset_x": 0.005947306,
+      "mass_kg": 0.243873684
+    },
+    "physical_design": {},
+    "policy_id": "b7f8b91b4162a58d78a7c83f4b4d32f2ab41b677724e01d025c75f7eea18a789",
+    "repeat": 1,
+    "required_motion_runtime_hashes": {
+      "agent_harness/v2_planner.py": "801d80f5ccafc9c768935030fae10b6894ab59ae5236c964ad4a72024fb326c9",
+      "agent_harness/v2_runtime.py": "69411baa81f78a30dc705d72480af36343538eea5e9e9022cf02fdb66909c8ff",
+      "agent_harness/v3_runtime.py": "eaffdfeee1b1a7870365d89db41d29101aa4df1138bffed1c82cfb17dc639918",
+      "harness_v3/native_motion.py": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909"
+    },
+    "seed": 564549172,
+    "split": "engineering",
+    "task": "payload",
+    "worker_parameters": {
+      "com_x": 0.005947306,
+      "mass_kg": 0.243873684
+    }
+  },
   "docker_limits": [
     "--network=none",
     "--ipc=private",
@@ -61,6 +98,7 @@
     "UNIVTAC_ENABLE_CAMERAS": "1",
     "UNIVTAC_LIFT_CAN_FIXEDCAM": "0"
   },
+  "handoff_manifest_sha256": "2d51429f9dace4dfa804f0c1227f60ca54c856c9276450e56bbdd75333e20657",
   "image": "sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09",
   "input_mounts": {
     "/assets": "asset-root",
@@ -83,6 +121,7 @@
     "/youngs-shared-source": "optics"
   },
   "native_code_id": "7072de441371e835ccbd69ba44016aec1ddfe143ae6774bdbd5e6cbce28f3d28",
+  "original_case_sha256": "92f718d313a46eba0e0dc7aaf83470c9526022e12f439626bb04bc4fb4d24dc0",
   "original_command_source_sha256": "64d9af1853e4ed525b18ccb7c5f25094e56e691cabaaf1c6407c61fa4cb68241",
   "output_mounts": {
     "/harness-output": ".",

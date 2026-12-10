@@ -77,6 +77,22 @@ def check_inputs(profile, assets):
         contract = json.loads((assets / mounts["/live-contract.json"]).read_bytes())
         if contract["task"] != profile["task"] or contract["case_id"] != profile["case_id"]:
             raise ValueError("Native contract identifies a different fixture")
+    if "handoff_manifest_sha256" in profile:
+        prepare_handoff(profile, assets)
+
+
+def prepare_handoff(profile, assets):
+    original = assets / profile["input_mounts"]["/harness-code"] / "full-probe-handoff-manifest.json"
+    if digest(original) != profile["handoff_manifest_sha256"]:
+        raise ValueError("Unexpected source manifest for the probe-to-action handoff")
+    manifest = json.loads(original.read_bytes())
+    name = "agent_harness/gt_worker.py"
+    if manifest["probe_files"][name] != digest(original.parent / name):
+        raise ValueError("The archived host adapter differs from its handoff manifest")
+    # The probe worker runs the new host adapter. The archived main-runtime copy
+    # and its independently checked hash stay paired in the original main_files list.
+    manifest["probe_files"][name] = digest(BASE / "native/common" / name)
+    return manifest
 
 
 def docker_command(profile, assets, out, gpu, cpu_list, uid):
@@ -106,6 +122,8 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid):
         worker = BASE / "native/common/agent_harness/gt_worker.py"
         result.extend(["--volume", f"{worker}:/harness-code/agent_harness/gt_worker.py:ro"])
         result.extend(["--volume", f"{out / 'execution-host.json'}:/physguide-execution.json:ro"])
+        if "handoff_manifest_sha256" in profile:
+            result.extend(["--volume", f"{out / 'handoff-manifest.json'}:/harness-code/full-probe-handoff-manifest.json:ro"])
     result.extend([IMAGE_CONFIGS[profile["image"]], *profile["arguments"]])
     return result
 
@@ -118,8 +136,11 @@ def main():
         "--assets", type=Path, required=True, help="this particular fixture's input directory"
     )
     cli.add_argument("--out", type=Path, required=True, help="a fresh native output directory")
+    cli.add_argument("--checkpoint", type=Path, help="mount the PhysVarBench closed-loop predictor from Hugging Face")
+    cli.add_argument("--sm90-backend", type=Path, help="output directory from cuda/build.py for a Hopper GPU")
     cli.add_argument("--gpu", type=int, default=0)
     cli.add_argument("--cpus", help="comma-separated available CPU numbers")
+    cli.add_argument("--offline", action="store_true", help="disable the container network for cached assets")
     cli.add_argument("--uid", type=int, default=os.getuid() if hasattr(os, "getuid") else 0)
     args = cli.parse_args()
     if args.gpu < 0 or args.uid < 0:
@@ -138,6 +159,28 @@ def main():
     profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
     assets, out = args.assets.resolve(), args.out.resolve()
     command = docker_command(profile, assets, out, args.gpu, cpus, args.uid)
+    checkpoint_sha = None
+    backend = None
+    if args.sm90_backend:
+        folder = args.sm90_backend.resolve(strict=True)
+        backend = json.loads((folder / "build.json").read_bytes())
+        library = "libuipc_backend_cuda.so"
+        original = assets / profile["input_mounts"]["/phase-native/bin"] / library
+        if (backend["architecture"] != "sm_90"
+            or backend["source_lock_sha256"] != digest(BASE / "cuda/source-lock.json")
+            or backend["original_backend_sha256"] != digest(original)
+            or backend["library_sha256"] != digest(folder / library)):
+            cli.error("Hopper backend receipt does not match the library, source lock and recorded fixture")
+        command[2:2] = ["--volume", f"{folder / library}:/phase-native/bin/{library}:ro"]
+    if args.checkpoint:
+        checkpoint = args.checkpoint.resolve(strict=True)
+        manifest = BASE.parent / "benchmarks/physvarbench/checkpoints.json"
+        checkpoint_sha = digest(checkpoint)
+        if checkpoint_sha != json.loads(manifest.read_bytes())["closed_loop_evaluation"]["checkpoint_sha256"]:
+            cli.error("--checkpoint must be the released closed-loop predictor")
+        command[2:2] = ["--volume", f"{checkpoint}:/predictor/seed-20261028/best-checkpoint.pt:ro"]
+    if args.offline and "--network=none" not in command:
+        command.insert(2, "--network=none")
     if args.mode == "plan":
         print(shlex.join(command))
         return
@@ -154,15 +197,28 @@ def main():
     if args.uid != os.getuid():
         cli.error("--uid must match the user launching the simulation")
     out.mkdir(parents=True, exist_ok=False)
+    if "handoff_manifest_sha256" in profile:
+        (out / "handoff-manifest.json").write_text(
+            json.dumps(prepare_handoff(profile, assets), indent=2) + "\n", encoding="utf-8"
+        )
     (out / "execution-host.json").write_text(json.dumps({
         "case_id": profile["case_id"], "task": profile["task"], "host_uid": args.uid,
-        "host_gpu": args.gpu, "source": "physguide-reproduction"
+        "host_gpu": args.gpu, "source": "physguide-reproduction",
+        "original_handoff_sha256": profile.get("handoff_manifest_sha256"),
+        "mounted_checkpoint_sha256": checkpoint_sha,
+        "native_backend_build": backend,
     }, indent=2) + "\n", encoding="utf-8")
     for relative in set(profile["output_mounts"].values()) - {"."}:
         (out / relative).mkdir()
+    case = profile["case_parameters"]
+    if case["id"] != profile["case_id"] or case["task"] != profile["task"]:
+        raise ValueError("Evaluation case and launch profile disagree")
     if profile["task"] == "youngs":
-        seed = profile["integration_case"]
-        (out / "integration-case.json").write_text(json.dumps(seed, indent=2) + "\n", encoding="utf-8")
+        case_file = out / "integration-case.json"
+    else:
+        case_file = out / "case/case.json"
+        case_file.parent.mkdir(exist_ok=True)
+    case_file.write_text(json.dumps(case, indent=2) + "\n", encoding="utf-8")
     subprocess.run(command, check=True)
 
 

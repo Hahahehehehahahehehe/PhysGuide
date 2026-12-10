@@ -22,6 +22,43 @@
     "0.191110756"
   ],
   "case_id": "ale61-industrial-001-af5735fd",
+  "case_parameters": {
+    "controller_source_id": "05d5f71c35c8bea11ca24d206d86adc8f57931d0773f815ead5050c4b2656986",
+    "evaluation_split": "test",
+    "execution_native_code_id": "0682375164b7eda4f92324f0896443a2ec908754261633624569d4ec66e5e012",
+    "formal_GT_benchmark": false,
+    "formal_agent_evaluation": true,
+    "formal_evaluation": true,
+    "frozen_executor_hashes": {
+      "agent_harness/v3_backend.py": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+      "agent_harness/v3_config.py": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+      "agent_harness/v3_force.py": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+      "agent_harness/v3_native_gripper.py": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+      "reports/controller-consistency-20261031/unified-executor-v3-candidate-03.json": "ee12cf5556dbce4cc6e07592b00ca822aa3de981171aaa91fc491619f6ca66f3"
+    },
+    "group_id": "industrial-v023",
+    "id": "ale61-industrial-001-af5735fd",
+    "parameters": {
+      "mass_kg": 0.170479005,
+      "track_friction": 0.191110756
+    },
+    "physical_design": {},
+    "policy_id": "6c1e938c1709decad7c82a372c27b2a64ab8baaf0c84df887174221072ffc330",
+    "repeat": 1,
+    "required_motion_runtime_hashes": {
+      "agent_harness/v2_planner.py": "801d80f5ccafc9c768935030fae10b6894ab59ae5236c964ad4a72024fb326c9",
+      "agent_harness/v2_runtime.py": "69411baa81f78a30dc705d72480af36343538eea5e9e9022cf02fdb66909c8ff",
+      "agent_harness/v3_runtime.py": "eaffdfeee1b1a7870365d89db41d29101aa4df1138bffed1c82cfb17dc639918",
+      "harness_v3/native_motion.py": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909"
+    },
+    "seed": 1389057283,
+    "split": "engineering",
+    "task": "industrial",
+    "worker_parameters": {
+      "friction": 0.191110756,
+      "mass_kg": 0.170479005
+    }
+  },
   "docker_limits": [
     "--network=none",
     "--ipc=private",
@@ -59,6 +96,7 @@
     "UNIVTAC_ENABLE_CAMERAS": "1",
     "UNIVTAC_LIFT_CAN_FIXEDCAM": "0"
   },
+  "handoff_manifest_sha256": "f7ebd2f4cbe855c4c29054310b52878dbd2cdfe220fd99cccba5e693c325875e",
   "image": "sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09",
   "input_mounts": {
     "/assets": "asset-root",
@@ -81,6 +119,7 @@
     "/youngs-shared-source": "optics"
   },
   "native_code_id": "0682375164b7eda4f92324f0896443a2ec908754261633624569d4ec66e5e012",
+  "original_case_sha256": "520d34aa8ffc5ae08ef688338b7179b60e726ea19353d04c844ad093688e5d56",
   "original_command_source_sha256": "a927af3bab769208770da6bea0df97ccd6193691a4793e6099fb9f5bb6d7d9f1",
   "output_mounts": {
     "/harness-output": ".",

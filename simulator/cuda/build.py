@@ -1,0 +1,127 @@
+"""Build the PhysGuide tactile solver for Hopper inside the recorded Linux image."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+
+
+HERE = Path(__file__).resolve().parent
+SOURCE = Path("/workspace/UniVTAC/third_party/TacEx/source/tacex_uipc/libuipc")
+OUT = Path("/port")
+CUDA = Path("/usr/local/cuda-12.8")
+IMAGE = "sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff"
+LIBRARY = "libuipc_backend_cuda.so"
+
+
+def sha(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def prepare(lock):
+    if sha(SOURCE / "build/compile_commands.json") != lock["compilation_database_sha256"]:
+        raise ValueError("The libuipc compilation database differs from the reference build")
+    tree = OUT / "patches"
+    tree.mkdir()
+    (tree / "include").mkdir()
+    for name, entry in lock["files"].items():
+        if "source" in entry:
+            src = SOURCE / name
+            if sha(src) != entry["source"]:
+                raise ValueError(f"Unexpected libuipc source: {name}")
+            (tree / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, tree / name)
+    subprocess.run(["patch", "--batch", "--fuzz=0", "-p1", "-i", str(HERE / "physguide.patch")],
+                   cwd=tree, check=True, stdout=subprocess.DEVNULL)
+    for name, entry in lock["files"].items():
+        if sha(tree / name) != entry["patched"]:
+            raise ValueError(f"Reconstructed source differs from the recorded patch: {name}")
+
+
+def compile_unit(spec):
+    source = Path(spec["file"])
+    patched = OUT / "patches" / source.relative_to(SOURCE)
+    obj = OUT / "objects" / spec["output"]
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    args = shlex.split(spec["command"])
+    args[args.index("-arch=native")] = "-arch=sm_90"
+    args.insert(1, "-I" + str(OUT / "patches/include"))
+    args[args.index(str(source))] = str(patched if patched.is_file() else source)
+    args[args.index("-o") + 1] = str(obj)
+    subprocess.run(args, cwd=SOURCE / "build", check=True)
+    return spec["output"], str(obj)
+
+
+def link(target, output, objects):
+    cmds = subprocess.check_output(["ninja", "-t", "commands", target], cwd=SOURCE / "build", text=True)
+    matches = [part for line in cmds.splitlines() for part in line.split(" && ")
+               if " -o " + target + " " in part or part.endswith(" -o " + target)]
+    if len(matches) != 1:
+        raise ValueError(f"Cannot identify original link command for {target}")
+    args = [objects.get(a, "-arch=sm_90" if a == "-arch=native" else a) for a in shlex.split(matches[0])]
+    args[args.index("-o") + 1] = str(output)
+    subprocess.run(args, cwd=SOURCE / "build", check=True)
+
+
+def build(jobs, lock):
+    prepare(lock)
+    specs = json.loads((SOURCE / "build/compile_commands.json").read_bytes())
+    units = [s for s in specs if "/src/backends/cuda/" in s["file"] and s["file"].endswith(".cu")]
+    if len(units) != 141:
+        raise ValueError("Unexpected set of CUDA compilation units")
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        objects = dict(pool.map(compile_unit, units))
+    device = "CMakeFiles/cuda.dir/cmake_device_link.o"
+    obj = OUT / "device-link.o"
+    link(device, obj, objects)
+    objects[device] = objects["src/backends/cuda/" + device] = str(obj)
+    library = OUT / LIBRARY
+    link("Release/bin/" + LIBRARY, library, objects)
+    elf = subprocess.check_output([CUDA / "bin/cuobjdump", "-lelf", library], text=True)
+    if ".sm_90.cubin" not in elf:
+        raise ValueError("Built library has no Hopper kernel image")
+    receipt = {"architecture": "sm_90", "library_sha256": sha(library),
+               "original_backend_sha256": lock["original_backend_sha256"],
+               "source_lock_sha256": sha(HERE / "source-lock.json")}
+    (OUT / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--assets", type=Path, help="native fixture directory")
+    cli.add_argument("--out", type=Path, help="new build directory")
+    cli.add_argument("--jobs", type=int, default=4)
+    cli.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
+    args = cli.parse_args()
+    if args.jobs < 1:
+        cli.error("--jobs must be positive")
+    lock = json.loads((HERE / "source-lock.json").read_bytes())
+    if args.inside:
+        build(args.jobs, lock)
+        return
+    if not args.assets or not args.out:
+        cli.error("supply --assets and --out")
+    assets = args.assets.resolve(strict=True)
+    if sha(assets / "native-bin" / LIBRARY) != lock["original_backend_sha256"]:
+        cli.error("this fixture uses a different solver revision")
+    source = (assets / "third-party/TacEx/source/tacex_uipc/libuipc").resolve(strict=True)
+    toolkit = (assets / "cuda-12.8").resolve(strict=True)
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    cmd = ["docker", "run", "--rm", "--network=none", "--cpus", str(args.jobs),
+           "-v", f"{source}:{SOURCE}:ro", "-v", f"{toolkit}:{CUDA}:ro",
+           "-v", f"{HERE}:/recipe:ro", "-v", f"{out}:{OUT}",
+           "--entrypoint", "/isaac-sim/python.sh", IMAGE, "/recipe/build.py", "--inside", "--jobs", str(args.jobs)]
+    subprocess.run(cmd, check=True)
+
+
+if __name__ == "__main__":
+    main()

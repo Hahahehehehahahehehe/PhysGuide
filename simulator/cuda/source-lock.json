@@ -1,0 +1,88 @@
+{
+  "arch": "sm_90",
+  "original_backend_sha256": "391beb8d7a49a476344d532de7c1424c6257c85ec9c0220d9a249531015270ef",
+  "compilation_database_sha256": "7e52233c73163c35573eb6a69f3d73243e5e9b90b99523a22ffbc3d387347337",
+  "files": {
+    "src/backends/cuda/affine_body/abd_linear_subsystem.cu": {
+      "source": "d7da5ef4d26abb387b7232f41857d303f5dedf971ab1d3ab7f9afb7482072965",
+      "patched": "557b1117cf97d6e9b739d83819fef56352aeb483a1bed1bc77aa10cef69703f7"
+    },
+    "src/backends/cuda/affine_body/abd_tolerance_checker.cu": {
+      "source": "5988ae5dfb9319cf41a750d36a07d8dc9a5a72855efc588fe6207491fd09f3bb",
+      "patched": "6c2503d8841aab11ad35ac12e84c116737fb7f03c6c45922d346c3392e08c9cb"
+    },
+    "src/backends/cuda/affine_body/affine_body_animator.cu": {
+      "source": "d7fb41ee445a7faf1a2ec30ec7f7834c0bcb64a9188b48c2686158104081b0f7",
+      "patched": "3c41c8acf04792700afc37bb39c11fcdf9ef23c1bbe53042231632c5ee527f0d"
+    },
+    "src/backends/cuda/affine_body/inter_affine_body_animator.cu": {
+      "source": "1503b5619d7a79e15f4101e691480d88aeff59af26d41738b10908e9d34d2efa",
+      "patched": "7f807ade4cd447b08f6f24d9034edb22bf5f1b88168ef777ed9349d2f77d30e9"
+    },
+    "src/backends/cuda/affine_body/inter_affine_body_constitution_manager.cu": {
+      "source": "8513009a6974e9381baf2b71440cd2f77d536f9e35f1f0d139efd2600321de74",
+      "patched": "53be581d20a09d85a18f657596eb5c5dea45bb8c6e45402a8d57d3fd30f0498b"
+    },
+    "src/backends/cuda/contact_system/global_contact_manager.cu": {
+      "source": "11dc184ab683bdde9cbcb982126b542ba7d53fb491e860e76c29515fa9ce799f",
+      "patched": "c95c66adf96485cb14c025abc68530bbfab3cb46e2ff8232ad6b8f2fdef87dc9"
+    },
+    "src/backends/cuda/contact_system/inter_primitive_constitution_manager.cu": {
+      "source": "ef1f081a0d9efbf173280c69241522b4c2452d6f97932be95c3fcc6ca44ffea7",
+      "patched": "3ebeef2f1494459157d172c430d63d6ba6e3dc651d4d0129066465fd34a83b64"
+    },
+    "src/backends/cuda/contact_system/simplex_frictional_contact.cu": {
+      "source": "4e1369984e8a3930ed33ae9cebca25a5a00c9a793470a3fc9885d0d4d85015cb",
+      "patched": "b606de0f615c3fe355854d44f11a236861e2ffc43bdb6f9d7e4e411515d0425a"
+    },
+    "src/backends/cuda/contact_system/simplex_normal_contact.cu": {
+      "source": "c8520f60f1981df2ae6057b1b4eb3a7fccd353c13b3a76f7e550cdba1babcfdd",
+      "patched": "6bca8875110c3aa6a7d0fb9bc167b9336bc57dc2ad7263f4b733fec032a24516"
+    },
+    "src/backends/cuda/contact_system/vertex_half_plane_frictional_contact.cu": {
+      "source": "583ef6f626280e51f1057223b62e116350bf6ef811184529b8e29c0674a6ab7d",
+      "patched": "513101c3c4fa3ed869ec5cb9789740dcbaaf84d2febee4e3f36b93b8203e578d"
+    },
+    "src/backends/cuda/contact_system/vertex_half_plane_normal_contact.cu": {
+      "source": "ddf649f2f7f765950cfb6f3b84a4d200a0a75519431d93d445285ae01c40558f",
+      "patched": "24c7ca92d3d0d0d648f8037fcecb0633b0445cfddd4c6e1048b8bcc4295530f8"
+    },
+    "src/backends/cuda/engine/sim_engine_do_advance.cu": {
+      "source": "14a925ddf53da736ce7e49979526051d39ef2849fbfda59409541f675a8959d8",
+      "patched": "97086481ce4b9e7dbcb57ea2a4cfb6843fbd4809a58e59e9fdd3023d5377dd94"
+    },
+    "src/backends/cuda/finite_element/fem_linear_subsystem.cu": {
+      "source": "df53ea605ad30ba071c447f4b0c3353a7e6e84ce7769064326d3503d89a14350",
+      "patched": "d7517611c896226947610fcb0b04bb7baf4c5efe6e13dd6443148a44518b65a1"
+    },
+    "src/backends/cuda/finite_element/finite_element_diff_dof_reporter.cu": {
+      "source": "07ebf311d7fed07909dd869e3fb439abfe24c30829a7cc084f3bc85ceeb903b0",
+      "patched": "3966a52a6783af10c20f57886f0adecdca088f7b29f6db55037ed994a7ffd69a"
+    },
+    "src/backends/cuda/finite_element/finite_element_diff_parm_reporter.cu": {
+      "source": "6e9ee4873a334ccc5515aaa2b9f7ca8af80585f0a9b7d88cd43d3618a44376fe",
+      "patched": "50a0eecc39820a0604d8f0e5ac8097c5d012f46949afaa48ff3484c412f25d58"
+    },
+    "src/backends/cuda/line_search/line_searcher.cu": {
+      "source": "c5e5833f23d106fe73bd019f3d12d2526de93231c07d47260e3819fdc4166ea2",
+      "patched": "639a33c82f9b72cce83c7e0871097447c54706106b362abd0a979ea4d70aa3b5"
+    },
+    "src/backends/cuda/newton_tolerance/max_translation_checker.cu": {
+      "source": "427521976d6cfb7142d57e1a15063db65dec768f8e18e5a215ccccce64734c6d",
+      "patched": "dc7117ca875e7fb711f047e3a585cfcf90f6597e19f81188bdf80cf05261ff74"
+    },
+    "src/backends/cuda/time_integrator/time_integrator_manager.cu": {
+      "source": "fbc89426a91467a00d4a53a8e919b7f668b2226de354aa3290e4451da86bc1aa",
+      "patched": "ffdb988f70c373e465e73b1dedc50cd097006137b48d0fc15358a6443965cb3b"
+    },
+    "include/joint8_phase_clock.h": {
+      "patched": "804630f2558c1315a09377a082c76c11669db39f2025fae8d0fab546ba7bf6cc"
+    },
+    "include/joint8_numerics.h": {
+      "patched": "492e093487dabb21bf4e9573dd962b4af240a1d968ba091a02a1a140d46bbafe"
+    },
+    "include/joint8_warm_translation.h": {
+      "patched": "bea9602e60b54dc4146f13f2d157f4b51f980ab586cd4678c955f4866a5bcb18"
+    }
+  }
+}

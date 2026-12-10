@@ -22,7 +22,7 @@ On Linux with Docker and an NVIDIA GPU, install or load the required image and p
 
 ```sh
 python simulator/launch.py check com --assets fixtures/com --out runs/native-com
-python simulator/launch.py run com --assets fixtures/com --out runs/native-com --gpu 0
+python simulator/launch.py run com --assets fixtures/com --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
 ```
 
 After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal. The paper used one ephemeral Codex app-server thread per physical episode, with `gpt-6.1-sol` and medium reasoning effort. Use Node.js 24, install the pinned dependencies, and sign in on the policy host with an account that can run that model. The robot tools supply RGB and tactile images and submit actions to the simulator. The native scorer determines success.
@@ -38,7 +38,14 @@ The policy writes `policy-result.json` and `gateway.jsonl`. Native requests carr
 
 If the simulator runs on another Linux host, pass `--ssh-host` with its SSH alias, `--case-dir` with the absolute remote case directory, and `--python python3`. The Codex session and its login stay on the policy host. A Chat Completions adapter is also available with `--policy chat`, `PHYSGUIDE_CHAT_URL`, `PHYSGUIDE_MODEL`, and an optional `PHYSGUIDE_API_KEY`.
 
-The recorded GPU was an RTX 4090. The archived CUDA backend contains an `sm_89` binary. On an H200 (compute capability 9.0, driver 560.35.05), the tactile simulation exited during CUDA initialization with `cudaErrorUnsupportedPtxVersion`. Use the archived hardware profile for native replay. The offline property predictors run on H200. The non-Youngs launch fixtures also contain historical host UID and device bindings. A successful file or image check verifies dependencies only.
+The recorded GPU was an RTX 4090. Its native solver failed during tactile initialization on our H200 with driver 560.35.05. For the beam-balancing fixture, build the same solver sources for Hopper before launching the worker. The build checks the project’s solver patches against their original digests and records the digest of the new library. It requires the fixture’s original libuipc source, cached build dependencies and CUDA 12.8 toolkit.
+
+```sh
+python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8
+python simulator/launch.py run com --assets fixtures/com --sm90-backend builds/solver-sm90 --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/h200-com --gpu 0
+```
+
+For a fresh run, the launcher initializes the case file and records the current host UID and GPU in `execution-host.json`. It verifies the original host adapter and handoff manifest before generating the manifest for the new run. The archived host binding and the new binding appear separately in the output. `--offline` selects an isolated container network when the required scene materials are cached locally.
 
 For an offline numerical check, replay the bundled evaluator-only balance trace. Its 1,028 steps use the measured beam pose, rotation, local center of mass, velocities and contact forces. These quantities are consumed by the scorer outside the policy channel.
 

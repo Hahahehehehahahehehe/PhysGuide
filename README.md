@@ -128,6 +128,12 @@ python -m physguide.verify --root datasets/PhysVarBench --checkpoint datasets/Ph
 
 The standalone predictor estimates a track friction coefficient of **0.02990817** on the bundled example. The closed-loop predictor uses two within-modality attention layers followed by two cross-modality layers. Its digest is recorded in 799 of the 800 evaluation episodes. The reference values for this checkpoint were computed with the archived implementation. Add `--device cuda` for GPU inference. [Weights on Hugging Face](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [H200 dependencies](requirements/h200.txt)
 
+With the full probe dataset, compute normalized mean absolute error and accuracy within 2% of each property's domain width on all 600 validation episodes. The evaluator averages repeats within a configuration, then configurations, properties and tasks as in Table 1.
+
+```sh
+python benchmarks/physvarbench/evaluate_estimator.py --root datasets/PhysVarBench --checkpoint datasets/PhysVarBench/weights/physguide.pt --device cuda
+```
+
 **Training and validation.** With the full probe dataset, train the estimator using the torchvision ResNet-18 ImageNet initialization. The trainer fits calibration statistics on the training split, takes one example from each task per update, and writes the best checkpoint to the run directory. [ResNet-18 weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 
 ```sh

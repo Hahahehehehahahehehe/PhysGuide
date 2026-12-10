@@ -17,6 +17,43 @@
     "0.012920842"
   ],
   "case_id": "ale61-inhand-001-51d8958d",
+  "case_parameters": {
+    "controller_source_id": "3e5398f66e6c8057c8f377bde68e27d47c5754ca8aa7faaaa99e49b7939a4918",
+    "evaluation_split": "test",
+    "execution_native_code_id": "0bce71c09f4ae371e76456d07b2e234ac5890bd2a43855fa9ee6d0fcf41b2862",
+    "formal_GT_benchmark": false,
+    "formal_agent_evaluation": true,
+    "formal_evaluation": true,
+    "frozen_executor_hashes": {
+      "agent_harness/v3_backend.py": "2ee41b124914b805386464948085cdb7cfb8b7bb32f683376f0540025843c5c5",
+      "agent_harness/v3_config.py": "846633bd03fd2a8a60c367105cea32b3c522c48b41654a746632063df1ef732d",
+      "agent_harness/v3_force.py": "7f321a766b12d94d9605445ffa606b8e54f84c942293bb665b053da63ec367b7",
+      "agent_harness/v3_native_gripper.py": "231c3a67d5f56b97790c3ff8caca695bde10995f50580c793133a6abaa6c0502",
+      "reports/controller-consistency-20261031/unified-executor-v3-candidate-03.json": "ee12cf5556dbce4cc6e07592b00ca822aa3de981171aaa91fc491619f6ca66f3"
+    },
+    "group_id": "inhand-v009",
+    "id": "ale61-inhand-001-51d8958d",
+    "parameters": {
+      "center_of_mass_offset_x": 0.012920842,
+      "finger_object_friction": 0.310402544
+    },
+    "physical_design": {},
+    "policy_id": "516329121c9ad55016425f5b1f6a5557576b9e045b54f9e2b03ebdfe107c2286",
+    "repeat": 1,
+    "required_motion_runtime_hashes": {
+      "agent_harness/v2_planner.py": "801d80f5ccafc9c768935030fae10b6894ab59ae5236c964ad4a72024fb326c9",
+      "agent_harness/v2_runtime.py": "69411baa81f78a30dc705d72480af36343538eea5e9e9022cf02fdb66909c8ff",
+      "agent_harness/v3_runtime.py": "eaffdfeee1b1a7870365d89db41d29101aa4df1138bffed1c82cfb17dc639918",
+      "harness_v3/native_motion.py": "ae4d2985e3ccc2ac67c0b54a002588683ddfd160aaae4418d1d9aee44461c909"
+    },
+    "seed": 52667699,
+    "split": "engineering",
+    "task": "inhand",
+    "worker_parameters": {
+      "com_x": 0.012920842,
+      "friction": 0.310402544
+    }
+  },
   "docker_limits": [
     "--network=none",
     "--ipc=private",
@@ -54,6 +91,7 @@
     "UNIVTAC_ENABLE_CAMERAS": "1",
     "UNIVTAC_LIFT_CAN_FIXEDCAM": "0"
   },
+  "handoff_manifest_sha256": "27d408837cccc52cea802b1a70d9e521ab6446470188468833ac98d42534db5f",
   "image": "sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09",
   "input_mounts": {
     "/assets": "asset-root",
@@ -76,6 +114,7 @@
     "/youngs-shared-source": "optics"
   },
   "native_code_id": "0bce71c09f4ae371e76456d07b2e234ac5890bd2a43855fa9ee6d0fcf41b2862",
+  "original_case_sha256": "9a868000b23715e40c8c8afed19e2cdcc26345ade3bb3c6643ca96aefa98cb6b",
   "original_command_source_sha256": "2c528c082706897a816241ec0003b6c00a3beaf28e3ef5908bcabbb0ae93249e",
   "output_mounts": {
     "/harness-output": ".",

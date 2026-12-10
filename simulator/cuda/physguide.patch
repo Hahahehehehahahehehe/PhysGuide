@@ -1,0 +1,473 @@
+--- a/src/backends/cuda/affine_body/abd_linear_subsystem.cu
++++ b/src/backends/cuda/affine_body/abd_linear_subsystem.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <affine_body/abd_linear_subsystem.h>
+ #include <sim_engine.h>
+ #include <kernel_cout.h>
+@@ -19,6 +20,10 @@
+     m_impl.affine_body_dynamics        = require<AffineBodyDynamics>();
+     m_impl.affine_body_vertex_reporter = require<AffineBodyVertexReporter>();
+     m_impl.dt = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("abd_linear_subsystem",m_impl.dt);
++    });
+ 
+     auto contact = find<ABDContactReceiver>();
+     if(contact)
+--- a/src/backends/cuda/affine_body/abd_tolerance_checker.cu
++++ b/src/backends/cuda/affine_body/abd_tolerance_checker.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <newton_tolerance/newton_tolerance_checker.h>
+ #include <affine_body/affine_body_dynamics.h>
+ 
+@@ -21,6 +22,12 @@
+         Float dt             = config["dt"].get<Float>();
+         Float transrate_tol  = config["newton"]["transrate_tol"].get<Float>();
+         abs_tol              = transrate_tol * dt;
++        on_rebuild_scene([this] {
++          const auto& c=world().scene().info();
++          const Float dt=c["dt"].get<Float>();
++          abs_tol=c["newton"]["transrate_tol"].get<Float>()*dt;
++          joint8_phase::observe("abd_tolerance_checker",dt);
++        });
+     }
+ 
+     void do_init(InitInfo& info) override {}
+--- a/src/backends/cuda/affine_body/affine_body_animator.cu
++++ b/src/backends/cuda/affine_body/affine_body_animator.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <affine_body/affine_body_animator.h>
+ #include <affine_body/affine_body_constraint.h>
+ #include <uipc/builtin/attribute_name.h>
+@@ -13,6 +14,10 @@
+     m_impl.affine_body_dynamics = &require<AffineBodyDynamics>();
+     m_impl.global_animator      = &require<GlobalAnimator>();
+     m_impl.dt                   = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("affine_body_animator",m_impl.dt);
++    });
+ }
+ 
+ void AffineBodyAnimator::add_constraint(AffineBodyConstraint* constraint)
+--- a/src/backends/cuda/affine_body/inter_affine_body_animator.cu
++++ b/src/backends/cuda/affine_body/inter_affine_body_animator.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <affine_body/inter_affine_body_animator.h>
+ #include <affine_body/inter_affine_body_constraint.h>
+ #include <uipc/builtin/attribute_name.h>
+@@ -14,6 +15,10 @@
+     m_impl.manager         = &require<InterAffineBodyConstitutionManager>();
+     m_impl.global_animator = &require<GlobalAnimator>();
+     m_impl.dt              = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("inter_affine_body_animator",m_impl.dt);
++    });
+ }
+ 
+ void InterAffineBodyAnimator::add_constraint(InterAffineBodyConstraint* constraint)
+--- a/src/backends/cuda/affine_body/inter_affine_body_constitution_manager.cu
++++ b/src/backends/cuda/affine_body/inter_affine_body_constitution_manager.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <affine_body/inter_affine_body_constitution_manager.h>
+ #include <affine_body/inter_affine_body_constitution.h>
+ #include <sim_engine.h>
+@@ -36,6 +37,10 @@
+ {
+     m_impl.affine_body_dynamics = &require<AffineBodyDynamics>();
+     m_impl.dt                   = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("inter_affine_body_constitution_manager",m_impl.dt);
++    });
+ }
+ 
+ void InterAffineBodyConstitutionManager::Impl::init(SceneVisitor& scene)
+--- a/src/backends/cuda/contact_system/global_contact_manager.cu
++++ b/src/backends/cuda/contact_system/global_contact_manager.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <contact_system/global_contact_manager.h>
+ #include <collision_detection/global_trajectory_filter.h>
+ #include <sim_engine.h>
+@@ -43,6 +44,10 @@
+ 
+     m_impl.d_hat        = info["contact"]["d_hat"].get<Float>();
+     m_impl.dt           = info["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("global_contact_manager",m_impl.dt);
++    });
+     m_impl.eps_velocity = info["contact"]["eps_velocity"].get<Float>();
+     m_impl.cfl_enabled  = info["cfl"]["enable"].get<bool>();
+     m_impl.kappa = world().scene().contact_tabular().default_model().resistance();
+--- a/src/backends/cuda/contact_system/inter_primitive_constitution_manager.cu
++++ b/src/backends/cuda/contact_system/inter_primitive_constitution_manager.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <contact_system/inter_primitive_constitution_manager.h>
+ #include <sim_engine.h>
+ #include <contact_system/inter_primitive_constitution.h>
+@@ -31,6 +32,10 @@
+ void InterPrimitiveConstitutionManager::do_build(ContactReporter::BuildInfo&)
+ {
+     m_impl.dt                    = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("inter_primitive_constitution_manager",m_impl.dt);
++    });
+     m_impl.global_vertex_manager = require<GlobalVertexManager>();
+ }
+ 
+--- a/src/backends/cuda/contact_system/simplex_frictional_contact.cu
++++ b/src/backends/cuda/contact_system/simplex_frictional_contact.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <contact_system/simplex_frictional_contact.h>
+ #include <muda/ext/eigen/evd.h>
+ 
+@@ -16,6 +17,10 @@
+     m_impl.global_contact_manager   = &require<GlobalContactManager>();
+     m_impl.global_vertex_manager    = &require<GlobalVertexManager>();
+     m_impl.dt                       = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("simplex_frictional_contact",m_impl.dt);
++    });
+ 
+     BuildInfo this_info;
+     do_build(this_info);
+--- a/src/backends/cuda/contact_system/simplex_normal_contact.cu
++++ b/src/backends/cuda/contact_system/simplex_normal_contact.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <contact_system/simplex_normal_contact.h>
+ #include <muda/ext/eigen/evd.h>
+ #include <muda/cub/device/device_merge_sort.h>
+@@ -12,6 +13,10 @@
+     m_impl.global_contact_manager   = &require<GlobalContactManager>();
+     m_impl.global_vertex_manager    = &require<GlobalVertexManager>();
+     m_impl.dt                       = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("simplex_normal_contact",m_impl.dt);
++    });
+ 
+     BuildInfo this_info;
+     do_build(this_info);
+--- a/src/backends/cuda/contact_system/vertex_half_plane_frictional_contact.cu
++++ b/src/backends/cuda/contact_system/vertex_half_plane_frictional_contact.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <contact_system/vertex_half_plane_frictional_contact.h>
+ #include <collision_detection/vertex_half_plane_trajectory_filter.h>
+ #include <utils/make_spd.h>
+@@ -17,6 +18,10 @@
+     m_impl.global_contact_manager   = require<GlobalContactManager>();
+     m_impl.global_vertex_manager    = require<GlobalVertexManager>();
+     m_impl.dt                       = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("vertex_half_plane_frictional_contact",m_impl.dt);
++    });
+ 
+     BuildInfo this_info;
+     do_build(this_info);
+--- a/src/backends/cuda/contact_system/vertex_half_plane_normal_contact.cu
++++ b/src/backends/cuda/contact_system/vertex_half_plane_normal_contact.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <contact_system/vertex_half_plane_normal_contact.h>
+ #include <collision_detection/vertex_half_plane_trajectory_filter.h>
+ #include <utils/make_spd.h>
+@@ -10,6 +11,10 @@
+     m_impl.global_contact_manager   = require<GlobalContactManager>();
+     m_impl.global_vertex_manager    = require<GlobalVertexManager>();
+     m_impl.dt                       = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("vertex_half_plane_normal_contact",m_impl.dt);
++    });
+ 
+     BuildInfo this_info;
+     do_build(this_info);
+--- a/src/backends/cuda/engine/sim_engine_do_advance.cu
++++ b/src/backends/cuda/engine/sim_engine_do_advance.cu
+@@ -1,3 +1,8 @@
++#include "joint8_warm_translation.h"
++#include <finite_element/finite_element_method.h>
++#include <affine_body/affine_body_dynamics.h>
++#include <muda/launch.h>
++#include "joint8_numerics.h"
+ #include <sim_engine.h>
+ #include <uipc/common/range.h>
+ #include <global_geometry/global_vertex_manager.h>
+@@ -11,10 +16,20 @@
+ #include <newton_tolerance/newton_tolerance_manager.h>
+ #include <time_integrator/time_integrator_manager.h>
+ 
++
++namespace uipc::backend::cuda {
++void joint8_fill_warm_direction(muda::BufferView<Vector3> dx,muda::CBufferView<IndexT> fixed,muda::CBufferView<IndexT> dynamic,Vector3 shift){
++ muda::ParallelFor().apply(dx.size(),[dx=dx.viewer(),fixed=fixed.viewer(),dynamic=dynamic.viewer(),shift] __device__(int i) mutable {if(fixed(i)||!dynamic(i))dx(i).setZero();else dx(i)=shift;});
++}
++void joint8_zero_abd_direction(muda::BufferView<Vector12> dq){muda::ParallelFor().apply(dq.size(),[q=dq.viewer()] __device__(int i) mutable {q(i).setZero();});}
++}
++
+ namespace uipc::backend::cuda
+ {
+ void SimEngine::do_advance()
+ {
++    m_ccd_tol=world().scene().info()["newton"]["ccd_tol"].get<Float>();
++    auto& observed=joint8_numerics::state();observed.ccd_tol=m_ccd_tol;++observed.frames;observed.solves=observed.not_converged=observed.ccd_gate=observed.animation_gate=0;
+     Float alpha     = 1.0;
+     Float ccd_alpha = 1.0;
+     Float cfl_alpha = 1.0;
+@@ -225,6 +240,37 @@
+ 
+                 // 1) Compute animation substep ratio
+                 compute_animation_substep_ratio(newton_iter);
++
++
++                // Optional non-Newton search direction. Never modify the
++                // objective, previous state, velocity or constitutive laws.
++                // All candidate states pass the native CCD/CFL and energy
++                // line search, followed by full ordinary Newton convergence.
++                if(newton_iter==0 && joint8_warm::state().enabled && m_finite_element_method)
++                {
++                    auto& audit=joint8_warm::state();auto& fem=m_finite_element_method->m_impl;
++                    audit.vertices=fem.xs.size();audit.geometries=fem.geo_infos.size();
++                    bool expected=fem.geo_infos.size()==3 && fem.xs.size()==923;
++                    unsigned pads=0,cylinders=0;for(const auto& g:fem.geo_infos){pads+=g.vertex_count==169;cylinders+=g.vertex_count==585;}
++                    expected=expected && pads==2 && cylinders==1;
++                    if(expected)
++                    {
++                        ++audit.attempts;
++                        const Float ratio=m_global_animator?m_global_animator->substep_ratio():1.0;
++                        const Vector3 shift=Vector3{audit.dx,audit.dy,audit.dz}*ratio;
++                        joint8_fill_warm_direction(fem.dxs.view(),fem.is_fixed.view(),fem.is_dynamic.view(),shift);
++                        if(m_affine_body_dynamics)joint8_zero_abd_direction(m_affine_body_dynamics->m_impl.body_id_to_dq.view());
++                        m_global_vertex_manager->collect_vertex_displacements();
++                        m_line_searcher->record_start_point();m_global_vertex_manager->record_start_point();
++                        const Float E0=m_line_searcher->compute_energy(true);detect_trajectory_candidates(1.0);
++                        Float a=cfl_condition(filter_toi(1.0));Float E=compute_energy(a);unsigned tries=0;
++                        while((!std::isfinite(E)||E>E0) && tries<32){a*=0.5;E=compute_energy(a);++tries;}
++                        const bool accept=std::isfinite(E)&&E<=E0;
++                        if(!accept){a=0;E=compute_energy(0.0);++audit.rejected;}else{++audit.accepted;}
++                        audit.last_accepted=accept;audit.alpha=a;audit.E0=E0;audit.E1=E;
++                        detect_dcd_candidates();
++                    }
++                }
+ 
+                 // 2) Build Collision Pairs
+                 if(newton_iter > 0)
+@@ -255,6 +301,13 @@
+                     m_newton_tolerance_manager->check(result_info);
+ 
+                     converged = result_info.converged();
++                    auto& observed=joint8_numerics::state();++observed.solves;
++                    observed.final_ccd_alpha=ccd_alpha;
++                    observed.final_animation_ratio=m_global_animator?m_global_animator->substep_ratio():1.0;
++                    if(!converged)++observed.not_converged;
++                    if(ccd_alpha<m_ccd_tol)++observed.ccd_gate;
++                    if(observed.final_animation_ratio<1.0)++observed.animation_gate;
++
+ 
+                     if(dump_surface)
+                     {
+@@ -386,3 +439,7 @@
+     }
+ }
+ }  // namespace uipc::backend::cuda
++
++extern "C" __attribute__((visibility("default"))) const char* joint8_phase_numerics_json(){
++ const auto& n=joint8_numerics::state();static thread_local std::string value;std::ostringstream s;s<<std::setprecision(17);
++ s<<"{\"dt\":"<<n.dt<<",\"abs_tol_m\":"<<n.abs_tol<<",\"velocity_tol_m_s\":"<<n.velocity_tol<<",\"ccd_tol\":"<<n.ccd_tol<<",\"refreshes\":"<<n.refreshes<<",\"frames\":"<<n.frames<<",\"solves\":"<<n.solves<<",\"not_converged\":"<<n.not_converged<<",\"ccd_gate\":"<<n.ccd_gate<<",\"animation_gate\":"<<n.animation_gate<<",\"final_ccd_alpha\":"<<n.final_ccd_alpha<<",\"final_animation_ratio\":"<<n.final_animation_ratio<<"}";value=s.str();return value.c_str();}
+--- a/src/backends/cuda/finite_element/fem_linear_subsystem.cu
++++ b/src/backends/cuda/finite_element/fem_linear_subsystem.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <finite_element/fem_linear_subsystem.h>
+ #include <sim_engine.h>
+ #include <kernel_cout.h>
+@@ -19,6 +20,10 @@
+     m_impl.finite_element_vertex_reporter = require<FiniteElementVertexReporter>();
+     m_impl.sim_engine = &engine();
+     m_impl.dt         = world().scene().info()["dt"];
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("fem_linear_subsystem",m_impl.dt);
++    });
+ 
+     auto contact = find<FEMContactReceiver>();
+     if(contact)
+--- a/src/backends/cuda/finite_element/finite_element_diff_dof_reporter.cu
++++ b/src/backends/cuda/finite_element/finite_element_diff_dof_reporter.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <finite_element/finite_element_diff_dof_reporter.h>
+ 
+ namespace uipc::backend::cuda
+@@ -6,6 +7,10 @@
+ {
+     m_impl.fem = &require<FiniteElementMethod>();
+     m_impl.dt  = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("finite_element_diff_dof_reporter",m_impl.dt);
++    });
+     BuildInfo this_info;
+     do_build(this_info);
+ }
+--- a/src/backends/cuda/finite_element/finite_element_diff_parm_reporter.cu
++++ b/src/backends/cuda/finite_element/finite_element_diff_parm_reporter.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <finite_element/finite_element_diff_parm_reporter.h>
+ #include <finite_element/finite_element_method.h>
+ 
+@@ -7,6 +8,10 @@
+ {
+     m_impl.fem = &require<FiniteElementMethod>();
+     m_impl.dt  = world().scene().info()["dt"].get<Float>();
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("finite_element_diff_parm_reporter",m_impl.dt);
++    });
+     BuildInfo this_info;
+     do_build(this_info);
+ }
+--- a/src/backends/cuda/line_search/line_searcher.cu
++++ b/src/backends/cuda/line_search/line_searcher.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <line_search/line_searcher.h>
+ #include <uipc/common/enumerate.h>
+ #include <uipc/common/zip.h>
+@@ -7,7 +8,9 @@
+ {
+ REGISTER_SIM_SYSTEM(LineSearcher);
+ 
+-void LineSearcher::do_build() {}
++void LineSearcher::do_build() {
++ on_rebuild_scene([this] { m_dt=world().scene().info()["dt"].get<Float>(); joint8_phase::observe("line_searcher",m_dt); });
++}
+ 
+ void LineSearcher::init()
+ {
+--- a/src/backends/cuda/newton_tolerance/max_translation_checker.cu
++++ b/src/backends/cuda/newton_tolerance/max_translation_checker.cu
+@@ -1,3 +1,5 @@
++#include "joint8_numerics.h"
++#include "joint8_phase_clock.h"
+ #include <newton_tolerance/newton_tolerance_checker.h>
+ #include <global_geometry/global_vertex_manager.h>
+ 
+@@ -23,6 +25,13 @@
+         Float newton_velocity_tol = config["newton"]["velocity_tol"];
+ 
+         abs_tol = newton_velocity_tol * dt;
++        auto& observed=joint8_numerics::state();observed.abs_tol=abs_tol;observed.dt=dt;observed.velocity_tol=abs_tol/dt;++observed.refreshes;
++        on_rebuild_scene([this] {
++          const auto& c=world().scene().info();
++          const Float dt=c["dt"].get<Float>();
++          abs_tol=c["newton"]["velocity_tol"].get<Float>()*dt;          auto& observed=joint8_numerics::state();observed.abs_tol=abs_tol;observed.dt=dt;observed.velocity_tol=abs_tol/dt;++observed.refreshes;
++          joint8_phase::observe("max_translation_checker",dt);
++        });
+     }
+     void do_init(InitInfo& info) override {}
+ 
+--- a/src/backends/cuda/time_integrator/time_integrator_manager.cu
++++ b/src/backends/cuda/time_integrator/time_integrator_manager.cu
+@@ -1,3 +1,4 @@
++#include "joint8_phase_clock.h"
+ #include <time_integrator/time_integrator_manager.h>
+ #include <time_integrator/time_integrator.h>
+ 
+@@ -8,6 +9,10 @@
+ void TimeIntegratorManager::do_build()
+ {
+     m_impl.dt = world().scene().info()["dt"];
++    on_rebuild_scene([this] {
++        m_impl.dt = world().scene().info()["dt"].get<Float>();
++        joint8_phase::observe("time_integrator_manager",m_impl.dt);
++    });
+ }
+ 
+ void TimeIntegratorManager::init()
+@@ -46,4 +51,5 @@
+     check_state(SimEngineState::BuildSystems, "add_integrator()");
+     m_impl.time_integrators.register_subsystem(*integrator);
+ }
+-}  // namespace uipc::backend::cuda
+\ No newline at end of file
++}  // namespace uipc::backend::cuda
++extern "C" __attribute__((visibility("default"))) const char* joint8_phase_clock_json() { static thread_local std::string value; value=joint8_phase::report(); return value.c_str(); }
+--- /dev/null
++++ b/include/joint8_phase_clock.h
+@@ -0,0 +1,26 @@
++
++#pragma once
++#include <map>
++#include <string>
++#include <sstream>
++#include <iomanip>
++#include <cmath>
++#include <stdexcept>
++namespace joint8_phase {
++struct Record { double dt=0.; unsigned long long calls=0,changes=0; };
++inline auto& records() { static std::map<std::string,Record> value; return value; }
++inline void observe(const char* name,double dt) {
++ if(!std::isfinite(dt)||dt<1./1920.-1e-12||dt>1./30.+1e-12)
++  throw std::runtime_error("Native phase clock outside declared range");
++ auto& r=records()[name];
++ if(r.calls && std::abs(r.dt-dt)>1e-12)++r.changes;
++ r.dt=dt;++r.calls;
++}
++inline std::string report() {
++ std::ostringstream s;s<<std::setprecision(17)<<"{\"protocol\":\"native-rebuild-clock-v1\",\"systems\":{";
++ bool first=true;for(const auto& [name,r]:records()) {
++  if(!first)s<<",";first=false;
++  s<<"\""<<name<<"\":{\"dt\":"<<r.dt<<",\"calls\":"<<r.calls<<",\"changes\":"<<r.changes<<"}";
++ }s<<"}}";return s.str();
++}
++}
+--- /dev/null
++++ b/include/joint8_numerics.h
+@@ -0,0 +1,9 @@
++
++#pragma once
++#include <sstream>
++#include <iomanip>
++#include <string>
++namespace joint8_numerics {
++struct State { double dt=0,abs_tol=0,velocity_tol=0,ccd_tol=0; unsigned long long refreshes=0,frames=0,solves=0,not_converged=0,ccd_gate=0,animation_gate=0; double final_ccd_alpha=1,final_animation_ratio=1; };
++inline State& state(){static State value;return value;}
++}
+--- /dev/null
++++ b/include/joint8_warm_translation.h
+@@ -0,0 +1,17 @@
++#pragma once
++#include <cmath>
++#include <string>
++#include <sstream>
++#include <iomanip>
++#include <stdexcept>
++namespace joint8_warm {
++struct State {double dx=0,dy=0,dz=0,alpha=0,E0=0,E1=0;bool enabled=false,last_accepted=false;unsigned long long attempts=0,accepted=0,rejected=0;unsigned vertices=0,geometries=0;};
++inline State& state(){static State s;return s;}
++}
++extern "C" __attribute__((visibility("default"))) void joint8_set_warm_translation(double x,double y,double z,int enabled){
++ if(!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(z)||x*x+y*y+z*z>1e-6)throw std::invalid_argument("Warm search direction outside1mm limit");
++ auto& s=joint8_warm::state();s.dx=x;s.dy=y;s.dz=z;s.enabled=enabled!=0;
++}
++extern "C" __attribute__((visibility("default"))) const char* joint8_warm_translation_json(){
++ auto& q=joint8_warm::state();std::ostringstream s;s<<std::setprecision(17);s<<"{\"attempts\":"<<q.attempts<<",\"accepted\":"<<q.accepted<<",\"rejected\":"<<q.rejected<<",\"last_accepted\":"<<(q.last_accepted?"true":"false")<<",\"enabled\":"<<(q.enabled?"true":"false")<<",\"vertices\":"<<q.vertices<<",\"geometries\":"<<q.geometries<<",\"shift\":["<<q.dx<<","<<q.dy<<","<<q.dz<<"],\"alpha\":"<<q.alpha<<",\"energy_before\":"<<q.E0<<",\"energy_after\":"<<q.E1<<"}";static thread_local std::string value;value=s.str();return value.c_str();
++}

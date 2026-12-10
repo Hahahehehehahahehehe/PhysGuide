@@ -65,7 +65,8 @@ export async function runCodex({spec, channel, caseDir, host, out, stage, python
         }
       });
       await readTerminal();
-      if (turn.status !== "completed") { ended = "provider_or_session_failure"; break; }
+      if (turn.status !== "completed" && !controller.signal.aborted)
+        throw Error("The policy provider ended the turn before completion");
     }
   } catch (error) {
     ended = "provider_or_session_failure";

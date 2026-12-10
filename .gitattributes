@@ -9,3 +9,4 @@
 # Frozen modules are verified byte-for-byte on every platform.
 harness/policies/** -text -whitespace
 simulator/native/**/*.py -text -whitespace
+simulator/cuda/physguide.patch text eol=lf -whitespace
