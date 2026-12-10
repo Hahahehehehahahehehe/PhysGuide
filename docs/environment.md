@@ -47,7 +47,7 @@ python simulator/launch.py check com --assets fixtures/com --out runs/native-com
 python benchmarks/physvarbench/download_reference.py --root datasets/PhysVarBench
 ```
 
-Continue with the [GPU-specific worker commands](simulation.md#run-one-episode) and [your own model service](policy-service.md).
+Continue with the [GPU-specific worker commands](simulation.md#run-one-episode) and [the GPT policy](policy-service.md).
 
 ## Task scene configurations
 

@@ -1,6 +1,6 @@
 # Native simulation
 
-Start with [environment downloads and PhysGuide runtime access](environment.md) and the [self-hosted policy guide](policy-service.md).
+Start with [environment downloads and PhysGuide runtime access](environment.md) and the [GPT policy guide](policy-service.md).
 
 Each file in [`simulator/profiles/`](../simulator/profiles) describes one recorded launch, including its seed, task parameters, native code ID, policy ID, image ID, and read-only fixture roles. There are eight tasks and two revisions for in-hand manipulation. The original controller, simulator and case assets must match the profile. The profile hash refers to the recorded launch before replacing machine-specific paths.
 
@@ -42,17 +42,16 @@ The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUD
 
 ### Start the agent and read the score
 
-After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal on Node.js 24. Set `PHYSGUIDE_CHAT_URL` and `PHYSGUIDE_MODEL` for your vision-language service. The robot tools supply RGB and tactile images and submit actions to the simulator. The native scorer determines success. [Deploy and test a policy endpoint](policy-service.md)
+After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal on Node.js 24. Install the pinned Codex client and sign in with your own account as described in the GPT policy guide. The robot tools supply RGB and tactile images and submit actions to the simulator. The native scorer determines success. [GPT setup and login](policy-service.md)
 
 ```sh
-node harness/check-service.mjs
-node harness/cli.mjs run com --policy chat --case ale61-com-001-c8aae575 --case-dir runs/native-com/case --out runs/policy-com
+node harness/cli.mjs run com --policy codex --case ale61-com-001-c8aae575 --case-dir runs/native-com/case --out runs/policy-com
 python simulator/score.py --native-score runs/native-com/case/live-task-score.json
 ```
 
 The policy writes `policy-result.json` and `gateway.jsonl`. Native requests carry unique IDs and hashed responses. A timeout leaves the outstanding command unresolved. The native worker writes the physical task verdict. A model’s text or a successful tool call does not establish task success.
 
-If the simulator runs on another Linux host, pass `--ssh-host` with its SSH alias, `--case-dir` with the absolute remote case directory, and `--python python3`. Read the score on the simulator host. The paper used the optional `--policy codex` adapter with `gpt-6.1-sol` and medium reasoning effort. That adapter requires `npm ci --prefix harness` and a Codex login on the policy host.
+If the simulator runs on another Linux host, pass `--ssh-host` with its SSH alias, `--case-dir` with the absolute remote case directory, and `--python python3`. Read the score on the simulator host. The policy runs on the machine where you signed in.
 
 For a fresh run, the launcher initializes the case file and records the current host UID and GPU in `execution-host.json`. It verifies the original host adapter and handoff manifest before generating the manifest for the new run. The archived host binding and the new binding appear separately in the output. `--offline` selects an isolated container network when the required scene materials are cached locally.
 
