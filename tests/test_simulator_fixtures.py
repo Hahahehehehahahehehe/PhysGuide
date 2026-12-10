@@ -8,6 +8,16 @@ from simulator import launch
 
 
 class SimulatorFixtureTests(unittest.TestCase):
+    def test_hopper_has_room_to_save_sensor_recordings(self):
+        profile = json.loads((launch.PROFILES / "com.json").read_bytes())
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            args = (profile, root, root / "out", 0, "0,1,2", 0)
+            for hopper, size in ((False, "12g"), (True, "32g")):
+                command = launch.docker_command(*args, hopper=hopper)
+                self.assertEqual([arg for arg in command if arg.startswith("--memory=")], ["--memory=" + size])
+                self.assertEqual([arg for arg in command if arg.startswith("--memory-swap=")], ["--memory-swap=" + size])
+
     def test_inertia_entry_script_keeps_its_container_path(self):
         roles = {"/gt-entry.sh": "entry.sh", "/inertia-bootstrap.py": "inertia-bootstrap.py"}
         profile = {"input_mounts": roles}

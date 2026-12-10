@@ -95,7 +95,12 @@ def prepare_handoff(profile, assets):
     return manifest
 
 
-def docker_command(profile, assets, out, gpu, cpu_list, uid):
+def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False):
+    limits = profile["docker_limits"]
+    if hopper:
+        # The worker materializes its sensor archive after publishing the score.
+        limits = [arg.split("=", 1)[0] + "=32g" if arg.startswith(("--memory=", "--memory-swap="))
+                  else arg for arg in limits]
     result = [
         "docker",
         "run",
@@ -103,7 +108,7 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid):
         "--init",
         "--gpus",
         f"device={gpu}",
-        *profile["docker_limits"],
+        *limits,
         "--entrypoint",
         profile["entrypoint"],
     ]
@@ -158,7 +163,7 @@ def main():
         cli.error("--cpus must select one to three distinct CPUs from the available affinity mask")
     profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
     assets, out = args.assets.resolve(), args.out.resolve()
-    command = docker_command(profile, assets, out, args.gpu, cpus, args.uid)
+    command = docker_command(profile, assets, out, args.gpu, cpus, args.uid, hopper=bool(args.sm90_backend))
     checkpoint_sha = None
     backend = None
     if args.sm90_backend:

@@ -36,7 +36,7 @@ python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --
 python simulator/launch.py run com --assets fixtures/com --sm90-backend builds/solver-sm90 --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
 ```
 
-The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run.
+The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run. The H200 launcher allows the container 32 GiB of host RAM so that the worker can finish writing sensor recordings after scoring. Wait for the foreground worker to exit before moving the run directory.
 
 ### Start the agent and read the score
 
