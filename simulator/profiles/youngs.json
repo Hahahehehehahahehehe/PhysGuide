@@ -129,5 +129,11 @@
   },
   "policy_id": "09fd28d72cc53dde231461f85ebc8fad6920b3242f247cf3ab286362d346f292",
   "task": "youngs",
-  "workdir": "/outputs"
+  "workdir": "/outputs",
+  "portable_fixture": {
+    "manifest": "v59-handoff-manifest.json",
+    "original_manifest_sha256": "9bdd62e5e71fcbbc1e14acf701155fa66a647ad088f6a1016ee0f3e57a3035e4",
+    "handoff_manifest_sha256": "2d2bd1f369e8aa41b0772ba0d50f9c67d75ca69202b3a99c37b7b68a62f51cc0",
+    "module_sha256": {}
+  }
 }

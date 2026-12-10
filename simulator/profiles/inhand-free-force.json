@@ -122,5 +122,11 @@
   },
   "policy_id": "516329121c9ad55016425f5b1f6a5557576b9e045b54f9e2b03ebdfe107c2286",
   "task": "inhand",
-  "workdir": "/workspace/UniVTAC"
+  "workdir": "/workspace/UniVTAC",
+  "portable_fixture": {
+    "handoff_manifest_sha256": "479550a81b36b8725dbf21b49288b85539ae7a5e7df7f72b397e575c195f547b",
+    "module_sha256": {
+      "agent_harness/stage_priority_predictor.py": "e9aafde30af9f1c1b39a0cff7ede1acad6a85356b0cc8d5625c183768a7e35ab"
+    }
+  }
 }

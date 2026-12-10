@@ -130,5 +130,14 @@
   },
   "policy_id": "ab44e18d951add212640421a633f8a591032d6e371d6a7fd0d83ec7b52ea8bb5",
   "task": "inertia",
-  "workdir": "/workspace/UniVTAC"
+  "workdir": "/workspace/UniVTAC",
+  "portable_fixture": {
+    "manifest": "configs/inertia-training-authority-v72.json",
+    "original_manifest_sha256": "4fd10dcfddd11628f0152f3c35ebf3fc9bf0b00a78ee20582fa3508bca7dd5b5",
+    "handoff_manifest_sha256": "39bb4146d344d6026d17c98ca86f6057669aa7dc6ee1dd392026dbf00d870f59",
+    "module_sha256": {
+      "agent_harness/inertia_probe_training_guard.py": "8220e399a25a0e8ff8c857082f77ee32a91ffa4c3a093f8672ff46144ee17b70",
+      "agent_harness/stage_priority_predictor.py": "ab94385a0995d778bd4da260044cdea14a3b908b8c848563cea78f9c401cc11e"
+    }
+  }
 }

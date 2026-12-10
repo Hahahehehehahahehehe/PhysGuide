@@ -67,10 +67,14 @@ def check_inputs(profile, assets):
     code_target = "/workspace/friction" if profile["task"] == "youngs" else "/harness-code"
     tree = assets / mounts[code_target]
     portable = profile.get("portable_fixture", {})
-    manifest = tree / "full-probe-handoff-manifest.json"
+    manifest = tree / portable.get("manifest", "full-probe-handoff-manifest.json")
     replacements = {}
-    if portable and manifest.is_file() and digest(manifest) == portable["handoff_manifest_sha256"]:
-        replacements = portable["module_sha256"]
+    if portable:
+        checksum = digest(manifest)
+        if checksum == portable["handoff_manifest_sha256"]:
+            replacements = portable["module_sha256"]
+        elif checksum != portable.get("original_manifest_sha256", profile.get("handoff_manifest_sha256")):
+            raise ValueError("Unrecognized native fixture manifest")
     for name, module in identity["modules"].items():
         path = tree / name
         expected = replacements.get(name, module.get("fixture_sha256", module["sha256"]))
@@ -201,15 +205,18 @@ def main():
     backend = None
     if args.sm90_backend:
         folder = args.sm90_backend.resolve(strict=True)
-        backend = json.loads((folder / "build.json").read_bytes())
+        solver = folder
+        if profile["task"] == "youngs" and (folder / "youngs").is_dir():
+            solver = folder / "youngs"
+        backend = json.loads((solver / "build.json").read_bytes())
         library = "libuipc_backend_cuda.so"
         original = assets / profile["input_mounts"]["/phase-native/bin"] / library
         if (backend["architecture"] != "sm_90"
-            or backend["source_lock_sha256"] != digest(BASE / "cuda/source-lock.json")
+            or backend["source_lock_sha256"] != digest(BASE / "cuda" / ("youngs-lock.json" if profile["task"] == "youngs" else "source-lock.json"))
             or backend["original_backend_sha256"] != digest(original)
-            or backend["library_sha256"] != digest(folder / library)):
+            or backend["library_sha256"] != digest(solver / library)):
             cli.error("Hopper backend receipt does not match the library, source lock and recorded fixture")
-        command[2:2] = ["--volume", f"{folder / library}:/phase-native/bin/{library}:ro"]
+        command[2:2] = ["--volume", f"{solver / library}:/phase-native/bin/{library}:ro"]
         modules = backend["planner_modules"]
         expected = {"geom_cu", "kinematics_fused_cu", "lbfgs_step_cu", "line_search_cu", "tensor_step_cu"}
         suffix = ".cpython-310-x86_64-linux-gnu.so"
@@ -273,7 +280,21 @@ def main():
         case_file = out / "case/case.json"
         case_file.parent.mkdir(exist_ok=True)
     case_file.write_text(json.dumps(case, indent=2) + "\n", encoding="utf-8")
-    subprocess.run(command, check=True)
+    completed = subprocess.run(command)
+    (out / "container-exit.json").write_text(
+        json.dumps({"exit_code": completed.returncode}) + "\n", encoding="utf-8"
+    )
+    # Some native entrypoints catch startup exceptions and return zero.
+    # Others return 2 for a completed episode that missed its physical goal.
+    if __package__:
+        from .score import read_case_score
+    else:
+        from score import read_case_score
+    score = read_case_score(out / "case")
+    if completed.returncode and not (profile["task"] == "youngs" and completed.returncode == 2 and not score["success"]):
+        completed.check_returncode()
+    print(json.dumps({"profile": args.profile, "case_id": profile["case_id"],
+                      "container_exit": completed.returncode, "success": score["success"]}))
 
 
 if __name__ == "__main__":

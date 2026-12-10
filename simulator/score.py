@@ -6,7 +6,10 @@ import json
 import math
 from pathlib import Path
 
-from scoring.com import score_balance
+if __package__:
+    from .scoring.com import score_balance
+else:
+    from scoring.com import score_balance
 
 
 def replay_balance(descriptor):
@@ -43,14 +46,42 @@ def replay_balance(descriptor):
     return {"id": meta["id"], "ticks": ticks, **score}
 
 
+def read_case_score(case):
+    for name in ("error.json", "status.json", "result.json"):
+        path = case / name
+        if path.is_file():
+            record = json.loads(path.read_bytes())
+            if record.get("error") or record.get("state") in {"failed", "error"}:
+                raise ValueError(f"Native evaluation failed in {name}: {record.get('error', record.get('state'))}")
+    path = case / "live-task-score.json"
+    if path.is_file():
+        score = json.loads(path.read_bytes())
+        if type(score.get("success")) is bool:
+            return score
+    # Load Selection writes its terminal verdict with the same-scene agent record.
+    result = case / "result.json"
+    agent = case / "agent-result.json"
+    if result.is_file() and agent.is_file():
+        terminal = json.loads(result.read_bytes())
+        live = json.loads(agent.read_bytes())
+        success = terminal.get("main_success")
+        if (terminal.get("state") == "complete" and type(success) is bool
+                and live.get("main_success") is success and live.get("policy_kind") == "live_agent"):
+            return {"success": success, "score": terminal.get("score"), "selected_weight": live.get("selected_weight")}
+    raise ValueError(f"Missing completed native score in {case}")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     one = cli.add_mutually_exclusive_group(required=True)
     one.add_argument("--balance-trace", type=Path)
     one.add_argument("--native-score", type=Path, help="native task's live-task-score.json")
+    one.add_argument("--case-dir", type=Path, help="completed native case directory for any task")
     args = cli.parse_args()
     if args.balance_trace:
         value = replay_balance(args.balance_trace)
+    elif args.case_dir:
+        value = read_case_score(args.case_dir)
     else:
         value = json.loads(args.native_score.read_bytes())
         if type(value.get("success")) is not bool:

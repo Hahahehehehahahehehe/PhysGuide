@@ -110,8 +110,14 @@ def planner_configs():
     return hashes
 
 
-def build(jobs, lock):
+def build(jobs, lock, youngs=None):
     prepare(lock)
+    if youngs:
+        path = youngs["path"]
+        if sha(SOURCE / path) != youngs["upstream_sha256"] or sha(HERE / "soft_position_z_lock.cu") != youngs["constraint_sha256"]:
+            raise ValueError("The load-selection constraint differs from the verified source")
+        (OUT / "patches" / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(HERE / "soft_position_z_lock.cu", OUT / "patches" / path)
     specs = json.loads((SOURCE / "build/compile_commands.json").read_bytes())
     units = [s for s in specs if "/src/backends/cuda/" in s["file"] and s["file"].endswith(".cu")]
     if len(units) != 141:
@@ -128,8 +134,8 @@ def build(jobs, lock):
     if ".sm_90.cubin" not in elf:
         raise ValueError("Built library has no Hopper kernel image")
     receipt = {"architecture": "sm_90", "library_sha256": sha(library),
-               "original_backend_sha256": lock["original_backend_sha256"],
-               "source_lock_sha256": sha(HERE / "source-lock.json"),
+               "original_backend_sha256": (youngs or lock)["original_backend_sha256"],
+               "source_lock_sha256": sha(HERE / ("youngs-lock.json" if youngs else "source-lock.json")),
                "planner_modules": build_planner(jobs), "planner_configs": planner_configs()}
     (OUT / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 
@@ -141,17 +147,21 @@ def main():
     cli.add_argument("--image", default=IMAGE, help="Docker image for the build toolchain")
     cli.add_argument("--jobs", type=int, default=4)
     cli.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
+    cli.add_argument("--youngs", action="store_true", help="build the load-selection Z-axis constraint")
     args = cli.parse_args()
     if args.jobs < 1:
         cli.error("--jobs must be positive")
     lock = json.loads((HERE / "source-lock.json").read_bytes())
+    youngs = json.loads((HERE / "youngs-lock.json").read_bytes()) if args.youngs else None
+    if youngs and youngs["base_source_lock_sha256"] != sha(HERE / "source-lock.json"):
+        cli.error("The load-selection solver requires the pinned base source lock")
     if args.inside:
-        build(args.jobs, lock)
+        build(args.jobs, lock, youngs)
         return
     if not args.assets or not args.out:
         cli.error("supply --assets and --out")
     assets = args.assets.resolve(strict=True)
-    if sha(assets / "native-bin" / LIBRARY) != lock["original_backend_sha256"]:
+    if sha(assets / "native-bin" / LIBRARY) != (youngs or lock)["original_backend_sha256"]:
         cli.error("this fixture uses a different solver revision")
     source = (assets / "third-party/TacEx/source/tacex_uipc/libuipc").resolve(strict=True)
     toolkit = (assets / "cuda-12.8").resolve(strict=True)
@@ -164,6 +174,8 @@ def main():
            "-v", f"{source}:{SOURCE}:ro", "-v", f"{toolkit}:{CUDA}:ro",
            "-v", f"{HERE}:/recipe:ro", "-v", f"{out}:{OUT}",
            "--entrypoint", "/isaac-sim/python.sh", image_id, "/recipe/build.py", "--inside", "--jobs", str(args.jobs)]
+    if args.youngs:
+        cmd.append("--youngs")
     subprocess.run(cmd, check=True)
 
 

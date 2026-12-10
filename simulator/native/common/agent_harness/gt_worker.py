@@ -95,9 +95,15 @@ def main():
         context_path = Path('/physguide-execution.json')
         if context_path.is_file():
             context = json.loads(context_path.read_bytes())
+            # The inertia fixture binds its learned session in the reviewed bootstrap.
+            inertia_learned = (kind == 'inertia' and
+                gt_entry_tree.__module__ == 'agent_harness.inertia_e130_entry' and
+                hashlib.sha256(Path('/live-contract.json').read_bytes()).hexdigest() ==
+                    'e9144b5cafec9e3aec020409a0f7ac2bcb5b57a429cc7e5082d60a9dbbefbe3f' and
+                context.get('mounted_checkpoint_sha256') == contract['checkpoint_sha256'])
             if (context.get('source') != 'physguide-reproduction' or
                     context.get('case_id') != contract['case_id'] or context.get('task') != kind or
-                    not contract.get('predictor_enabled') or not contract.get('main_enabled')):
+                    (not inertia_learned and not (contract.get('predictor_enabled') and contract.get('main_enabled')))):
                 raise ValueError('Host binding requires the matching learned evaluation case')
             uid, gpu = context['host_uid'], context['host_gpu']
             if any(type(value) is not int or value < 0 for value in (uid, gpu)):

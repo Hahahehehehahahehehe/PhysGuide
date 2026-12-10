@@ -57,7 +57,12 @@
     "worker_parameters": {
       "friction": 0.191110756,
       "mass_kg": 0.170479005
-    }
+    },
+    "evaluator_stratum": [
+      "push",
+      0,
+      1
+    ]
   },
   "docker_limits": [
     "--network=none",
@@ -127,5 +132,11 @@
   },
   "policy_id": "6c1e938c1709decad7c82a372c27b2a64ab8baaf0c84df887174221072ffc330",
   "task": "industrial",
-  "workdir": "/workspace/UniVTAC"
+  "workdir": "/workspace/UniVTAC",
+  "portable_fixture": {
+    "handoff_manifest_sha256": "e64f04f7064732629a0992bf5b086275352dd9994d273d76e10effbbcc1f8499",
+    "module_sha256": {
+      "agent_harness/stage_priority_predictor.py": "e9aafde30af9f1c1b39a0cff7ede1acad6a85356b0cc8d5625c183768a7e35ab"
+    }
+  }
 }

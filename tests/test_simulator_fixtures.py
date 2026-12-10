@@ -5,9 +5,28 @@ from pathlib import Path
 from unittest.mock import patch
 
 from simulator import launch
+from simulator.score import read_case_score
 
 
 class SimulatorFixtureTests(unittest.TestCase):
+    def test_recorder_failure_after_scoring_fails_the_evaluation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            case = Path(folder)
+            (case / "live-task-score.json").write_text('{"success": false}')
+            self.assertFalse(read_case_score(case)["success"])
+            (case / "error.json").write_text('{"error": "missing recording module"}')
+            with self.assertRaisesRegex(ValueError, "missing recording module"):
+                read_case_score(case)
+
+    def test_load_selection_requires_a_matching_live_terminal_verdict(self):
+        with tempfile.TemporaryDirectory() as folder:
+            case = Path(folder)
+            (case / "result.json").write_text('{"state": "complete", "main_success": false}')
+            with self.assertRaisesRegex(ValueError, "Missing completed native score"):
+                read_case_score(case)
+            (case / "agent-result.json").write_text('{"policy_kind": "live_agent", "main_success": false}')
+            self.assertFalse(read_case_score(case)["success"])
+
     def test_portable_handoff_requires_the_published_digest(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

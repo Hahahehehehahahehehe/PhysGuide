@@ -81,7 +81,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inhand_free_scene.py": {
@@ -490,7 +490,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inhand_fem_table_baseline.py": {
@@ -903,7 +903,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inhand_free_scene.py": {
@@ -1312,7 +1312,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inhand_free_scene.py": {
@@ -1713,7 +1713,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inhand_free_scene.py": {
@@ -2130,7 +2130,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inhand_fem_table_baseline.py": {
@@ -2533,7 +2533,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inertia_contact_boundary.py": {
@@ -3006,7 +3006,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inertia_public_port.py": {
@@ -3406,7 +3406,7 @@
       },
       "agent_harness/gt_worker.py": {
         "fixture_sha256": "54183999db2c426c8937fbc6b44d4f00caf036c048342d9676db2e6c76f2bc99",
-        "sha256": "8bed0700514c803ff58139d49946e0084b2ed7229fed2a47a05ccb44426a3082",
+        "sha256": "4cad74b9fb0d13d8c96e49aefb5f5f087d1f7076aee5e914a38e1f6f9f396cf2",
         "source": "common/agent_harness/gt_worker.py"
       },
       "agent_harness/inhand_free_scene.py": {

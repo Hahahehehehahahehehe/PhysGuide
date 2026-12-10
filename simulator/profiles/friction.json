@@ -121,5 +121,11 @@
   },
   "policy_id": "b5185ed7e047606cb73481d11452be82444691baf432c2736b3b0ae1acbd5265",
   "task": "friction",
-  "workdir": "/workspace/UniVTAC"
+  "workdir": "/workspace/UniVTAC",
+  "portable_fixture": {
+    "handoff_manifest_sha256": "4436ee9e62892123696e3436df952ead264c6393c1391a2caf98560f31ff651a",
+    "module_sha256": {
+      "agent_harness/stage_priority_predictor.py": "e9aafde30af9f1c1b39a0cff7ede1acad6a85356b0cc8d5625c183768a7e35ab"
+    }
+  }
 }

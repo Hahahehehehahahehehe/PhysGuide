@@ -45,16 +45,19 @@ Get the four archives from [GitHub Releases](https://github.com/Hahahehehehahahe
 | [Beam Balancing fixture](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-beam-fixture.tar.gz) | Controller and probe bindings, checkpoint adapter, and UniVTAC/TacEx source changes used by the [fixture installer](../simulator/prepare_beam.py). |
 | [H200 backend](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-h200-backend-linux-x86_64.tar.gz) | Hopper tactile solver, five cuRobo extensions, six optimizer configurations, build receipt, source and notices. The H200 Beam Balancing run used these binaries. The cuRobo components carry their own research license. |
 
-From the repository root on Linux, download and verify the archives. If using the website, save the four archives under `downloads/` and start at the checksum command.
+The [additional task fixtures and Load Selection Hopper solver](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.2) extend the base release. From the repository root on Linux, download and verify both releases. If using the website, save the six archives under `downloads/` and start at the checksum command.
 
 ```sh
 mkdir -p downloads runtime/launch runtime/native runtime/hopper
 gh release download sim-runtime-v1.1 --repo Hahahehehehahahehehe/PhysGuide \
   --pattern '*.tar.gz' --dir downloads
+gh release download sim-runtime-v1.2 --repo Hahahehehehahahehehe/PhysGuide \
+  --pattern '*.tar.gz' --dir downloads
 (cd downloads && sha256sum -c ../simulator/container/downloads.sha256)
 tar -xzf downloads/physguide-launch-inputs.tar.gz -C runtime/launch
 tar -xzf downloads/physguide-native-libraries-linux-x86_64.tar.gz -C runtime/native
 tar -xzf downloads/physguide-h200-backend-linux-x86_64.tar.gz -C runtime/hopper
+tar -xzf downloads/physguide-youngs-h200-backend.tar.gz -C runtime/hopper/physguide-h200-backend
 (cd runtime/launch && sha256sum --quiet -c SHA256SUMS)
 (cd runtime/native && sha256sum --quiet -c SHA256SUMS)
 ```
@@ -126,7 +129,46 @@ Start the [recorded GPT policy](policy-service.md#run-beam-balancing) once the n
 
 On H200, the assembled Beam Balancing worker, the Hugging Face checkpoint and the GPT policy completed case `ale61-com-001-c8aae575`. The native scorer reported success and Docker exited with code 0. [Validation record](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1#h200-reproduction)
 
-The general launch-input archive covers all eight tasks. Beam Balancing has the dedicated fixture installer. The other seven tasks still require their remaining task-specific bindings to be distributed and tested. The nine original profiles passed input checks against the archived H200 environment.
+### Run any PhysVarBench task
+
+Prepare the base fixture above, then install the remaining profiles. All nine use the same UniVTAC assets and released predictor. Load Selection also uses a task-specific Z-axis constraint.
+
+```sh
+python simulator/prepare_tasks.py --archive downloads/physguide-task-fixtures.tar.gz \
+  --beam runtime/beam/fixtures/com --out runtime/fixtures
+```
+
+Choose one profile and a new output directory in the first terminal. This example starts Targeted Sliding on H200.
+
+```sh
+PROFILE=friction
+RUN=runs/sliding-01
+python simulator/launch.py run "$PROFILE" --assets "runtime/fixtures/$PROFILE" \
+  --checkpoint datasets/PhysVarBench/weights/closed-loop.pt \
+  --sm90-backend runtime/hopper/physguide-h200-backend \
+  --image physguide-runtime:4.5 --gpu 0 --offline --out "$RUN"
+```
+
+In a second Bash terminal, set `PROFILE` and `RUN` to the same values. Start the policy when `$RUN/case/live-mailbox/ready.json` appears. The case ID selects the recorded policy, including the appropriate in-hand variant. [GPT setup and remote policy hosts](policy-service.md)
+
+```sh
+read -r TASK CASE < <(python -c 'import json, sys; p=json.load(open("simulator/profiles/"+sys.argv[1]+".json")); print(p["task"], p["case_id"])' "$PROFILE")
+node harness/cli.mjs run "$TASK" --case "$CASE" --policy codex \
+  --case-dir "$RUN/case" --out "$RUN/policy"
+```
+
+After the worker exits, read `$RUN/container-exit.json` and run `python simulator/score.py --case-dir "$RUN/case"` for the native verdict. A completed evaluation can score false. Load Selection stores its terminal verdict in `result.json` and `agent-result.json`.
+
+| Task | Profile |
+| --- | --- |
+| Targeted Sliding | `friction` |
+| Collision-based Placement | `mass` |
+| Beam Balancing | `com` |
+| Inertial Reorientation | `inertia` |
+| Load Selection | `youngs` |
+| Push-or-Lift Transport | `industrial` |
+| Platform Balancing | `payload` |
+| In-Hand Pivoting | `inhand-angle`, `inhand-free-force` |
 
 ## Task scene configurations
 

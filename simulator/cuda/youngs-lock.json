@@ -1,0 +1,7 @@
+{
+  "path": "src/backends/cuda/finite_element/constraints/soft_position_constraint.cu",
+  "upstream_sha256": "0ad8e7888f0c8eda2fca30bede48592e9a9621d71917367032187d5bc9590c8d",
+  "constraint_sha256": "f652344603dbfc18ab20e9fb26dcab880d9c849d05026afdcef7b4a21f2489b3",
+  "base_source_lock_sha256": "849f5135cdbab1083cbb1bb4d2caec5a6b8e8035f344a63c7c2133995d0b543a",
+  "original_backend_sha256": "5034d1c80a9c1477d21cb9bb2bab0f287633ba738739bffbb745d19c47ce6397"
+}

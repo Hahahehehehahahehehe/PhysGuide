@@ -145,7 +145,7 @@ python -m physguide predict --episode examples/friction/episode.json --trained -
 ## Simulation
 
 1. Download the [PhysGuide runtime files](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1) and the upstream UniVTAC assets. The [environment guide](docs/environment.md) lists the image recipe, fixture coverage and checksums.
-2. Start the task worker on an NVIDIA GPU. [Assemble and launch Beam Balancing](docs/environment.md#prepare-and-launch-beam-balancing)
+2. Install the task fixtures and start a seeded worker on an NVIDIA GPU. [Instructions for all eight tasks](docs/environment.md#run-any-physvarbench-task)
 3. Start the GPT policy with your own Codex login. The experiment used `gpt-6.1-sol` with medium reasoning effort. [Run the GPT policy](docs/policy-service.md)
 
 Inspect the policy’s available tools with Node.js, or preview a native launch with Python. Both commands work without a running simulator.

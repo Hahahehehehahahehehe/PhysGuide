@@ -14,6 +14,8 @@ node harness/node_modules/@openai/codex/bin/codex.js login status
 
 ## Run Beam Balancing
 
+For another task, use its launch profile and matching policy case. [All eight tasks](environment.md#run-any-physvarbench-task)
+
 Start the [Beam Balancing worker](environment.md#prepare-and-launch-beam-balancing) with the released closed-loop predictor. Once the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy in a second terminal. Use a fresh output directory for every episode.
 
 ```sh
