@@ -10,7 +10,7 @@ PhysGuide is a robotic manipulation framework for tasks where the same goal can 
 
 ### Key Results
 
-Table 2 of the paper reports mean success rates across the eight PhysVarBench tasks.
+Table 2 of the paper reports mean success rates across eight tasks, with 100 episodes per task on RTX 4090. On H200, we ran individual seeded cases for all eight tasks. [H200 results and known differences](docs/simulation.md#h200-comparison-with-the-recorded-rtx-4090-runs)
 
 | Policy | Mean success rate |
 | --- | ---: |

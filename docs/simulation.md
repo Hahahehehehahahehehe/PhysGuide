@@ -47,6 +47,8 @@ The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUD
 
 #### H200 comparison with the recorded RTX 4090 runs
 
+The H200 evaluation covered individual seeded cases for all eight tasks. Collision-based Placement, Beam Balancing and Platform Balancing each have a successful run with the locally built image. Both In-Hand Pivoting profiles met the native angle criterion over 3.5 seconds of the original 14-second horizon. [Per-case H200 validation records](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.2/h200-validation.json)
+
 Four released cases were rerun with the archived simulator image, the original CPU assignments, the Hugging Face predictor and the live GPT policy. All four had passed the native evaluation on RTX 4090. Each row follows one fixed seed. The paper's success rates aggregate 100 episodes per task.
 
 | Task | Seed | Recorded RTX 4090 result | H200 with the archived image |
@@ -60,7 +62,9 @@ The H200 runs used the Hopper solver and planner described above. The Load Selec
 
 For Targeted Sliding, the case friction was 0.031525. The predictor estimated 0.031250 on the recorded RTX 4090 probe and 0.139547 on the H200 probe with the archived image. The H200 probe took 192 control steps and produced 33 frames. The recorded probe took 188 steps and produced 32. Both the original and released predictor implementations returned 0.139646 on the same H200 sensor window from the rebuilt image. Using the recovered original task fixture on H200 also gave 0.139921. These checks locate a difference in the generated sensor inputs before the first manipulation action.
 
-The original same-case raw sensor window was unavailable for a channel-by-channel comparison. In an offline check, substituting only the camera inputs from a separate held-out recording changed the H200 estimate from 0.139646 to 0.139690. Substituting the tactile marker inputs and sample times from that recording gave 0.030631. This identifies inputs to which the estimator is sensitive. The upstream cause of the changed marker motion remains open.
+The grip controller reported that both fingers had reached the force target at step 154 on RTX 4090 and step 158 on H200. This delayed the sliding probe by one 33 ms command interval. In a separate diagnostic on H200, shortening the required grip hold by one interval restored the original probe timing. With the same case, fixture and checkpoint, the estimate fell from 0.139921 to 0.040100. This diagnostic ended after prediction. The benchmark uses the original hold duration. The GPU architecture and simulator backend changed together, so the source of the initial contact-force difference remains unresolved.
+
+The original same-case raw sensor window was unavailable for a channel-by-channel comparison. In an offline check, substituting only the camera inputs from a separate held-out recording changed the H200 estimate from 0.139646 to 0.139690. Substituting the tactile marker inputs and sample times from that recording gave 0.030631.
 
 ### Start the agent and read the score
 
