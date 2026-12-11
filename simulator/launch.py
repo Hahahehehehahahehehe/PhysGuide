@@ -158,6 +158,20 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False, image
     return result
 
 
+def completed_score(task, exit_code, case):
+    if exit_code and (task != "youngs" or exit_code != 2):
+        raise RuntimeError(f"Native container exited with code {exit_code}. See {case.parent / 'container-exit.json'}")
+    if __package__:
+        from .score import read_case_score
+    else:
+        from score import read_case_score
+    # Some workers return zero on a startup error. Load Selection can return 2 on a scored miss.
+    score = read_case_score(case)
+    if exit_code == 2 and score["success"]:
+        raise RuntimeError("Load Selection returned exit code 2 with a successful native score")
+    return score
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mode", choices=["plan", "check", "run"])
@@ -290,15 +304,7 @@ def main():
     (out / "container-exit.json").write_text(
         json.dumps({"exit_code": completed.returncode}) + "\n", encoding="utf-8"
     )
-    # Some native entrypoints catch startup exceptions and return zero.
-    # Others return 2 for a completed episode that missed its physical goal.
-    if __package__:
-        from .score import read_case_score
-    else:
-        from score import read_case_score
-    score = read_case_score(out / "case")
-    if completed.returncode and not (profile["task"] == "youngs" and completed.returncode == 2 and not score["success"]):
-        completed.check_returncode()
+    score = completed_score(profile["task"], completed.returncode, out / "case")
     print(json.dumps({"profile": args.profile, "case_id": profile["case_id"],
                       "container_exit": completed.returncode, "success": score["success"]}))
 

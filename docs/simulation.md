@@ -45,6 +45,23 @@ To rebuild the backend from the recorded libuipc build tree, toolkit and cuRobo 
 
 The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run. On H200, the launcher raises the 12 or 24 GiB limit to 32 GiB for the workers that archive large sensor recordings. Load Selection keeps its original 24 GiB allocation. Pass `--recorded-memory` to use the archived memory limit for every task. Wait for the foreground worker to exit before moving the run directory.
 
+#### H200 comparison with the recorded RTX 4090 runs
+
+Four released cases were rerun with the archived simulator image, the original CPU assignments, the Hugging Face predictor and the live GPT policy. All four had passed the native evaluation on RTX 4090. Each row follows one fixed seed. The paper's success rates aggregate 100 episodes per task.
+
+| Task | Seed | Recorded RTX 4090 result | H200 with the archived image |
+| --- | ---: | --- | --- |
+| Targeted Sliding | 1854469699 | Passed, 1.08 cm target error | Missed, 32.92 cm target error |
+| Push-or-Lift Transport | 1389057283 | Passed using push | Docker exhausted the original 12 GiB before scoring. A separate 32 GiB run passed using push. |
+| Inertial Reorientation | 52137113 | Passed at 137.78° | Stopped at 96.27°. The goal interval is 135–145°. |
+| Load Selection | 175607363 | Passed with weight B | Passed with weight B |
+
+The H200 runs used the Hopper solver and planner described above. The Load Selection container also ran offline with cached assets. In a second set of runs using the locally rebuilt image, Load Selection passed, Targeted Sliding and Inertial Reorientation missed, and Push-or-Lift Transport used push but left part of the cargo outside the goal. Each rollout requested fresh actions from GPT.
+
+For Targeted Sliding, the case friction was 0.031525. The predictor estimated 0.031250 on the recorded RTX 4090 probe and 0.139547 on the H200 probe with the archived image. The H200 probe took 192 control steps and produced 33 frames. The recorded probe took 188 steps and produced 32. Both the original and released predictor implementations returned 0.139646 on the same H200 sensor window from the rebuilt image. Using the recovered original task fixture on H200 also gave 0.139921. These checks locate a difference in the generated sensor inputs before the first manipulation action.
+
+The original same-case raw sensor window was unavailable for a channel-by-channel comparison. In an offline check, substituting only the camera inputs from a separate held-out recording changed the H200 estimate from 0.139646 to 0.139690. Substituting the tactile marker inputs and sample times from that recording gave 0.030631. This identifies inputs to which the estimator is sensitive. The upstream cause of the changed marker motion remains open.
+
 ### Start the agent and read the score
 
 After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal on Node.js 24. Install the pinned Codex client and sign in with your own account as described in the GPT policy guide. The robot tools supply RGB and tactile images and submit actions to the simulator. The native scorer determines success. [GPT setup and login](policy-service.md)

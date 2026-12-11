@@ -9,6 +9,11 @@ from simulator.score import read_case_score
 
 
 class SimulatorFixtureTests(unittest.TestCase):
+    def test_container_killed_before_scoring_reports_the_exit_code(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(RuntimeError, "exited with code 137"):
+                launch.completed_score("industrial", 137, Path(folder) / "case")
+
     def test_load_selection_binds_the_same_cpus_in_the_worker_and_environment(self):
         profile = json.loads((launch.PROFILES / "youngs.json").read_bytes())
         cpus = "16,17,18,19,20,21,22,23"
@@ -35,6 +40,7 @@ class SimulatorFixtureTests(unittest.TestCase):
                 read_case_score(case)
             (case / "agent-result.json").write_text('{"policy_kind": "live_agent", "main_success": false}')
             self.assertFalse(read_case_score(case)["success"])
+            self.assertFalse(launch.completed_score("youngs", 2, case)["success"])
 
     def test_portable_handoff_requires_the_published_digest(self):
         with tempfile.TemporaryDirectory() as folder:

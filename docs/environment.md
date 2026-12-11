@@ -146,8 +146,10 @@ RUN=runs/sliding-01
 python simulator/launch.py run "$PROFILE" --assets "runtime/fixtures/$PROFILE" \
   --checkpoint datasets/PhysVarBench/weights/closed-loop.pt \
   --sm90-backend runtime/hopper/physguide-h200-backend \
-  --image physguide-runtime:4.5 --gpu 0 --offline --out "$RUN"
+  --image physguide-runtime:4.5 --gpu 0 --out "$RUN"
 ```
+
+The command above uses the locally built image and the H200 memory settings. To compare against the recorded launch, load the archived image, omit `--image`, and add `--recorded-memory`. Each profile supplies its original Docker network setting. Load Selection used Docker's default network. [Simulator configuration and H200 results](simulation.md#h200)
 
 In a second Bash terminal, set `PROFILE` and `RUN` to the same values. Start the policy when `$RUN/case/live-mailbox/ready.json` appears. The case ID selects the recorded policy, including the appropriate in-hand variant. [GPT setup and remote policy hosts](policy-service.md)
 
