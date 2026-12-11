@@ -10,7 +10,7 @@ PhysGuide is a robotic manipulation framework for tasks where the same goal can 
 
 ### Key Results
 
-Table 2 of the paper reports mean success rates across eight tasks, with 100 episodes per task on RTX 4090. On H200, we ran individual seeded cases for all eight tasks. [H200 results and known differences](docs/simulation.md#h200-comparison-with-the-recorded-rtx-4090-runs)
+Table 2 of the paper reports mean success rates across eight tasks, with 100 episodes per task on RTX 4090.
 
 | Policy | Mean success rate |
 | --- | ---: |
@@ -144,6 +144,8 @@ python -m physguide predict --episode examples/friction/episode.json --trained -
 
 ## Simulation
 
+For closed-loop simulation, we recommend **one NVIDIA GeForce RTX 4090 (24 GB) per worker** on Linux x86-64, matching the GPU used in the paper. GPU architecture and the simulator backend can affect contact dynamics and the timing of tactile measurements. As a result, the estimator can produce different physical-property estimates across machines, even with the same seed and checkpoint. [Recommended hardware and runtime](docs/simulation.md#recommended-hardware)
+
 1. Download the [PhysGuide runtime files](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1) and the upstream UniVTAC assets. The [environment guide](docs/environment.md) lists the image recipe, fixture coverage and checksums.
 2. Install the task fixtures and start a seeded worker on an NVIDIA GPU. [Instructions for all eight tasks](docs/environment.md#run-any-physvarbench-task)
 3. Start the GPT policy with your own Codex login. The experiment used `gpt-6.1-sol` with medium reasoning effort. [Run the GPT policy](docs/policy-service.md)
@@ -154,8 +156,6 @@ Inspect the policy’s available tools with Node.js, or preview a native launch 
 node harness/cli.mjs describe friction
 python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
 ```
-
-On H200, the agent used the released closed-loop predictor to estimate the beam’s center of mass, placed the beam and released it. The native simulator scored the outcome.
 
 ## Citation
 

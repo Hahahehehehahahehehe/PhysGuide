@@ -1,6 +1,6 @@
 # Get the simulation environment
 
-PhysVarBench uses UniVTAC’s robot and tactile simulation with PhysGuide task scenes, probe routines and a native scoring worker. Use Linux x86-64, Docker with NVIDIA GPU support, and Python 3.11+ for the PhysGuide launcher. UniVTAC runs its own Python 3.10 environment.
+PhysVarBench uses UniVTAC’s robot and tactile simulation with PhysGuide task scenes, probe routines and a native scoring worker. Use Linux x86-64, Docker with NVIDIA GPU support, and Python 3.11+ for the PhysGuide launcher. UniVTAC runs its own Python 3.10 environment. [Hardware recommendations](simulation.md#recommended-hardware)
 
 | Component | Where to get it |
 | --- | --- |
@@ -43,7 +43,7 @@ The simulator archives are public GitHub Release assets. The predictor checkpoin
 | [Launch inputs](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-launch-inputs.tar.gz) | Task and probe source, scene parameters, native workers and per-case startup files for eight tasks across nine launch profiles. |
 | [Native libraries](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-native-libraries-linux-x86_64.tar.gz) | Original x86-64 libuipc libraries and Python binding. The `youngs` profile uses the alternate CUDA library in `youngs-native-bin/`. |
 | [Beam Balancing fixture](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-beam-fixture.tar.gz) | Controller and probe bindings, checkpoint adapter, and UniVTAC/TacEx source changes used by the [fixture installer](../simulator/prepare_beam.py). |
-| [H200 backend](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-h200-backend-linux-x86_64.tar.gz) | Hopper tactile solver, five cuRobo extensions, six optimizer configurations, build receipt, source and notices. The H200 Beam Balancing run used these binaries. The cuRobo components carry their own research license. |
+| [H200 backend](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.1/physguide-h200-backend-linux-x86_64.tar.gz) | Hopper tactile solver, five cuRobo extensions, six optimizer configurations, build receipt, source and notices. The cuRobo components carry their own research license. |
 
 The [additional task fixtures and Load Selection Hopper solver](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.2) extend the base release. From the repository root on Linux, download and verify both releases. If using the website, save the six archives under `downloads/` and start at the checksum command.
 
@@ -131,8 +131,6 @@ python simulator/launch.py run com --assets runtime/beam/fixtures/com \
 
 Start the [recorded GPT policy](policy-service.md#run-beam-balancing) once the native mailbox is ready. The RTX 4090 configuration uses the same fixture and original base libraries. Omit the Hopper-specific `--sm90-backend` argument for that architecture.
 
-On H200, the assembled Beam Balancing worker, the Hugging Face checkpoint and the GPT policy completed case `ale61-com-001-c8aae575`. The native scorer reported success and Docker exited with code 0. [Validation record](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1#h200-reproduction)
-
 ### Run any PhysVarBench task
 
 Prepare the base fixture above, then install the remaining profiles. All nine use the same UniVTAC assets and released predictor. Load Selection also uses a task-specific Z-axis constraint.
@@ -153,7 +151,7 @@ python simulator/launch.py run "$PROFILE" --assets "runtime/fixtures/$PROFILE" \
   --image physguide-runtime:4.5 --gpu 0 --out "$RUN"
 ```
 
-The command above uses the locally built image and the H200 memory settings. To compare against the recorded launch, load the archived image, omit `--image`, and add `--recorded-memory`. Each profile supplies its original Docker network setting. Load Selection used Docker's default network. [Simulator configuration and H200 results](simulation.md#h200)
+The command above uses the locally built image and the H200 memory settings. To compare against the recorded launch, load the archived image, omit `--image`, and add `--recorded-memory`. Each profile supplies its original Docker network setting. Load Selection used Docker's default network. [H200 launch options](simulation.md#h200)
 
 In a second Bash terminal, set `PROFILE` and `RUN` to the same values. Start the policy when `$RUN/case/live-mailbox/ready.json` appears. The case ID selects the recorded policy, including the appropriate in-hand variant. [GPT setup and remote policy hosts](policy-service.md)
 
@@ -165,7 +163,7 @@ node harness/cli.mjs run "$TASK" --case "$CASE" --policy codex \
 
 After the worker exits, read `$RUN/container-exit.json` and run `python simulator/score.py --case-dir "$RUN/case"` for the native verdict. A completed evaluation can score false. Load Selection stores its terminal verdict in `result.json` and `agent-result.json`.
 
-Load Selection uses native exit code 2 for a completed episode that misses its physical goal. The launcher accepts this code only with a matching terminal agent record and native verdict. For In-Hand Pivoting, inspect the observed horizon and qualification flags alongside the native score. The earlier H200 validation used a 20-minute policy limit. The commands above use the formal evaluation budget described in the GPT policy guide. [H200 validation record](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download/sim-runtime-v1.2/h200-validation.json) · [Policy budgets](policy-service.md)
+Load Selection uses native exit code 2 for a completed episode that misses its physical goal. The launcher accepts this code only with a matching terminal agent record and native verdict. For In-Hand Pivoting, inspect the observed horizon and qualification flags alongside the native score. The commands above use the policy budget from the paper. [Policy budgets](policy-service.md)
 
 | Task | Profile |
 | --- | --- |
@@ -180,7 +178,7 @@ Load Selection uses native exit code 2 for a completed episode that misses its p
 
 ## Task scene configurations
 
-The [PhysGuide scene source](../simulator/scenes/source/) includes procedural geometry and workcell definitions for all eight tasks. The [robot adapter](../simulator/scenes/source/core/sim/univtac_task.py) extends UniVTAC's lift-can environment with the gripper, camera calibration and physics coupling used by the task scenes. For Beam Balancing you can directly open the [weighted beam](../simulator/scenes/beam-balancing/weighted-beam.usda) and [support](../simulator/scenes/beam-balancing/support.usda) in a USD viewer. These are the two mesh files written by the H200 evaluation worker for the case above. The worker builds the robot scene, sensors and contacts at runtime.
+The [PhysGuide scene source](../simulator/scenes/source/) includes procedural geometry and workcell definitions for all eight tasks. The [robot adapter](../simulator/scenes/source/core/sim/univtac_task.py) extends UniVTAC's lift-can environment with the gripper, camera calibration and physics coupling used by the task scenes. For Beam Balancing you can directly open the [weighted beam](../simulator/scenes/beam-balancing/weighted-beam.usda) and [support](../simulator/scenes/beam-balancing/support.usda) in a USD viewer. The worker builds the robot scene, sensors and contacts at runtime.
 
 To regenerate the beam's tetrahedral geometry from the PhysGuide checkout with NumPy, run the following. The included case yields 72 vertices, 162 tetrahedra and a center-of-mass offset of 0.032627456 m. This is a geometry check and takes no GPU.
 

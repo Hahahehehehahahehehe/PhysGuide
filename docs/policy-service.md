@@ -2,7 +2,7 @@
 
 PhysGuide used `gpt-6.1-sol` with **medium** reasoning effort. The harness starts one Codex app-server session per episode. GPT receives the camera and tactile observations through the registered robot tools, requests a probe, reads the property prediction and issues actions. The released `closed-loop.pt` runs the physics predictor inside the simulator. The native worker scores the outcome.
 
-The default `--budget paper` uses the policy budget recorded in all 800 formal episodes. It permits up to two actions per chunk and sets no cumulative limit on elapsed time, tool calls or assistant turns. The simulator enforces its physical limits. Use `--budget bounded` to repeat the earlier H200 validation with a 1,200-second limit, 128 tool calls and 128 turns. Both `describe` and `run` accept the option. Each run records the effective budget in `policy-result.json`.
+The default `--budget paper` uses the policy budget recorded in all 800 formal episodes. It permits up to two actions per chunk and sets no cumulative limit on elapsed time, tool calls or assistant turns. The simulator enforces its physical limits. Use `--budget bounded` to limit an episode to 1,200 seconds, 128 tool calls and 128 turns. Both `describe` and `run` accept the option. Each run records the effective budget in `policy-result.json`.
 
 ## Set up the policy host
 
@@ -25,7 +25,7 @@ node harness/cli.mjs run com --policy codex --case ale61-com-001-c8aae575 \
   --case-dir runs/native-com/case --out runs/policy-com
 ```
 
-For the H200 experiment, the policy ran on the signed-in machine and accessed the simulator over SSH. Use your SSH alias and the absolute path to the running case on the GPU host.
+To run the policy from a separate machine, sign in there and connect to the simulator over SSH. Use your SSH alias and the absolute path to the running case on the GPU host.
 
 ```sh
 node harness/cli.mjs run com --policy codex --case ale61-com-001-c8aae575 \
