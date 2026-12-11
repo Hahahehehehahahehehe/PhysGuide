@@ -76,7 +76,7 @@ export async function runCodex({spec, channel, caseDir, host, out, stage, python
     await session?.close();
     await readTerminal();
     await rm(workspace, {recursive:true,force:true});
-    const summary = {task:spec.task, policy_id:policyId, model, reasoning_effort:effort, assistant_turns:turns,
+    const summary = {task:spec.task, policy_id:policyId, model, reasoning_effort:effort, budget:spec.budget, assistant_turns:turns,
       tool_calls:calls, terminal:terminal ?? {physical_goal_success:false,
         termination_reason:Date.now() >= deadline ? "policy_wall_budget_exhausted" : ended ?? "assistant_turn_guard_exhausted"}};
     await writeFile(path.join(out, "policy-result.json"), JSON.stringify(summary, null, 2) + "\n");

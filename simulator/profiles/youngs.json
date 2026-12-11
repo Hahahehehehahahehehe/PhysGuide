@@ -2,6 +2,9 @@
   "arguments": [
     "--kill-after=20",
     "0",
+    "/usr/bin/taskset",
+    "-c",
+    "{cpus}",
     "/bin/bash",
     "/workspace/friction/entry.sh",
     "--config",

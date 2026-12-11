@@ -9,6 +9,15 @@ from simulator.score import read_case_score
 
 
 class SimulatorFixtureTests(unittest.TestCase):
+    def test_load_selection_binds_the_same_cpus_in_the_worker_and_environment(self):
+        profile = json.loads((launch.PROFILES / "youngs.json").read_bytes())
+        cpus = "16,17,18,19,20,21,22,23"
+        root = Path(".")
+        command = launch.docker_command(profile, root, root / "out", 2, cpus, 1000)
+        start = command.index("/usr/bin/taskset")
+        self.assertEqual(command[start:start + 4], ["/usr/bin/taskset", "-c", cpus, "/bin/bash"])
+        self.assertIn("JOINT8_CPU_LIST=" + cpus, command)
+
     def test_recorder_failure_after_scoring_fails_the_evaluation(self):
         with tempfile.TemporaryDirectory() as folder:
             case = Path(folder)

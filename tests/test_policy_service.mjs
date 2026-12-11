@@ -1,8 +1,29 @@
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
 import {once} from "node:events";
+import {readdirSync, readFileSync} from "node:fs";
 import {createServer} from "node:http";
 import {test} from "node:test";
+import {fileURLToPath} from "node:url";
 import {decide} from "../harness/policy.mjs";
+
+test("the public CLI selects the formal budget for each released case", () => {
+  const cli = fileURLToPath(new URL("../harness/cli.mjs", import.meta.url));
+  const profiles = new URL("../simulator/profiles/", import.meta.url);
+  const describe = (...args) => JSON.parse(execFileSync(process.execPath, [cli, "describe", ...args], {encoding: "utf8"}));
+  for (const file of readdirSync(profiles)) {
+    const profile = JSON.parse(readFileSync(new URL(file, profiles), "utf8"));
+    const result = describe(profile.task, "--case", profile.case_id);
+    assert.equal(result.policy_id, profile.policy_id);
+    assert.equal(result.spec.property_mode, "learned");
+    assert.deepEqual(result.spec.budget, {
+      decision_calls: null, assistant_turns: null, policy_wall_s: null, max_actions_per_chunk: 2,
+    });
+  }
+  assert.deepEqual(describe("friction", "--budget", "bounded").spec.budget, {
+    decision_calls: 128, assistant_turns: 128, policy_wall_s: 1200, max_actions_per_chunk: 2,
+  });
+});
 
 test("Chat adapter keeps each camera or tactile image next to its label", async () => {
   const requests = [];

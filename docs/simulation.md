@@ -35,6 +35,8 @@ python simulator/launch.py run com --assets fixtures/com --checkpoint datasets/P
 
 Use the [prebuilt H200 backend](environment.md#download-the-simulation-files) with a complete Beam Balancing fixture. For a locally built image, append `--image physguide-runtime:4.5`. The default resolves the original experiment image.
 
+For paper comparisons, use the archived image when available. The launcher records the actual and archived image IDs in `execution-host.json`. The Load Selection worker used eight CPU cores through `taskset`; the other workers used three. The launcher selects available cores up to those counts by default. Use `--cpus` to assign disjoint cores when running multiple workers.
+
 ```sh
 python simulator/launch.py run com --assets fixtures/com --sm90-backend runtime/hopper/physguide-h200-backend --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
 ```

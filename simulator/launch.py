@@ -153,7 +153,8 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False, image
         result.extend(["--volume", f"{out / 'execution-host.json'}:/physguide-execution.json:ro"])
         if "handoff_manifest_sha256" in profile:
             result.extend(["--volume", f"{out / 'handoff-manifest.json'}:/harness-code/full-probe-handoff-manifest.json:ro"])
-    result.extend([image or IMAGE_CONFIGS[profile["image"]], *profile["arguments"]])
+    arguments = [cpu_list if arg == "{cpus}" else arg for arg in profile["arguments"]]
+    result.extend([image or IMAGE_CONFIGS[profile["image"]], *arguments])
     return result
 
 
@@ -180,13 +181,14 @@ def main():
         if hasattr(os, "sched_getaffinity")
         else list(range(os.cpu_count() or 1))
     )
-    cpus = args.cpus or ",".join(map(str, available[:3]))
+    profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
+    cpu_count = 8 if profile["task"] == "youngs" else 3
+    cpus = args.cpus or ",".join(map(str, available[:cpu_count]))
     if not re.fullmatch(r"\d+(,\d+)*", cpus):
         cli.error("--cpus expects a comma-separated list of CPU numbers")
     selected = [int(cpu) for cpu in cpus.split(",")]
-    if len(selected) > 3 or len(set(selected)) != len(selected) or not set(selected) <= set(available):
-        cli.error("--cpus must select one to three distinct CPUs from the available affinity mask")
-    profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
+    if len(selected) > cpu_count or len(set(selected)) != len(selected) or not set(selected) <= set(available):
+        cli.error(f"--cpus must select one to {cpu_count} distinct CPUs from the available affinity mask")
     assets, out = args.assets.resolve(), args.out.resolve()
     recorded_id = IMAGE_CONFIGS[profile["image"]]
     image_id = args.image or recorded_id
@@ -261,7 +263,7 @@ def main():
         )
     (out / "execution-host.json").write_text(json.dumps({
         "case_id": profile["case_id"], "task": profile["task"], "host_uid": args.uid,
-        "host_gpu": args.gpu, "source": "physguide-reproduction",
+        "host_gpu": args.gpu, "host_cpus": selected, "source": "physguide-reproduction",
         "original_handoff_sha256": profile.get("handoff_manifest_sha256"),
         "input_handoff_sha256": digest(assets / "native/full-probe-handoff-manifest.json")
                                 if "handoff_manifest_sha256" in profile else None,

@@ -13,8 +13,10 @@ const args = parseArgs({ allowPositionals: true, options: {
   policy: { type: "string" }, "ssh-host": { type: "string" },
   case: { type: "string" }, "case-dir": { type: "string" }, out: { type: "string" },
   python: { type: "string", default: "python" }, prompt: { type: "boolean" },
+  budget: { type: "string", default: "paper" },
 }});
 const [mode, task] = args.positionals;
+if (!["paper", "bounded"].includes(args.values.budget)) throw Error("--budget must be paper or bounded");
 if (!["describe", "run"].includes(mode) || !task || args.positionals.length !== 2) {
   throw Error("Usage: node harness/cli.mjs describe TASK [--case ID] [--prompt] | run TASK --case-dir DIR --out NEW_DIR [--case ID]");
 }
@@ -81,7 +83,7 @@ async function run(spec, channel) {
   }
   terminal ??= { physical_goal_success: false, termination_reason:
     Date.now() >= deadline ? "policy_wall_budget_exhausted" : "assistant_turn_budget_exhausted" };
-  const summary = { task, policy_id: policy, profile, provider: "chat", model: service.model, assistant_turns: turn, terminal };
+  const summary = { task, policy_id: policy, profile, provider: "chat", model: service.model, budget: spec.budget, assistant_turns: turn, terminal };
   await writeFile(path.join(out, "policy-result.json"), JSON.stringify(summary, null, 2) + "\n");
   const close = await closeBudgetedEpisode(caseDir, terminal, args.values.python, host);
   if (close) await writeFile(path.join(out, "supervisor-close.json"), JSON.stringify(close) + "\n");
@@ -92,8 +94,9 @@ async function run(spec, channel) {
 try {
   await materialize();
   const module = name => import(pathToFileURL(path.join(stage, "harness_v3", name + ".mjs")));
-  const { policySpec, renderPrompt, taskSemantic } = await module("prompt");
-  const spec = policySpec(task, { propertyMode: "learned" });
+  const { policySpec, renderPrompt, taskSemantic, MEASUREMENT_BUDGET, DEFAULT_BUDGET } = await module("prompt");
+  const budget = args.values.budget === "paper" ? MEASUREMENT_BUDGET : DEFAULT_BUDGET;
+  const spec = policySpec(task, { propertyMode: "learned", budget });
   if (mode === "describe") {
     const { toolsFor } = await module("gateway");
     const schema = await load(path.join(stage, "agent_harness/agent_tools_v2.schema.json"));
