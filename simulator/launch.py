@@ -168,6 +168,8 @@ def main():
     cli.add_argument("--out", type=Path, required=True, help="a fresh native output directory")
     cli.add_argument("--checkpoint", type=Path, help="mount the PhysVarBench closed-loop predictor from Hugging Face")
     cli.add_argument("--sm90-backend", type=Path, help="output directory from cuda/build.py for a Hopper GPU")
+    cli.add_argument("--recorded-memory", action="store_true",
+                     help="keep the original container memory limits on Hopper")
     cli.add_argument("--image", help="use a locally built runtime image, resolved to its immutable Docker ID")
     cli.add_argument("--gpu", type=int, default=0)
     cli.add_argument("--cpus", help="comma-separated available CPU numbers")
@@ -202,7 +204,7 @@ def main():
         if args.image is None and image_id != recorded_id:
             raise ValueError("Simulator image does not match the recorded digest")
     command = docker_command(profile, assets, out, args.gpu, cpus, args.uid,
-                             hopper=bool(args.sm90_backend), image=image_id)
+                             hopper=bool(args.sm90_backend) and not args.recorded_memory, image=image_id)
     checkpoint_sha = None
     backend = None
     if args.sm90_backend:
@@ -268,6 +270,8 @@ def main():
         "input_handoff_sha256": digest(assets / "native/full-probe-handoff-manifest.json")
                                 if "handoff_manifest_sha256" in profile else None,
         "mounted_checkpoint_sha256": checkpoint_sha,
+        "container_memory": next((arg.split("=", 1)[1] if "=" in arg else command[i + 1]
+                                  for i, arg in enumerate(command) if arg == "--memory" or arg.startswith("--memory=")), None),
         "native_backend_build": backend,
         "image_id": image_id, "recorded_image_id": recorded_id,
     }, indent=2) + "\n", encoding="utf-8")

@@ -43,7 +43,7 @@ python simulator/launch.py run com --assets fixtures/com --sm90-backend runtime/
 
 To rebuild the backend from the recorded libuipc build tree, toolkit and cuRobo checkout, run `python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8` and pass `builds/solver-sm90` to the launcher.
 
-The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run. The H200 launcher allows the container 32 GiB of host RAM so that the worker can finish writing sensor recordings after scoring. Wait for the foreground worker to exit before moving the run directory.
+The Hopper build selects cuRobo’s PyTorch L-BFGS implementation. The fused CUDA 11.8 implementation raised an illegal-instruction error during planner warmup. The build receipt includes the six affected optimizer configurations. Numerical trajectories may differ from the RTX 4090 run. On H200, the launcher raises the 12 or 24 GiB limit to 32 GiB for the workers that archive large sensor recordings. Load Selection keeps its original 24 GiB allocation. Pass `--recorded-memory` to use the archived memory limit for every task. Wait for the foreground worker to exit before moving the run directory.
 
 ### Start the agent and read the score
 
