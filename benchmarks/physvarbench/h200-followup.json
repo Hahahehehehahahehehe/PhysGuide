@@ -1,0 +1,139 @@
+{
+  "source_commit": "755ed642afcb72ac2c698eb4bbb7bbba49d4e788",
+  "low_friction": {
+    "experiment": "Probe and predict with the original seeds, unmodified probe configurations and archived simulator image. Each run ends after prediction.",
+    "group": "friction-v013",
+    "checkpoint_sha256": "0d324da5b7be1d68a73db11cab53f6e4b8a57b40d944426cff20e48fb0378ac2",
+    "probe_config_sha256": "023241ef8dbc19cdaf6e4c80825626fb0ab8f81f2a6dc9a0aade86c940720f56",
+    "image_id": "sha256:4e875faa38b8b6dcb22094ea004ab98979b04039804e7baa3f1b4f816d541bff",
+    "cases": [
+      {
+        "case_id": "ale61-friction-084-c74fb729",
+        "seed": 1100836281,
+        "true_friction": 0.030294662,
+        "rtx_4090": {
+          "prediction": 0.03123810514807701,
+          "prediction_receipt_sha256": "67682cb5ca6edf694b7af78a4e15d236c87a1bdb65d8060c856e89f579ecfad0",
+          "raw_frames": 32,
+          "grip_ready_s": 1.45
+        },
+        "h200": {
+          "prediction": 0.13419824838638306,
+          "prediction_receipt_sha256": "9945d2fd3788dab4579f15eb2b233befc4a5be239c01450e096fb268685b5fac",
+          "raw_frames": 33,
+          "grip_ready_s": 1.4833333333333334,
+          "selected_frames": 24,
+          "sensor_window_passed": true,
+          "motion_check_passed": true,
+          "independent_30hz_record_valid": false
+        }
+      },
+      {
+        "case_id": "ale61-friction-017-9875f9b3",
+        "seed": 1433269029,
+        "true_friction": 0.039199408,
+        "rtx_4090": {
+          "prediction": 0.03780360892415047,
+          "prediction_receipt_sha256": "e6b5c49c5ff2467f1ef810a1145f07c4f738caf368ba99fb4845bfd25df81603",
+          "raw_frames": 32,
+          "grip_ready_s": 1.45
+        },
+        "h200": {
+          "prediction": 0.1286322921514511,
+          "prediction_receipt_sha256": "e9aed48fef654b6ecafb4ffa56c0b6dce145939f9a8c18ea5afb509698451da1",
+          "raw_frames": 33,
+          "grip_ready_s": 1.4833333333333334,
+          "selected_frames": 24,
+          "sensor_window_passed": true,
+          "motion_check_passed": true,
+          "independent_30hz_record_valid": false
+        }
+      },
+      {
+        "case_id": "ale61-friction-094-b6ff9c62",
+        "seed": 1744641681,
+        "true_friction": 0.047510008,
+        "rtx_4090": {
+          "prediction": 0.04792032390832901,
+          "prediction_receipt_sha256": "a815d88d22381799ab8edb966beb7dc0441420d9c9b08040748960345a25ed85",
+          "raw_frames": 32,
+          "grip_ready_s": 1.45
+        },
+        "h200": {
+          "prediction": 0.11980944871902466,
+          "prediction_receipt_sha256": "2d3155452da7e58119f2230c66fb015b139196de62abe14aac904298a7272c0f",
+          "raw_frames": 33,
+          "grip_ready_s": 1.4833333333333334,
+          "selected_frames": 24,
+          "sensor_window_passed": true,
+          "motion_check_passed": true,
+          "independent_30hz_record_valid": false
+        }
+      }
+    ]
+  },
+  "in_hand_pivoting": {
+    "experiment": "Replay of recorded H200 GPT actions, followed by HOLD until 1680 native ticks at 120 Hz. Each profile uses its recorded scoring rule at 3.5 and 14 seconds.",
+    "image_id": "sha256:adce1715267b48f1df22d2fbbfa36f913af902cb937bce0f0f57181f7f22585a",
+    "cases": [
+      {
+        "case_id": "ale61-inhand-001-51d8958d",
+        "seed": 52667699,
+        "profile": "inhand-free-force",
+        "native_scoring_protocol": "inhand-measured-palm-relative-v1",
+        "passed_at_3_5_s": true,
+        "passed_at_14_s": false,
+        "consecutive_native_ticks": 1680,
+        "max_final_angle_error_deg": 2.4160007544937585,
+        "native_checks": {
+          "target_angle": false,
+          "stable_rotation": true,
+          "stable_translation": true,
+          "grip_retained": true,
+          "planar": true,
+          "both_contacts": true,
+          "no_external_support": true,
+          "full_duration": true,
+          "world_rotation_stable": true,
+          "world_translation_stable": true,
+          "hand_orientation_held": true
+        },
+        "native_score_sha256": "3319f8d7a98647ee7d4721fb01122a6cb0719c97c879495a142e1202dc026582",
+        "physics_trace_window_sha256": "5c431cad9722cc25b0320ecf1d3c2d9544e18003ade4ed6ad518f77f6f9f9f2f"
+      },
+      {
+        "case_id": "ale61-inhand-019-0959ab65",
+        "seed": 1162327478,
+        "profile": "inhand-angle",
+        "native_scoring_protocol": "inhand-measured-palm-relative-angle-only-v71",
+        "passed_at_3_5_s": true,
+        "passed_at_14_s": true,
+        "consecutive_native_ticks": 1680,
+        "max_final_angle_error_deg": 1.884579969950586,
+        "native_checks": {
+          "target_angle": true,
+          "stable_rotation": true,
+          "stable_translation": true,
+          "grip_retained": false,
+          "planar": true,
+          "both_contacts": true,
+          "no_external_support": true,
+          "full_duration": true,
+          "world_rotation_stable": true,
+          "world_translation_stable": true,
+          "hand_orientation_held": true
+        },
+        "native_score_sha256": "80a4ff7be413e5c57c2447b7bb74077fbef4e7e8a3249f4f0ae51acf58cd51c1",
+        "physics_trace_window_sha256": "0eeb4a75fb2da7416d957e85d781973fb0803820a1bbc34b6f4384176eb33a6a"
+      }
+    ],
+    "earlier_live_gpt_angle_run": {
+      "case_id": "ale61-inhand-019-0959ab65",
+      "consecutive_native_ticks": 1680,
+      "passed_at_14_s": false,
+      "max_final_angle_error_deg": 3.6840246773328147,
+      "native_score_sha256": "1bd271da8c127d4b344971ee463e13c8ea105e97599dae4335ef88848c50f808",
+      "physics_trace_window_sha256": "2f6d3707ce04ef9c264ef22cb7465f7d1be142c22f3d56a5029418532a19fde1"
+    }
+  }
+}

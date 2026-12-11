@@ -66,6 +66,23 @@ The grip controller reported that both fingers had reached the force target at s
 
 The original same-case raw sensor window was unavailable for a channel-by-channel comparison. In an offline check, substituting only the camera inputs from a separate held-out recording changed the H200 estimate from 0.139646 to 0.139690. Substituting the tactile marker inputs and sample times from that recording gave 0.030631.
 
+Three additional cases from the same low-friction group in the original evaluation showed the same direction of error on H200. We used their original seeds, probe configurations and checkpoint. In each case, the grip became ready at 1.450 s on RTX 4090 and 1.483 s on H200, giving 32 and 33 raw frames, respectively. The H200 sensor-window and motion checks passed. These runs ended after prediction.
+
+| Case | True friction coefficient | RTX 4090 prediction | H200 prediction |
+| --- | ---: | ---: | ---: |
+| `ale61-friction-084-c74fb729` | 0.03029 | 0.03124 | 0.13420 |
+| `ale61-friction-017-9875f9b3` | 0.03920 | 0.03780 | 0.12863 |
+| `ale61-friction-094-b6ff9c62` | 0.04751 | 0.04792 | 0.11981 |
+
+For In-Hand Pivoting, we replayed the GPT actions from the two successful 3.5-second H200 runs and then held the last command. We checked the native score at 3.5 and 14 seconds. Both traces contain 1,680 consecutive control steps at 120 Hz.
+
+| Profile | Score at 3.5 s | Score at 14 s | Maximum angle error in final hold |
+| --- | --- | --- | ---: |
+| `inhand-angle` | Pass | Pass under the angle-only rule | 1.88° |
+| `inhand-free-force` | Pass | Missed target angle | 2.42° |
+
+The angle-only profile passed its angle rule even though its grip-retention check was false. An earlier live GPT run of the same angle-only case also completed 14 seconds and missed the target angle with a maximum error of 3.68°. The follow-up replays measure how the recorded actions held up over time. [Per-case measurements and receipt hashes](../benchmarks/physvarbench/h200-followup.json)
+
 ### Start the agent and read the score
 
 After the worker creates `runs/native-com/case/live-mailbox/ready.json`, run the policy from a second terminal on Node.js 24. Install the pinned Codex client and sign in with your own account as described in the GPT policy guide. The robot tools supply RGB and tactile images and submit actions to the simulator. The native scorer determines success. [GPT setup and login](policy-service.md)

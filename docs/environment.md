@@ -36,7 +36,7 @@ The installer covers Isaac Sim, Isaac Lab, TacEx and cuRobo. UniVTAC’s demonst
 
 ### Download the simulation files
 
-Get the four archives from [GitHub Releases](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1). During private validation, sign in with a GitHub account that can read this repository. The predictor checkpoint is on Hugging Face. The GPT policy uses the reader’s own account. [Predictor download](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [GPT setup](policy-service.md)
+The simulator archives are public GitHub Release assets. The predictor checkpoint is on Hugging Face. The GPT policy uses the reader’s own account. [Base release](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1) · [Predictor download](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [GPT setup](policy-service.md)
 
 | Release asset | Contents |
 | --- | --- |
@@ -49,10 +49,14 @@ The [additional task fixtures and Load Selection Hopper solver](https://github.c
 
 ```sh
 mkdir -p downloads runtime/launch runtime/native runtime/hopper
-gh release download sim-runtime-v1.1 --repo Hahahehehehahahehehe/PhysGuide \
-  --pattern '*.tar.gz' --dir downloads
-gh release download sim-runtime-v1.2 --repo Hahahehehehahahehehe/PhysGuide \
-  --pattern '*.tar.gz' --dir downloads
+release_url=https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download
+for asset in physguide-launch-inputs.tar.gz physguide-native-libraries-linux-x86_64.tar.gz \
+             physguide-h200-backend-linux-x86_64.tar.gz physguide-beam-fixture.tar.gz; do
+  curl -fL --retry 3 "$release_url/sim-runtime-v1.1/$asset" -o "downloads/$asset" || exit 1
+done
+for asset in physguide-task-fixtures.tar.gz physguide-youngs-h200-backend.tar.gz; do
+  curl -fL --retry 3 "$release_url/sim-runtime-v1.2/$asset" -o "downloads/$asset" || exit 1
+done
 (cd downloads && sha256sum -c ../simulator/container/downloads.sha256)
 tar -xzf downloads/physguide-launch-inputs.tar.gz -C runtime/launch
 tar -xzf downloads/physguide-native-libraries-linux-x86_64.tar.gz -C runtime/native
