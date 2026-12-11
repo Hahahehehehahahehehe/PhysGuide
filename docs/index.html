@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysGuide: Steering Robotic Actions through Active Physical Perception</title>
+  <meta name="description" content="PhysGuide uses active visual and tactile probing to estimate physical properties and guide robotic manipulation. Explore eight PhysVarBench tasks, simulation data, and predictor weights.">
+  <meta property="og:title" content="PhysGuide: Steering Robotic Actions through Active Physical Perception">
+  <meta property="og:description" content="Watch the eight PhysVarBench simulation tasks and explore the paper, code, and data.">
+  <meta property="og:image" content="https://hahahehehehahahehehe.github.io/PhysGuide/assets/project/inertial-reorientation.webp">
+  <link rel="canonical" href="https://hahahehehehahahehehe.github.io/PhysGuide/">
+  <link rel="stylesheet" href="assets/project/site.css">
+  <script defer src="assets/project/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap nav">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true"></span>PhysGuide</a>
+      <nav aria-label="Page sections"><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Cite</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="paper-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <a class="paper-id" href="https://arxiv.org/abs/2612.13239">arXiv:2612.13239 · Robotics</a>
+          <h1 id="paper-title"><span>PhysGuide<span class="sr-only">:</span></span>Steering Robotic Actions through Active Physical Perception</h1>
+          <p>A robot probes an object, estimates its physical properties from vision and touch, and uses those estimates to choose its next action.</p>
+          <div class="actions"><a class="button primary" href="https://arxiv.org/pdf/2612.13239">Paper PDF</a><a class="button" href="https://github.com/Hahahehehehahahehehe/PhysGuide">GitHub</a><a class="button" href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench">Data &amp; weights</a></div>
+        </div>
+        <figure class="hero-media">
+          <a class="video-link hero-screen" href="assets/project/clips/inertial-reorientation.mp4" data-task="Inertial Reorientation" aria-label="Play the Inertial Reorientation simulation">
+            <img src="assets/project/inertial-reorientation.webp" width="640" height="480" alt="A robot gripper turns a blue rotor by its yellow handle.">
+            <span class="hero-play"><span class="triangle"></span>Play rollout</span>
+          </a>
+          <figcaption><strong>Inertial Reorientation</strong><span>Simulation · Head camera</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="byline">
+      <div class="wrap">
+        <p class="authors"><span>Xiyu Zhu<sup>1,*</sup></span> <span>Yunfan Lou<sup>2,*</sup></span> <span>Boxian Yao<sup>1,*</sup></span> <span>Weile Li<sup>3,4</sup></span> <span>Zinuo Jin<sup>1</sup></span> <span>Xuan Han<sup>1</sup></span> <span>Zhibo Pang<sup>1,†</sup></span></p>
+        <p class="affiliations"><span><sup>1</sup> Peking University</span><span><sup>2</sup> National University of Singapore</span><span><sup>3</sup> ShanghaiTech University</span><span><sup>4</sup> Institute of AI for Industries</span></p>
+        <p class="credit">* Equal contribution <span aria-hidden="true">·</span> † Correspondence to <a href="mailto:zhibo.pang@pku.edu.cn">Zhibo Pang</a></p>
+      </div>
+    </div>
+    <section class="wrap section" id="method" aria-labelledby="method-title">
+      <div class="section-intro">
+        <h2 id="method-title">How PhysGuide works</h2>
+        <p>The agent selects a controlled probe for the property it needs. A shared Transformer reads the visual and tactile sequence and estimates friction, mass, center-of-mass offset, rotational inertia, or Young’s modulus. The agent then sets action parameters and adjusts them using execution feedback.</p>
+      </div>
+      <figure class="diagram">
+        <a href="assets/project/architecture.webp" aria-label="Open the full-resolution PhysGuide architecture diagram"><img src="assets/project/architecture.webp" loading="lazy" width="2400" height="1257" alt="The estimator processes visual and tactile measurements. The agent requests these estimates, then sends action commands to the robot executor and receives feedback."></a>
+        <figcaption><strong>System architecture.</strong> One estimator serves the five physical properties. The agent can use an estimate to choose a release velocity, a grasp point, or a transport mode.</figcaption>
+      </figure>
+      <details class="example"><summary>How friction changes a sliding action</summary>
+        <p>A fixed release speed overshoots on a low-friction surface and undershoots on a high-friction surface. PhysGuide probes the track and uses the estimated friction to choose a release speed for the target.</p>
+        <a href="assets/project/teaser.webp"><img src="assets/project/teaser.webp" width="1450" height="759" loading="lazy" alt="The paper’s sliding example compares the result of a fixed release speed with a speed chosen using an estimate of friction."></a>
+      </details>
+    </section>
+    <section class="band" id="benchmark" aria-labelledby="bench-title">
+      <div class="wrap section">
+        <div class="section-intro"><h2 id="bench-title">PhysVarBench</h2><p>Eight manipulation tasks test whether a policy adapts as physical properties vary. Five tasks vary one property and three vary a pair. Select a task to watch the simulation recording used for the appendix.</p></div>
+        <div class="tasks">
+          <a class="task video-link" href="assets/project/clips/targeted-sliding.mp4" data-task="Targeted Sliding"><img src="assets/tasks/targeted-sliding.png" loading="lazy" alt=""><span class="task-caption"><strong>Targeted Sliding</strong><small>Friction</small></span></a>
+          <a class="task video-link" href="assets/project/clips/collision-based-placement.mp4" data-task="Collision-based Placement"><img src="assets/tasks/collision-based-placement.png" loading="lazy" alt=""><span class="task-caption"><strong>Collision-based Placement</strong><small>Mass</small></span></a>
+          <a class="task video-link" href="assets/project/clips/beam-balancing.mp4" data-task="Beam Balancing"><img src="assets/tasks/beam-balancing.png" loading="lazy" alt=""><span class="task-caption"><strong>Beam Balancing</strong><small>Center of mass</small></span></a>
+          <a class="task video-link" href="assets/project/clips/inertial-reorientation.mp4" data-task="Inertial Reorientation"><img src="assets/tasks/inertial-reorientation.png" loading="lazy" alt=""><span class="task-caption"><strong>Inertial Reorientation</strong><small>Rotational inertia</small></span></a>
+          <a class="task video-link" href="assets/project/clips/load-selection.mp4" data-task="Load Selection"><img src="assets/tasks/load-selection.png" loading="lazy" alt=""><span class="task-caption"><strong>Load Selection</strong><small>Young’s modulus</small></span></a>
+          <a class="task video-link" href="assets/project/clips/push-or-lift-transport.mp4" data-task="Push-or-Lift Transport"><img src="assets/tasks/push-or-lift-transport.png" loading="lazy" alt=""><span class="task-caption"><strong>Push-or-Lift Transport</strong><small>Mass and friction</small></span></a>
+          <a class="task video-link" href="assets/project/clips/platform-balancing.mp4" data-task="Platform Balancing"><img src="assets/tasks/platform-balancing.png" loading="lazy" alt=""><span class="task-caption"><strong>Platform Balancing</strong><small>Mass and center of mass</small></span></a>
+          <a class="task video-link" href="assets/project/clips/in-hand-pivoting.mp4" data-task="In-Hand Pivoting"><img src="assets/tasks/in-hand-pivoting.png" loading="lazy" alt=""><span class="task-caption"><strong>In-Hand Pivoting</strong><small>Friction and center of mass</small></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section comparison" id="results" aria-labelledby="results-title">
+      <div><h2 id="results-title">Simulation results</h2><p>Table 2 of the paper reports the mean success rate across the eight PhysVarBench tasks. Each policy ran 100 episodes per task.</p><a href="https://arxiv.org/pdf/2612.13239#page=7">Read the per-task results</a></div>
+      <table><caption class="sr-only">Mean success rate on PhysVarBench from Table 2</caption><thead><tr><th scope="col">Policy</th><th scope="col">Mean success rate</th></tr></thead>
+        <tbody><tr><th scope="row">π<sub>0.5</sub></th><td>11.88%</td></tr><tr><th scope="row">N0-VTLA</th><td>20.38%</td></tr><tr><th scope="row">Fast-WAM</th><td>8.50%</td></tr><tr><th scope="row">N0-TWAM</th><td>17.38%</td></tr><tr class="ours"><th scope="row">PhysGuide</th><td>68.00%</td></tr></tbody>
+      </table>
+    </section>
+    <section class="band" id="resources" aria-labelledby="resources-title">
+      <div class="wrap section">
+        <h2 id="resources-title">Research resources</h2>
+        <div class="resource-grid">
+          <article><h3>Paper &amp; supplement</h3><p>Read the method and evaluation, then find the sensing protocols, task definitions, and agent harness in the appendix.</p><a href="https://arxiv.org/abs/2612.13239">arXiv abstract</a><a href="https://arxiv.org/pdf/2612.13239#page=12">Supplementary material</a></article>
+          <article><h3>Data &amp; predictors</h3><p>Download 1,800 labeled probe episodes, 840 expert demonstrations, and two estimator checkpoints. Data and weights use CC BY 4.0.</p><a href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench">Simulation dataset</a><a href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/main/weights">Predictor weights</a></article>
+          <article><h3>Run the simulation</h3><p>We recommend one RTX 4090 (24 GB) per worker. A different GPU or simulator backend can change tactile observations during a new rollout and affect property estimates.</p><a href="https://github.com/Hahahehehehahahehehe/PhysGuide/blob/main/docs/environment.md">Environment setup</a><a href="https://github.com/Hahahehehehahahehehe/PhysGuide/blob/main/docs/policy-service.md">Run the GPT policy</a></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section citation" id="citation" aria-labelledby="cite-title">
+      <div class="cite-head"><h2 id="cite-title">Citation</h2><button id="copy-citation" type="button" hidden>Copy BibTeX</button></div>
+      <pre><code id="bibtex">@misc{zhu2026physguide,
+  title = {{PhysGuide}: Steering Robotic Actions through Active Physical Perception},
+  author = {Zhu, Xiyu and Lou, Yunfan and Yao, Boxian and Li, Weile and
+            Jin, Zinuo and Han, Xuan and Pang, Zhibo},
+  year = {2026},
+  eprint = {2612.13239},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.13239}
+}</code></pre>
+      <span id="copy-status" class="sr-only" role="status"></span>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>PhysGuide</span><a href="#main">Back to top</a></div></footer>
+  <dialog id="player" aria-labelledby="clip-title"><div class="player-head"><h2 id="clip-title">Simulation rollout</h2><form method="dialog"><button autofocus>Close</button></form></div><video controls playsinline preload="none" aria-label="Simulation head-camera recording"></video></dialog>
+</body>
+</html>

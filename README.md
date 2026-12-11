@@ -1,5 +1,7 @@
 # PhysGuide
 
+[Project page](https://hahahehehehahahehehe.github.io/PhysGuide/) · [Paper](https://arxiv.org/abs/2612.13239) · [Data and weights](https://huggingface.co/datasets/XiyuZhu/PhysVarBench)
+
 ## Overview
 
 PhysGuide is a robotic manipulation framework for tasks where the same goal can require different actions as friction, mass, or other physical properties vary. The policy actively probes the object and uses quantitative property estimates to guide its actions.
