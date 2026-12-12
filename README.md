@@ -1,6 +1,6 @@
 # PhysGuide
 
-[Paper](https://arxiv.org/abs/2612.13239) · [Data and weights](https://huggingface.co/datasets/XiyuZhu/PhysVarBench)
+[Project page](https://hahahehehehahahehehe.github.io/PhysGuide/) · [Paper](https://arxiv.org/abs/2612.13239) · [Data and weights](https://huggingface.co/datasets/XiyuZhu/PhysVarBench)
 
 ## Overview
 

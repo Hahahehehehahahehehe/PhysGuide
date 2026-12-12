@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysGuide: Steering Robotic Actions through Active Physical Perception</title>
+  <meta name="description" content="PhysGuide uses visual and tactile probing to estimate physical properties and guide robotic manipulation. Explore the paper, benchmark, and simulation recordings.">
+  <link rel="icon" type="image/png" href="assets/project/contact.png">
+  <link rel="stylesheet" href="assets/project/site.css">
+  <script defer src="assets/project/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#abstract">Skip to abstract</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="#top" aria-label="PhysGuide, back to top"><img src="assets/project/contact.png" alt="" width="34" height="34">Phys<i>Guide</i></a>
+    <nav aria-label="Page sections"><a href="#film">Video</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
+  </div></header>
+  <main id="top">
+    <header class="paper wrap">
+      <div class="contours" aria-hidden="true"></div>
+      <h1><span class="wordmark">Phys<i>Guide</i><span class="sr-only">:</span></span><span class="subtitle">Steering Robotic Actions through Active Physical Perception</span></h1>
+      <p class="authors"><span>Xiyu Zhu<sup>1,*</sup></span><span>Yunfan Lou<sup>2,*</sup></span><span>Boxian Yao<sup>1,*</sup></span><span>Weile Li<sup>3,4</sup></span><span>Zinuo Jin<sup>1</sup></span><span>Xuan Han<sup>1</sup></span><span>Zhibo Pang<sup>1,†</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> Peking University</span><span><sup>2</sup> National University of Singapore</span><span><sup>3</sup> ShanghaiTech University</span><span><sup>4</sup> Institute of AI for Industries</span></p>
+      <p class="credits"><span>* Equal contribution</span><span>† Correspondence to <a href="mailto:zhibo.pang@pku.edu.cn">Zhibo Pang</a></span></p>
+      <div class="links"><a class="primary" href="https://arxiv.org/abs/2612.13239"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM13 3v5h5M9 12h6M9 16h4"/></svg>arXiv</a><a href="https://github.com/Hahahehehehahahehehe/PhysGuide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code</a><a href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Dataset</a><a href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/main/weights"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Weights</a><a href="#citation"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5C5 5 3 9 3 14v4h7v-7H6q0-3 3-4zM20 5c-4 0-6 4-6 9v4h7v-7h-4q0-3 3-4z"/></svg>BibTeX</a></div>
+    </header>
+    <figure class="wrap demo" id="film">
+      <div class="demo-screen">
+        <video id="film-player" controls autoplay muted playsinline loop preload="metadata" width="1920" height="1080"
+          poster="assets/project/film-poster.webp" src="assets/project/PhysGuide.mp4"
+          aria-label="PhysGuide project film. From a friction probe to closed-loop control, five sensing motions and eight simulation tasks." aria-describedby="film-summary">
+          <a href="assets/project/PhysGuide.mp4">Download the PhysGuide project film</a>
+        </video>
+      </div>
+      <figcaption>
+        <span id="film-summary" class="sr-only">A slider misses the target on tracks with different friction. The agent requests a probe, uses the estimate to adjust release, and checks the gripper feedback. The film then shows five sensing motions, eight simulated tasks and their mean success rates. Instrumental music only.</span>
+        <div class="chapters" role="group" aria-label="Jump to a chapter" hidden>
+          <button type="button" data-start="0" aria-controls="film-player"><span>Overview</span> <time>0:00</time></button>
+          <button type="button" data-start="8" aria-controls="film-player"><span>Sensing</span> <time>0:08</time></button>
+          <button type="button" data-start="14.5" aria-controls="film-player"><span>Estimation</span> <time>0:14</time></button>
+          <button type="button" data-start="20" aria-controls="film-player"><span>Agent</span> <time>0:20</time></button>
+          <button type="button" data-start="26.5" aria-controls="film-player"><span>Five probes</span> <time>0:26</time></button>
+          <button type="button" data-start="32" aria-controls="film-player"><span>Benchmark</span> <time>0:32</time></button>
+          <button type="button" data-start="39" aria-controls="film-player"><span>Results</span> <time>0:39</time></button>
+        </div>
+        <a class="download" href="assets/project/PhysGuide.mp4" download="PhysGuide.mp4" aria-label="Download the 48-second film in 1080p"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v5h16v-5M12 3v13M6 10l6 6 6-6"/></svg><span>MP4</span></a>
+      </figcaption>
+    </figure>
+    <section class="article wrap" id="abstract">
+      <h2>Abstract</h2>
+      <div class="prose"><p>Vision-language-action (VLA) models and world-action models (WAMs) enable versatile manipulation, yet tasks sensitive to physical properties require quantitative information that visual and tactile observations do not directly specify. Large language model (LLM) agents possess physical priors and reasoning capabilities, but need task-relevant property estimates to apply them effectively. Inspired by human exploratory actions, we develop an active physical perception approach that couples controlled visuo-tactile interactions with a shared global Transformer estimator, achieving 98.00% tolerance-based validation accuracy. We present <strong>PhysGuide</strong>, an agent framework whose harness connects an LLM agent, active perception tools, this estimator, and a shared robot executor. The agent invokes active perception tools, uses the resulting property estimates to select actions, and updates its decisions from execution feedback.</p>
+      <p>We also introduce <strong>PhysVarBench</strong> to assess different policy paradigms on manipulation tasks with individual and coupled physical dependencies. Its eight simulation tasks support training and evaluation of agent, VLA, and WAM policies, with property-labeled interaction data and synchronized manipulation demonstrations. PhysGuide achieves 68.00% average success on PhysVarBench, outperforming the strongest VLA/WAM baseline by 47.63 percentage points, and achieves 51.25% average success across four real-world tasks, exceeding the strongest baseline by 38.75 percentage points.</p></div>
+      <figure class="paper-figure"><a href="assets/project/teaser.webp"><img src="assets/project/teaser.webp" width="1450" height="759" loading="lazy" alt="With a fixed release speed the slider overshoots on low-friction tracks and undershoots on high-friction tracks. PhysGuide estimates friction to select a speed."></a>
+        <figcaption><strong>Why probe?</strong> A release speed that works on one surface can miss the target on another. Estimating friction lets the agent adapt the speed before release.</figcaption></figure>
+    </section>
+    <section class="article wrap" id="method">
+      <h2>Method</h2>
+      <div class="prose"><p>The agent selects a controlled probe for the property it needs. A shared Transformer reads the visual and tactile sequence to estimate friction, mass, center-of-mass offset, rotational inertia, or Young’s modulus. The agent uses the estimate to choose an action, such as a release velocity or a grasp point, and updates its plan using execution feedback.</p></div>
+    <figure class="sensors">
+      <div class="demo-screen">
+        <video id="probe" controls muted loop playsinline preload="none" width="1736" height="432" poster="assets/project/friction-probe.webp" aria-label="A simulated friction probe followed by a slide, viewed simultaneously from the head camera, wrist camera and left tactile sensor" src="assets/project/friction-probe.mp4"></video>
+      </div>
+      <div class="views" aria-hidden="true"><span>Head camera<small> · top</small></span><span>Wrist camera<small> · left</small></span><span>Left tactile sensor<small> · right</small></span></div>
+      <figcaption><strong>Targeted sliding at 1× speed.</strong> Arrows magnify tactile marker displacements 20×. The agent uses the estimated friction coefficient of 0.0319 to choose a release speed of 0.25 m/s. After checking the grip force, it opens the jaws. The slider stops 7.6 mm from the target.</figcaption>
+    </figure>
+      <figure class="paper-figure"><a href="assets/project/architecture.webp"><img src="assets/project/architecture.webp" width="2400" height="1257" loading="lazy" alt="The shared estimator encodes visual and tactile observations. The agent requests property estimates, sends commands to the robot executor, and receives execution feedback."></a><figcaption><strong>PhysGuide architecture.</strong> The same estimator serves all five properties. The harness connects sensing, estimation, and execution within the agent’s control loop.</figcaption></figure>
+    </section>
+    <section class="article wrap" id="benchmark">
+      <h2>PhysVarBench</h2>
+      <div class="prose"><p>Five tasks vary a single physical property. Three vary two together, so the robot must combine estimates to choose a manipulation strategy.</p></div>
+      <div class="gallery-note"><span>Selected simulation clips include expert demonstrations and an agent rollout.</span><button id="motion-toggle" hidden type="button">Pause previews</button></div>
+      <div class="tasks">
+        <a class="task video-link" href="assets/project/highlights/targeted-sliding.mp4" data-task="Targeted Sliding · 1×" aria-label="Open Targeted Sliding clip at 1× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/targeted-sliding.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/targeted-sliding.mp4"></video><span class="speed">1×</span></span>
+          <strong>Targeted Sliding</strong><small>Track friction</small>
+        </a>
+        <a class="task video-link" href="assets/project/highlights/collision-based-placement.mp4" data-task="Collision-based Placement · 1×" aria-label="Open Collision-based Placement clip at 1× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/collision-based-placement.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/collision-based-placement.mp4"></video><span class="speed">1×</span></span>
+          <strong>Collision-based Placement</strong><small>Mass</small>
+        </a>
+        <a class="task video-link" href="assets/project/highlights/beam-balancing.mp4" data-task="Beam Balancing · 2×" aria-label="Open Beam Balancing clip at 2× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/beam-balancing.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/beam-balancing.mp4"></video><span class="speed">2×</span></span>
+          <strong>Beam Balancing</strong><small>Center-of-mass offset</small>
+        </a>
+        <a class="task video-link" href="assets/project/highlights/inertial-reorientation.mp4" data-task="Inertial Reorientation · 4×" aria-label="Open Inertial Reorientation clip at 4× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/inertial-reorientation.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/inertial-reorientation.mp4"></video><span class="speed">4×</span></span>
+          <strong>Inertial Reorientation</strong><small>Rotational inertia</small>
+        </a>
+        <a class="task video-link" href="assets/project/highlights/load-selection.mp4" data-task="Load Selection · 2×" aria-label="Open Load Selection clip at 2× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/load-selection.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/load-selection.mp4"></video><span class="speed">2×</span></span>
+          <strong>Load Selection</strong><small>Young’s modulus</small>
+        </a>
+        <a class="task video-link" href="assets/project/highlights/push-or-lift-transport.mp4" data-task="Push-or-Lift Transport · 2×" aria-label="Open Push-or-Lift Transport clip at 2× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/push-or-lift-transport.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/push-or-lift-transport.mp4"></video><span class="speed">2×</span></span>
+          <strong>Push-or-Lift Transport</strong><small>Mass and track friction</small>
+        </a>
+        <a class="task video-link" href="assets/project/highlights/platform-balancing.mp4" data-task="Platform Balancing · 2×" aria-label="Open Platform Balancing clip at 2× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/platform-balancing.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/platform-balancing.mp4"></video><span class="speed">2×</span></span>
+          <strong>Platform Balancing</strong><small>Mass and center of mass</small>
+        </a>
+        <a class="task video-link" href="assets/project/highlights/in-hand-pivoting.mp4" data-task="In-Hand Pivoting · 1×" aria-label="Open In-Hand Pivoting clip at 1× speed">
+          <span class="tile-image"><video muted loop playsinline autoplay preload="none" poster="assets/project/highlights/in-hand-pivoting.webp" tabindex="-1" aria-hidden="true" src="assets/project/highlights/in-hand-pivoting.mp4"></video><span class="speed">1×</span></span>
+          <strong>In-Hand Pivoting</strong><small>Finger friction and center of mass</small>
+        </a>
+      </div>
+    </section>
+    <section class="article wrap" id="results">
+      <h2>Simulation results</h2>
+      <div class="prose"><p>We evaluate each policy on 100 episodes per task. The table reports the mean success rate across all eight tasks from <a href="https://arxiv.org/pdf/2612.13239#page=7">Table 2 of the paper</a>.</p></div>
+      <table><caption class="sr-only">Mean success rates on PhysVarBench</caption><thead><tr><th scope="col">Policy</th><th scope="col">Mean success rate</th></tr></thead>
+        <tbody><tr><th scope="row">π<sub>0.5</sub></th><td><span class="bar" aria-hidden="true" style="--score:11.88%"></span>11.88%</td></tr><tr><th scope="row">N0-VTLA</th><td><span class="bar" aria-hidden="true" style="--score:20.38%"></span>20.38%</td></tr><tr><th scope="row">Fast-WAM</th><td><span class="bar" aria-hidden="true" style="--score:8.50%"></span>8.50%</td></tr><tr><th scope="row">N0-TWAM</th><td><span class="bar" aria-hidden="true" style="--score:17.38%"></span>17.38%</td></tr><tr class="ours"><th scope="row">PhysGuide</th><td><span class="bar" aria-hidden="true" style="--score:68.00%"></span>68.00%</td></tr></tbody>
+      </table>
+    </section>
+    <section class="article wrap" id="real-world">
+      <h2>Real-world experiments</h2>
+      <div class="prose"><p>On a Franka Research 3 arm, the agent uses the same sensing and action loop to turn a rotor, balance a beam, select a counterweight, and level a loaded platform. Across 20 trials per task, PhysGuide achieves <strong>51.25% mean success</strong>.</p></div>
+      <figure class="paper-figure"><a href="assets/project/real-world.webp"><img src="assets/project/real-world.webp" width="2000" height="767" loading="lazy" alt="Photographs from the paper of the four real-robot setups, with insets showing removable weights, a movable beam insert, and fillable bottles."></a><figcaption><strong>Physical variation on the robot.</strong> Interchangeable weights, movable inserts, and bottles filled with water change the physical properties of the objects between trials.</figcaption></figure>
+    </section>
+    <section class="article wrap" id="resources">
+      <h2>Data &amp; reproduction</h2>
+      <dl class="resources">
+        <div><dt>Paper</dt><dd>Read the <a href="https://arxiv.org/pdf/2612.13239">full paper</a> or open the <a href="https://arxiv.org/pdf/2612.13239#page=12">supplement</a> for sensing protocols and task definitions.</dd></div>
+        <div><dt>Simulation data</dt><dd>Download <a href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench">1,800 labeled probe episodes and 840 expert demonstrations</a>, along with <a href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/main/weights">two predictor checkpoints</a>. The data and weights are licensed under CC BY 4.0.</dd></div>
+        <div><dt>Run PhysGuide</dt><dd>Follow the <a href="https://github.com/Hahahehehehahahehehe/PhysGuide/blob/main/docs/environment.md">environment guide</a> and <a href="https://github.com/Hahahehehehahahehehe/PhysGuide/blob/main/docs/policy-service.md">GPT policy instructions</a>. We recommend one RTX 4090 (24 GB) per worker. A different GPU or simulator backend may change the tactile observations collected during a new rollout and affect the resulting property estimates.</dd></div>
+      </dl>
+    </section>
+    <section class="article wrap" id="citation">
+      <h2>BibTeX</h2>
+      <div class="citation-box"><button id="copy-citation" type="button" hidden>Copy BibTeX</button>
+      <pre><code id="bibtex">@misc{zhu2026physguide,
+  title = {{PhysGuide}: Steering Robotic Actions through Active Physical Perception},
+  author = {Zhu, Xiyu and Lou, Yunfan and Yao, Boxian and Li, Weile and
+            Jin, Zinuo and Han, Xuan and Pang, Zhibo},
+  year = {2026},
+  eprint = {2612.13239},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.13239}
+}</code></pre></div><span id="copy-status" class="sr-only" role="status"></span>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 the PhysGuide authors</span><a href="#top">Back to top</a></div></footer>
+  <dialog id="player" aria-labelledby="clip-title"><div class="player-head"><h2 id="clip-title">Simulation rollout</h2><form method="dialog"><button autofocus>Close</button></form></div><video controls playsinline preload="none" aria-label="Simulation head-camera recording"></video></dialog>
+</body>
+</html>
