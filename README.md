@@ -74,42 +74,42 @@ The first example reads **1,320 commands across 330 observations**. The second r
 
 ## PhysVarBench tasks
 
-The first five tasks vary friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus, respectively. The last three combine two of these properties. The images show the final head-camera views of successful rollouts.
+The first five tasks vary friction, mass, center-of-mass offset, rotational inertia, and Young’s modulus, respectively. The last three combine two of these properties. Click any preview to watch the full-resolution video.
 
 <table width="100%">
   <tr>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/targeted-sliding.png"><img src="docs/assets/tasks/targeted-sliding.png" alt="A slider at rest in the center of a red and blue bullseye." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/targeted-sliding.mp4"><img src="docs/assets/tasks/targeted-sliding.webp" alt="The robot slides a puck toward the bullseye." width="100%"></a><br>
       <sub><strong>Tar&shy;geted Slid&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/collision-based-placement.png"><img src="docs/assets/tasks/collision-based-placement.png" alt="The target stone rests inside the scoring ring, with the striker beside it." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/collision-based-placement.mp4"><img src="docs/assets/tasks/collision-based-placement.webp" alt="The robot strikes one puck to send another into the target ring." width="100%"></a><br>
       <sub><strong>Col&shy;lision-based Place&shy;ment</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/beam-balancing.png"><img src="docs/assets/tasks/beam-balancing.png" alt="A blue beam balances on a narrow support beneath the open gripper." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/beam-balancing.mp4"><img src="docs/assets/tasks/beam-balancing.webp" alt="The robot balances a blue beam on a narrow support." width="100%"></a><br>
       <sub><strong>Beam Bal&shy;anc&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/inertial-reorientation.png"><img src="docs/assets/tasks/inertial-reorientation.png" alt="The stopped blue rotor and its handle on the marked turntable." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/inertial-reorientation.mp4"><img src="docs/assets/tasks/inertial-reorientation.webp" alt="The robot turns a weighted rotor toward the marked angle." width="100%"></a><br>
       <sub><strong>Iner&shy;tial Reori&shy;enta&shy;tion</strong></sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/load-selection.png"><img src="docs/assets/tasks/load-selection.png" alt="A selected yellow weight sits on the soft block beside the compression gauge." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/load-selection.mp4"><img src="docs/assets/tasks/load-selection.webp" alt="The robot selects a weight to compress a soft block to the target height." width="100%"></a><br>
       <sub><strong>Load Selec&shy;tion</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/push-or-lift-transport.png"><img src="docs/assets/tasks/push-or-lift-transport.png" alt="The cargo stands upright in the marked goal beside the open gripper." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/push-or-lift-transport.mp4"><img src="docs/assets/tasks/push-or-lift-transport.webp" alt="The robot moves a package to the marked goal." width="100%"></a><br>
       <sub><strong>Push-or-Lift Trans&shy;port</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/platform-balancing.png"><img src="docs/assets/tasks/platform-balancing.png" alt="A load rests on a level platform above its central pivot." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/platform-balancing.mp4"><img src="docs/assets/tasks/platform-balancing.webp" alt="The robot places a load to balance a platform on its pivot." width="100%"></a><br>
       <sub><strong>Plat&shy;form Bal&shy;anc&shy;ing</strong></sub>
     </td>
     <td align="center" valign="top" width="25%">
-      <a href="docs/assets/tasks/in-hand-pivoting.png"><img src="docs/assets/tasks/in-hand-pivoting.png" alt="A blue rod is held at an angle between the gripper fingers." width="100%"></a><br>
+      <a href="https://physguide.github.io/assets/project/highlights/in-hand-pivoting.mp4"><img src="docs/assets/tasks/in-hand-pivoting.webp" alt="The robot pivots a blue rod between the gripper fingers." width="100%"></a><br>
       <sub><strong>In-Hand Pivot&shy;ing</strong></sub>
     </td>
   </tr>
