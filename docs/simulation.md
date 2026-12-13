@@ -2,7 +2,7 @@
 
 Start with [environment downloads and PhysGuide runtime access](environment.md) and the [GPT policy guide](policy-service.md).
 
-Each file in [`simulator/profiles/`](../simulator/profiles) describes one recorded launch, including its seed, task parameters, native code ID, policy ID, image ID, and read-only fixture roles. There are eight tasks and two revisions for in-hand manipulation. The original controller, simulator and case assets must match the profile. The profile hash refers to the recorded launch before replacing machine-specific paths.
+For a complete evaluation use the [batch runner](reproduction.md). For a manual episode, each file in [`simulator/profiles/`](../simulator/profiles) describes one recorded launch, including its seed, task parameters, native code ID, policy ID, image ID, and read-only fixture roles. There are eight tasks and two revisions for in-hand manipulation. The original controller, simulator and case assets must match the profile. The profile hash refers to the recorded launch before replacing machine-specific paths.
 
 ## Recommended hardware
 
@@ -15,7 +15,7 @@ The estimator takes visual and tactile observations from the probe as input. Dif
 ## Inspect a fixture
 
 ```sh
-python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
+python simulator/launch.py plan com --assets runtime/fixtures/com --image physguide-runtime:4.5 --out runs/native-com
 ```
 
 For the COM example the original seed is `2026115057`, the case ID is `ale61-com-001-c8aae575`, and the original image ID is `sha256:6ce8aad5dbf06d3c27c950a7dd88b96070da8295c5c48668e0aec759e9d5dc09`. Planning reads the profile and prints the Docker command. It works before the large runtime assets are available.
@@ -35,21 +35,33 @@ On Linux with Docker and an NVIDIA GPU, install or load the required image and p
 ### RTX 4090
 
 ```sh
-python simulator/launch.py check com --assets fixtures/com --out runs/native-com
-python simulator/launch.py run com --assets fixtures/com --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
+python simulator/launch.py check com --assets runtime/fixtures/com --image physguide-runtime:4.5 --out runs/native-com
+python simulator/launch.py run com --assets runtime/fixtures/com --image physguide-runtime:4.5 --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
 ```
 
 ### H200
 
-Use the [prebuilt H200 backend](environment.md#download-the-simulation-files) with a complete Beam Balancing fixture. For a locally built image, append `--image physguide-runtime:4.5`. The default resolves the original experiment image.
+Hopper support is optional. After [installing the base runtime](environment.md#download-the-simulation-files), download the two additional backend archives. These commands preserve the release filenames for verification.
+
+```sh
+mkdir -p downloads runtime/hopper
+release_url=https://github.com/Hahahehehehahahehehe/PhysGuide/releases/download
+curl -fL --retry 3 "$release_url/sim-runtime-v1.1/physguide-h200-backend-linux-x86_64.tar.gz" -o downloads/physguide-h200-backend-linux-x86_64.tar.gz || exit 1
+curl -fL --retry 3 "$release_url/sim-runtime-v1.2/physguide-youngs-h200-backend.tar.gz" -o downloads/physguide-youngs-h200-backend.tar.gz || exit 1
+(cd downloads && grep 'backend' ../simulator/container/downloads.sha256 | sha256sum -c -) || exit 1
+tar -xzf downloads/physguide-h200-backend-linux-x86_64.tar.gz -C runtime/hopper
+tar -xzf downloads/physguide-youngs-h200-backend.tar.gz -C runtime/hopper/physguide-h200-backend
+```
+
+Pass `--sm90-backend runtime/hopper/physguide-h200-backend` to both the batch check and evaluation commands. The worker automatically selects the Load Selection variant. The batch default uses the locally built image. For manual runs with a previously loaded image, omit `--image` to resolve the archived digest.
 
 For comparisons with the paper, use the archived image when available. The launcher records the actual and archived image IDs in `execution-host.json`.
 
 ```sh
-python simulator/launch.py run com --assets fixtures/com --sm90-backend runtime/hopper/physguide-h200-backend --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
+python simulator/launch.py run com --assets runtime/fixtures/com --image physguide-runtime:4.5 --sm90-backend runtime/hopper/physguide-h200-backend --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --out runs/native-com --gpu 0
 ```
 
-To rebuild the backend from the recorded libuipc build tree, toolkit and cuRobo checkout, run `python simulator/cuda/build.py --assets fixtures/com --out builds/solver-sm90 --jobs 8` and pass `builds/solver-sm90` to the launcher.
+To rebuild the backend from the recorded libuipc build tree, toolkit and cuRobo checkout, run `python simulator/cuda/build.py --assets runtime/fixtures/com --image physguide-runtime:4.5 --out builds/solver-sm90 --jobs 8` and pass `builds/solver-sm90` to the launcher.
 
 The Hopper build uses cuRobo’s PyTorch L-BFGS implementation. The build receipt lists the six optimizer configurations. On H200, the launcher raises the 12 or 24 GiB limit to 32 GiB for the workers that archive large sensor recordings. Load Selection keeps its original 24 GiB allocation. Pass `--recorded-memory` to use the archived memory limit for every task. Wait for the foreground worker to exit before moving the run directory.
 

@@ -7,7 +7,7 @@ import { closeBudgetedEpisode, invokeMailbox } from "../transport.mjs";
 import { isolatedServer, nativeHttpsProvider } from "./config.mjs";
 import { SingleSession } from "./session.mjs";
 
-export async function runCodex({spec, channel, caseDir, host, out, stage, python, policyId}) {
+export async function runCodex({spec, channel, caseDir, host, out, stage, python, policyId, caseId}) {
   const model = "gpt-6.1-sol", effort = "medium";
   const deadline = spec.budget.policy_wall_s == null ? Infinity : Date.now() + spec.budget.policy_wall_s * 1000;
   const timeout = () => Math.max(1, Math.min(720, (deadline - Date.now()) / 1000));
@@ -76,7 +76,7 @@ export async function runCodex({spec, channel, caseDir, host, out, stage, python
     await session?.close();
     await readTerminal();
     await rm(workspace, {recursive:true,force:true});
-    const summary = {task:spec.task, policy_id:policyId, model, reasoning_effort:effort, budget:spec.budget, assistant_turns:turns,
+    const summary = {task:spec.task, case_id:caseId, policy_id:policyId, provider:"codex", model, reasoning_effort:effort, budget:spec.budget, assistant_turns:turns,
       tool_calls:calls, terminal:terminal ?? {physical_goal_success:false,
         termination_reason:Date.now() >= deadline ? "policy_wall_budget_exhausted" : ended ?? "assistant_turn_guard_exhausted"}};
     await writeFile(path.join(out, "policy-result.json"), JSON.stringify(summary, null, 2) + "\n");

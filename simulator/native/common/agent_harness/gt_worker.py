@@ -99,7 +99,8 @@ def main():
             inertia_learned = (kind == 'inertia' and
                 gt_entry_tree.__module__ == 'agent_harness.inertia_e130_entry' and
                 hashlib.sha256(Path('/live-contract.json').read_bytes()).hexdigest() ==
-                    'e9144b5cafec9e3aec020409a0f7ac2bcb5b57a429cc7e5082d60a9dbbefbe3f' and
+                    (context.get('live_contract_sha256') or
+                     'e9144b5cafec9e3aec020409a0f7ac2bcb5b57a429cc7e5082d60a9dbbefbe3f') and
                 context.get('mounted_checkpoint_sha256') == contract['checkpoint_sha256'])
             if (context.get('source') != 'physguide-reproduction' or
                     context.get('case_id') != contract['case_id'] or context.get('task') != kind or

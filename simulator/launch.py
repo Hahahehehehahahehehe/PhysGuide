@@ -9,6 +9,11 @@ import re
 import shlex
 import subprocess
 
+if __package__:
+    from .cases import bind_profile, contract_bytes, load_cases
+else:
+    from cases import bind_profile, contract_bytes, load_cases
+
 BASE = Path(__file__).resolve().parent
 PROFILES = BASE / "profiles"
 IMAGE_CONFIGS = {
@@ -92,9 +97,7 @@ def check_inputs(profile, assets):
             if digest(BASE / "native" / module["source"]) != module["sha256"]:
                 raise ValueError("Evaluation host adapter differs from its manifest")
     if "/live-contract.json" in mounts:
-        contract = json.loads((assets / mounts["/live-contract.json"]).read_bytes())
-        if contract["task"] != profile["task"] or contract["case_id"] != profile["case_id"]:
-            raise ValueError("Native contract identifies a different fixture")
+        contract_bytes(profile, assets)
     if "handoff_manifest_sha256" in profile:
         prepare_handoff(profile, assets)
 
@@ -144,7 +147,10 @@ def docker_command(profile, assets, out, gpu, cpu_list, uid, hopper=False, image
     for key, value in sorted(env.items()):
         result.extend(["--env", f"{key}={value}"])
     for target, role in input_mounts(profile, assets).items():
-        result.extend(["--volume", f"{assets / role}:{target}:ro"])
+        source = assets / role
+        if target == "/live-contract.json" and "fixture_id" in profile:
+            source = out / "live-contract.json"
+        result.extend(["--volume", f"{source}:{target}:ro"])
     for target, rel in profile["output_mounts"].items():
         result.extend(["--volume", f"{out / rel}:{target}"])
     if "/live-contract.json" in profile["input_mounts"]:
@@ -176,6 +182,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mode", choices=["plan", "check", "run"])
     cli.add_argument("profile", choices=sorted(p.stem for p in PROFILES.glob("*.json")))
+    cli.add_argument("--case", help="bind a formal PhysVarBench case ID to this fixture")
     cli.add_argument(
         "--assets", type=Path, required=True, help="this particular fixture's input directory"
     )
@@ -198,6 +205,11 @@ def main():
         else list(range(os.cpu_count() or 1))
     )
     profile = json.loads((PROFILES / (args.profile + ".json")).read_text(encoding="utf-8"))
+    if args.case:
+        row = load_cases().get(args.case)
+        if not row or row["profile"] != args.profile:
+            cli.error("Case ID does not match the selected launch profile")
+        profile = bind_profile(profile, row)
     cpu_count = 8 if profile["task"] == "youngs" else 3
     cpus = args.cpus or ",".join(map(str, available[:cpu_count]))
     if not re.fullmatch(r"\d+(,\d+)*", cpus):
@@ -273,12 +285,16 @@ def main():
     if args.uid != os.getuid():
         cli.error("--uid must match the user launching the simulation")
     out.mkdir(parents=True, exist_ok=False)
+    if "contract_sha256" in profile:
+        (out / "live-contract.json").write_bytes(contract_bytes(profile, assets))
     if "handoff_manifest_sha256" in profile:
         (out / "handoff-manifest.json").write_text(
             json.dumps(prepare_handoff(profile, assets), indent=2) + "\n", encoding="utf-8"
         )
     (out / "execution-host.json").write_text(json.dumps({
         "case_id": profile["case_id"], "task": profile["task"], "host_uid": args.uid,
+        "profile": args.profile, "policy_id": profile["case_parameters"]["policy_id"],
+        "seed": profile["case_parameters"]["seed"], "live_contract_sha256": profile.get("contract_sha256"),
         "host_gpu": args.gpu, "host_cpus": selected, "source": "physguide-reproduction",
         "original_handoff_sha256": profile.get("handoff_manifest_sha256"),
         "input_handoff_sha256": digest(assets / "native/full-probe-handoff-manifest.json")
@@ -300,6 +316,7 @@ def main():
         case_file = out / "case/case.json"
         case_file.parent.mkdir(exist_ok=True)
     case_file.write_text(json.dumps(case, indent=2) + "\n", encoding="utf-8")
+    command[2:2] = ["--cidfile", str(out / "container.id")]
     completed = subprocess.run(command)
     (out / "container-exit.json").write_text(
         json.dumps({"exit_code": completed.returncode}) + "\n", encoding="utf-8"

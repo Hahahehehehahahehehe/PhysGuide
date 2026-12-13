@@ -118,4 +118,11 @@ if __name__ == "__main__":
     cli.add_argument("case", type=Path)
     cli.add_argument("--timeout", type=float, required=True)
     args = cli.parse_args()
-    print(json.dumps(exchange(args.case, json.load(sys.stdin), args.timeout), allow_nan=False))
+    request = json.load(sys.stdin)
+    if request == {"operation": "check_launch_identity"}:
+        # Read only routing metadata. Never pass the hidden condition to the policy.
+        host = json.loads((args.case.resolve().parent / "execution-host.json").read_bytes())
+        result = {key: host.get(key) for key in ("task", "case_id", "policy_id")}
+    else:
+        result = exchange(args.case, request, args.timeout)
+    print(json.dumps(result, allow_nan=False))

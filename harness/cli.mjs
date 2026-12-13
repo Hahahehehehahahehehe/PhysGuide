@@ -50,12 +50,17 @@ async function run(spec, channel) {
   const provider = args.values.policy ?? (process.env.PHYSGUIDE_CHAT_URL ? "chat" : "codex");
   if (!["codex","chat"].includes(provider)) throw Error("Use --policy codex or --policy chat");
   const service = provider === "chat" ? policyService() : undefined;
+  const binding = await invokeMailbox(caseDir, {operation: "check_launch_identity"}, 30, args.values.python, host);
+  if (binding.task !== task || (args.values.case && binding.case_id !== args.values.case)
+      || (binding.policy_id && binding.policy_id !== policy))
+    throw Error("Policy and simulator case differ. Use the same task and --case on both hosts.");
   await mkdir(path.dirname(out), { recursive: true });
   await mkdir(out);
   const log = record => appendFile(path.join(out, "gateway.jsonl"), JSON.stringify(record) + "\n");
   if (provider === "codex") {
     const {runCodex} = await import("./codex/run.mjs");
-    return runCodex({spec, channel, caseDir, host, out, stage, python: args.values.python, policyId: policy});
+    return runCodex({spec, channel, caseDir, host, out, stage, python: args.values.python, policyId: policy,
+      caseId: binding.case_id});
   }
   const deadline = spec.budget.policy_wall_s == null ? Infinity : Date.now() + spec.budget.policy_wall_s * 1000;
   const rpc = request => invokeMailbox(caseDir, request, Math.min(720, Math.max(1, (deadline - Date.now()) / 1000)), args.values.python, host);
@@ -83,7 +88,7 @@ async function run(spec, channel) {
   }
   terminal ??= { physical_goal_success: false, termination_reason:
     Date.now() >= deadline ? "policy_wall_budget_exhausted" : "assistant_turn_budget_exhausted" };
-  const summary = { task, policy_id: policy, profile, provider: "chat", model: service.model, budget: spec.budget, assistant_turns: turn, terminal };
+  const summary = { task, case_id: binding.case_id, policy_id: policy, profile, provider: "chat", model: service.model, budget: spec.budget, assistant_turns: turn, terminal };
   await writeFile(path.join(out, "policy-result.json"), JSON.stringify(summary, null, 2) + "\n");
   const close = await closeBudgetedEpisode(caseDir, terminal, args.values.python, host);
   if (close) await writeFile(path.join(out, "supervisor-close.json"), JSON.stringify(close) + "\n");

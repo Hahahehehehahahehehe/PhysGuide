@@ -1,11 +1,29 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {once} from "node:events";
-import {readdirSync, readFileSync} from "node:fs";
+import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {createServer} from "node:http";
 import {test} from "node:test";
 import {fileURLToPath} from "node:url";
 import {decide} from "../harness/policy.mjs";
+
+test("reject a mismatched simulator ID before contacting a policy", () => {
+  const cli = fileURLToPath(new URL("../harness/cli.mjs", import.meta.url));
+  const root = mkdtempSync(join(tmpdir(), "physguide-test-"));
+  try {
+    mkdirSync(join(root, "case"));
+    writeFileSync(join(root, "execution-host.json"), JSON.stringify({
+      task: "com", case_id: "ale61-com-001-c8aae575",
+    }));
+    assert.throws(() => execFileSync(process.execPath, [cli, "run", "com", "--case", "ale61-com-002-17e9680b",
+      "--case-dir", join(root, "case"), "--policy", "codex", "--out", join(root, "policy")],
+      {stdio: "pipe"}), /Policy and simulator case differ/);
+  } finally {
+    rmSync(root, {recursive:true, force:true});
+  }
+});
 
 test("the public CLI selects the formal budget for each released case", () => {
   const cli = fileURLToPath(new URL("../harness/cli.mjs", import.meta.url));

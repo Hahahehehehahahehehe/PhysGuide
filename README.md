@@ -28,11 +28,11 @@ Table 2 of the paper reports mean success rates across eight tasks, with 100 epi
 src/physguide/              Dataset readers, property estimation, and training
 harness/                    Agent policy, tools, and simulator interface
 simulator/                  Native workers, launch profiles, and scoring
-benchmarks/physvarbench/    Episode indexes, evaluation cases, and reference results
+benchmarks/physvarbench/    Test split, batch evaluation, and score aggregation
 examples/                   Minimal samples for reading, inference, and scoring
-docs/                       Simulator guide and task figures
-requirements/               Pinned dependencies for the H200 environment
-tests/                      Simulator fixture and harness interface tests
+docs/                       Installation, reproduction, policy adapters, and project site
+requirements/               Pinned Python dependencies for the estimator
+tests/                      Simulator, policy, benchmark, and reporting tests
 ```
 
 ## Quick Start
@@ -48,6 +48,16 @@ python simulator/score.py --balance-trace examples/balance-score/episode.json
 ```
 
 The first example reads **1,320 commands across 330 observations**. The second replays a beam-balancing episode. It reports `"success": true` after 1,028 measured ticks, with a final stable interval of about 0.758 s.
+
+### Choose a workflow
+
+| Goal | What you need | Guide |
+| --- | --- | --- |
+| Verify the released predictors | Two checkpoints and eight reference episodes | [Property estimation](#property-estimation) |
+| Reproduce Table 1 | Validation probes and `physguide.pt` | [Offline evaluation](docs/reproduction.md#offline-estimation) |
+| Run PhysGuide on PhysVarBench | Simulator, `closed-loop.pt`, and your GPT access | [Closed-loop evaluation](docs/reproduction.md#closed-loop-evaluation) |
+| Evaluate another agent | Same simulator and a multimodal tool-calling service | [Custom policies](docs/custom_policy.md) |
+| Train with the simulation data | Probe or expert episodes | [Data format and splits](docs/dataset.md) |
 
 ## PhysVarBench tasks
 
@@ -128,7 +138,7 @@ python -m physguide.verify --root datasets/PhysVarBench --checkpoint datasets/Ph
 python -m physguide.verify --root datasets/PhysVarBench --checkpoint datasets/PhysVarBench/weights/closed-loop.pt --references benchmarks/physvarbench/closed-loop-reference.json
 ```
 
-The standalone predictor estimates a track friction coefficient of **0.02990817** on the bundled example. The closed-loop predictor uses two within-modality attention layers followed by two cross-modality layers. Its digest is recorded in 799 of the 800 evaluation episodes. The reference values for this checkpoint were computed with the archived implementation. Add `--device cuda` for GPU inference. [Weights on Hugging Face](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [H200 dependencies](requirements/h200.txt)
+The standalone predictor estimates a track friction coefficient of **0.02990817** on the bundled example. The closed-loop predictor uses two within-modality attention layers followed by two cross-modality layers. Its digest is recorded in 799 of the 800 evaluation episodes. The reference values for this checkpoint were computed with the archived implementation. Add `--device cuda` for GPU inference. [Weights on Hugging Face](https://huggingface.co/datasets/XiyuZhu/PhysVarBench/tree/d85cce452759a3038f2118872bf3a09bfa504716/weights) · [Pinned estimator dependencies](requirements/estimator.txt)
 
 With the full probe dataset, compute normalized mean absolute error and accuracy within 2% of each property's domain width on all 600 validation episodes. The evaluator averages repeats within a configuration, then configurations, properties and tasks as in Table 1.
 
@@ -148,16 +158,21 @@ python -m physguide predict --episode examples/friction/episode.json --trained -
 
 For closed-loop simulation, we recommend **one NVIDIA GeForce RTX 4090 (24 GB) per worker** on Linux x86-64, matching the GPU used in the paper. GPU architecture and the simulator backend can affect contact dynamics and the timing of tactile measurements. As a result, the estimator can produce different physical-property estimates across machines, even with the same seed and checkpoint. [Recommended hardware and runtime](docs/simulation.md#recommended-hardware)
 
-1. Download the [PhysGuide runtime files](https://github.com/Hahahehehehahahehehe/PhysGuide/releases/tag/sim-runtime-v1.1) and the upstream UniVTAC assets. The [environment guide](docs/environment.md) lists the image recipe, fixture coverage and checksums.
-2. Install the task fixtures and start a seeded worker on an NVIDIA GPU. [Instructions for all eight tasks](docs/environment.md#run-any-physvarbench-task)
-3. Start the GPT policy with your own Codex login. The experiment used `gpt-6.1-sol` with medium reasoning effort. [Run the GPT policy](docs/policy-service.md)
-
-Inspect the policy’s available tools with Node.js, or preview a native launch with Python. Both commands work without a running simulator.
+The [formal split](benchmarks/physvarbench/) contains **800 distinct conditions** across eight tasks. Preview the first two Beam Balancing cases on CPU without downloading any assets.
 
 ```sh
-node harness/cli.mjs describe friction
-python simulator/launch.py plan com --assets fixtures/com --out runs/native-com
+python benchmarks/physvarbench/evaluate_policy.py --task com --limit 2 --dry-run
 ```
+
+For live evaluation, [install the simulator](docs/environment.md), download the closed-loop predictor and [configure the policy](docs/policy-service.md). The original policy used `gpt-6.1-sol` with medium reasoning effort. Use your own account or [connect your own policy](docs/custom_policy.md).
+
+```sh
+python benchmarks/physvarbench/evaluate_policy.py --task all --check
+python benchmarks/physvarbench/evaluate_policy.py --policy physguide --task com --limit 1 --run-dir runs/first
+python benchmarks/physvarbench/aggregate_results.py runs/first
+```
+
+The runner starts the simulator and policy together. Each episode receives a physical verdict from the native scorer. [Full evaluation, sharding, and resume](docs/reproduction.md) · [Scoring protocol](benchmarks/physvarbench/README.md)
 
 ## Citation
 
