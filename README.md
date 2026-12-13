@@ -1,6 +1,19 @@
-# PhysGuide
+<div align="center">
 
-[Project page](https://hahahehehehahahehehe.github.io/PhysGuide/) · [Paper](https://arxiv.org/abs/2612.13239) · [Data and weights](https://huggingface.co/datasets/XiyuZhu/PhysVarBench)
+<a href="https://hahahehehehahahehehe.github.io/PhysGuide/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/project/wordmark-dark.png">
+    <img src="docs/assets/project/wordmark-light.png" width="380" alt="PhysGuide">
+  </picture>
+</a>
+
+**Steering Robotic Actions through Active Physical Perception**
+
+<a href="https://arxiv.org/abs/2612.13239"><img src="https://img.shields.io/badge/arXiv%202612.13239-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv 2612.13239"></a>
+<a href="https://hahahehehehahahehehe.github.io/PhysGuide/"><img src="https://img.shields.io/badge/Project%20Page-CD4323?style=for-the-badge&logo=github&logoColor=white" alt="Project page"></a>
+<a href="https://huggingface.co/datasets/XiyuZhu/PhysVarBench"><img src="https://img.shields.io/badge/Data%20%26%20Weights-393632?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Data and weights on Hugging Face"></a>
+
+</div>
 
 ## Overview
 
